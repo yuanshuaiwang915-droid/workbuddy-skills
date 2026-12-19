@@ -1,0 +1,48 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+env/
+*.egg-info/
+.pytest_cache/
+
+# Node
+node_modules/
+npm-debug.log*
+yarn-error.log*
+
+# 依赖缓存与构建产物
+.cache/
+dist/
+build/
+.tmp/
+
+# 环境变量与凭证
+.env
+.env.*
+*.pem
+*.key
+credentials.json
+secrets.json
+
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.swp
+
+# macOS 压缩包残留
+__MACOSX/
+
+# WorkBuddy 内部迁移标记
+.disable_to_model_invocation_migration.json
+.enterprise-skill-migration.json
+.model_invocation_to_override_migration.json
+
+# Office 临时文件
+~$*
+*.tmp

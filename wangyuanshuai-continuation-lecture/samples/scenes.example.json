@@ -1,0 +1,76 @@
+{
+  "_说明": "六幕场景描述样例。act 决定背景色，items 里的部件由 scripts/scene.py 渲染。人物衣服色只能取 SHIRTS 色板。每个场景必须有 ground。",
+
+  "act1": {
+    "act": 1,
+    "items": [
+      {"t": "ground", "y": 215},
+      {"t": "window", "x": 40, "y": 40, "w": 150, "h": 100},
+      {"t": "person", "x": 300, "y": 95, "r": 27, "shirt": "#8e44ad", "pose": "stand"},
+      {"t": "person", "x": 445, "y": 88, "r": 29, "shirt": "#e74c3c", "pose": "stand"},
+      {"t": "phone", "x": 474, "y": 70, "w": 30, "h": 46},
+      {"t": "arrow", "d": "M360 132 q40 -18 75 8", "dash": true}
+    ]
+  },
+
+  "act2": {
+    "act": 2,
+    "items": [
+      {"t": "ground", "y": 220},
+      {"t": "bed", "x": 250, "y": 120, "w": 330, "h": 100},
+      {"t": "person", "x": 350, "y": 95, "r": 24, "shirt": "#f5b7d0", "pose": "bed"},
+      {"t": "chair", "x": 470, "y": 165, "w": 60, "h": 55},
+      {"t": "person", "x": 175, "y": 90, "r": 26, "shirt": "#8e44ad", "pose": "stand"},
+      {"t": "cross", "cx": 235, "cy": 142, "s": 9},
+      {"t": "cup", "x": 236, "y": 150, "w": 26, "h": 30, "steam": true}
+    ]
+  },
+
+  "act3": {
+    "act": 3,
+    "items": [
+      {"t": "ground", "y": 220},
+      {"t": "bed", "x": 330, "y": 130, "w": 280, "h": 90},
+      {"t": "person", "x": 410, "y": 100, "r": 24, "shirt": "#f5b7d0", "pose": "bed"},
+      {"t": "person", "x": 205, "y": 95, "r": 26, "shirt": "#2980b9", "pose": "stand"},
+      {"t": "book", "x": 232, "y": 140, "w": 86, "h": 58, "rot": -8},
+      {"t": "closed_book", "x": 70, "y": 150, "w": 46, "h": 70},
+      {"t": "cup", "x": 110, "y": 106, "w": 30, "h": 16}
+    ]
+  },
+
+  "act4": {
+    "act": 4,
+    "items": [
+      {"t": "ground", "y": 220},
+      {"t": "door", "x": 510, "y": 30, "w": 110, "h": 190},
+      {"t": "person", "x": 465, "y": 100, "r": 27, "shirt": "#34495e", "pants": "#2c3e50", "pose": "stand"},
+      {"t": "bed", "x": 180, "y": 140, "w": 230, "h": 80},
+      {"t": "person", "x": 270, "y": 105, "r": 24, "shirt": "#f5b7d0", "pose": "bed"},
+      {"t": "person", "x": 345, "y": 110, "r": 23, "shirt": "#e67e22", "pose": "bed"},
+      {"t": "arrow", "d": "M270 150 q18 -14 34 0 q16 -14 34 0"}
+    ]
+  },
+
+  "act5": {
+    "act": 5,
+    "items": [
+      {"t": "ground", "y": 220},
+      {"t": "person", "x": 270, "y": 88, "r": 28, "shirt": "#34495e", "pose": "stand"},
+      {"t": "person", "x": 365, "y": 100, "r": 24, "shirt": "#e74c3c", "pose": "half"},
+      {"t": "heart", "cx": 330, "cy": 45, "s": 1.0},
+      {"t": "arrow", "d": "M298 140 q30 -30 58 0"}
+    ]
+  },
+
+  "act6": {
+    "act": 6,
+    "items": [
+      {"t": "sun", "cx": 320, "cy": 90, "r": 70},
+      {"t": "person", "x": 230, "y": 150, "r": 22, "shirt": "#f5b7d0", "pose": "bed"},
+      {"t": "person", "x": 320, "y": 140, "r": 24, "shirt": "#e74c3c", "pose": "half"},
+      {"t": "person", "x": 410, "y": 150, "r": 22, "shirt": "#34495e", "pose": "bed"},
+      {"t": "ground", "y": 220}
+    ]
+  }
+}

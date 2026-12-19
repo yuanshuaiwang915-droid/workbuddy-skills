@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Continuation Writing: Honesty Is the Best Policy — Story Arc Legend</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#111111; --paper:#fffaf3; --card:#ffffff; --line:#2b2b2b;
+    --c1:#e74c3c; --c2:#8e44ad; --c3:#2980b9; --c4:#e67e22; --c5:#27ae60; --c6:#e84393;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; padding:32px 20px 60px;
+    background:
+      radial-gradient(circle at 18% 12%, #fff3e6 0, transparent 42%),
+      radial-gradient(circle at 82% 8%, #eef6ff 0, transparent 40%),
+      var(--paper);
+    font-family:'Nunito',-apple-system,'Segoe UI',sans-serif; color:var(--ink);
+  }
+  .titlebar{max-width:1280px; margin:0 auto 26px; text-align:center;}
+  .titlebar h1{font-family:'Fredoka',sans-serif; font-weight:700; font-size:clamp(30px,4.6vw,52px); letter-spacing:.5px; margin:0 0 8px; color:#111;}
+  .titlebar .sub{font-family:'Fredoka',sans-serif; font-weight:600; font-size:clamp(15px,1.9vw,22px); color:#444;}
+  .titlebar .sub b{color:#e74c3c;}
+  .titlebar .sub .ar{color:#bbb; margin:0 6px;}
+  .grid{max-width:1280px; margin:0 auto; display:grid; grid-template-columns:repeat(2,1fr); gap:26px;}
+  @media (max-width:700px){ .grid{grid-template-columns:1fr;} }
+  .panel{background:var(--card); border:4px solid var(--line); border-radius:16px; overflow:hidden; box-shadow:6px 6px 0 rgba(43,43,43,.12); display:flex; flex-direction:column;}
+  .panel-head{background:var(--accent); color:#fff; font-family:'Fredoka',sans-serif; font-weight:600; font-size:clamp(19px,2vw,24px); letter-spacing:.4px; padding:12px 14px; text-align:center; border-bottom:4px solid var(--line);}
+  .scene{position:relative; background:#fbf7f2; border-bottom:4px solid var(--line); line-height:0;}
+  .scene img{display:block; width:100%; height:auto;}
+  .bubble{position:absolute; background:#fff; color:#111; border:5px solid var(--line); border-radius:22px; padding:14px 18px; font-family:'Fredoka',sans-serif; font-weight:600; font-size:36px; line-height:1.22; max-width:72%; box-shadow:4px 4px 0 rgba(43,43,43,.18); z-index:3;}
+  .bubble::after{content:""; position:absolute; width:0; height:0; border:16px solid transparent;}
+  .bubble .who{display:block; font-weight:800; font-size:17px; letter-spacing:.8px; text-transform:uppercase; color:var(--accent); margin-bottom:4px;}
+  .bubble.tl{ top:16px; left:16px; }
+  .bubble.tl::after{ bottom:-30px; left:34px; border-top-color:#fff; }
+  .bubble.tr{ top:16px; right:16px; text-align:right; }
+  .bubble.tr::after{ bottom:-30px; right:34px; border-top-color:#fff; }
+  .bubble.bl{ bottom:16px; left:16px; }
+  .bubble.bl::after{ top:-30px; left:34px; border-bottom-color:#fff; }
+  .bubble.br{ bottom:16px; right:16px; text-align:right; }
+  .bubble.br::after{ top:-30px; right:34px; border-bottom-color:#fff; }
+  .bubble.bc{ bottom:16px; left:50%; transform:translateX(-50%); text-align:center; }
+  .bubble.bc::after{ top:-30px; left:50%; transform:translateX(-50%); border-bottom-color:#fff; }
+  .panel-foot{ background:#fdfbf8; padding:14px 18px 16px; }
+  .panel-foot .tag{display:inline-block; font-family:'Fredoka',sans-serif; font-weight:600; font-size:20px; color:#fff; background:var(--accent); padding:4px 15px; border-radius:24px; margin-bottom:10px; border:3px solid var(--line);}
+  .panel-foot .quote{ margin:0 0 8px; font-weight:800; font-size:36px; line-height:1.25; color:#111; }
+  .panel-foot .note{ margin:0; font-size:30px; line-height:1.3; color:#333; font-style:italic; }
+  .legend{max-width:1280px; margin:30px auto 0; background:#fff; border:4px solid var(--line); border-radius:16px; padding:18px 24px; box-shadow:6px 6px 0 rgba(43,43,43,.12);}
+  .legend h3{ font-family:'Fredoka',sans-serif; margin:0 0 10px; font-size:21px; color:#111; }
+  .legend ul{ margin:0; padding-left:22px; font-size:16px; line-height:1.75; color:#111; }
+  .legend .arc{ font-family:'Fredoka',sans-serif; color:#222; }
+  .legend .para{ display:inline-block; font-size:12px; font-weight:700; color:#fff; background:#2b2b2b; border-radius:10px; padding:1px 8px; margin-left:6px; vertical-align:1px;}
+  .footer-note{ max-width:1280px; margin:18px auto 0; text-align:center; font-size:14px; color:#555; }
+</style>
+</head>
+<body>
+
+<div class="titlebar">
+  <h1>Continuation Writing: Honesty Is the Best Policy</h1>
+  <div class="sub"><b>Panic &amp; Temptation</b><span class="ar">→</span>A Note of Honesty<span class="ar">→</span>Mrs. Gable's Words<span class="ar">→</span>The Package a Week Later</div>
+</div>
+
+<div class="grid">
+
+  <div class="panel" style="--accent:var(--c1)">
+    <div class="panel-head">① Metal Scraping Metal</div>
+    <div class="scene"><img src="{{IMG1}}" alt="The accident">
+      <div class="bubble tr" style="max-width:50%"><span class="who">Me</span>"My heart jumped into my throat!"</div>
+    </div>
+    <div class="panel-foot"><span class="tag">Opening Conflict</span><p class="quote">"There was a loud, sharp sound of metal scraping against metal."</p><p class="note">Hands shaking on the wheel — he had sideswiped a parked Mercedes, the scratch long and deep.</p></div>
+  </div>
+
+  <div class="panel" style="--accent:var(--c2)">
+    <div class="panel-head">② The Temptation</div>
+    <div class="scene"><img src="{{IMG2}}" alt="The temptation">
+      <div class="bubble tl" style="max-width:42%"><span class="who">The Voice in My Head</span>"Just drive away. No one will ever know."</div>
+    </div>
+    <div class="panel-foot"><span class="tag">Inner Struggle</span><p class="quote">"The temptation to escape was overwhelming."</p><p class="note">The street was completely empty — but his college-book savings would be wiped out by the repair.</p></div>
+  </div>
+
+  <div class="panel" style="--accent:var(--c3)">
+    <div class="panel-head">③ The Note Under the Wiper</div>
+    <div class="scene"><img src="{{IMG3}}" alt="Leaving the note">
+      <div class="bubble bl" style="max-width:58%"><span class="who">Dad (in memory)</span>"Taking responsibility for your actions defines a person."</div>
+    </div>
+    <div class="panel-foot"><span class="tag">Turning Point</span><p class="quote">"With a heart that felt like a heavy stone, I wrote my apology."</p><p class="note">Hands trembling, he wrote his name, number and address — and put the note under the windshield wiper.</p></div>
+  </div>
+
+  <div class="panel" style="--accent:var(--c4)">
+    <div class="panel-head">④ The Evening Call</div>
+    <div class="scene"><img src="{{IMG4}}" alt="The phone call">
+      <div class="bubble bl" style="max-width:56%"><span class="who">Mrs. Gable</span>"I'm calling about the note you left on my car."</div>
+      <div class="bubble br" style="max-width:46%"><span class="who">Me</span>"I'm so sorry... it was all my fault!"</div>
+    </div>
+    <div class="panel-foot"><span class="tag">Rising Tension</span><p class="quote">"My apology tumbled out in a rushed, nervous stream."</p><p class="note">The call came that evening — a woman's voice, calm and steady.</p></div>
+  </div>
+
+  <div class="panel" style="--accent:var(--c5)">
+    <div class="panel-head">⑤ "But So Is Your Honesty"</div>
+    <div class="scene"><img src="{{IMG5}}" alt="Mrs. Gable">
+      <div class="bubble bc" style="max-width:68%"><span class="who">Mrs. Gable</span>"The scratch on my car is quite noticeable... But so is your honesty."</div>
+    </div>
+    <div class="panel-foot"><span class="tag">The Kind Turn</span><p class="quote">"My stomach tightened into a knot."</p><p class="note">He braced for a huge payment — then her voice warmed, and fear melted into relief.</p></div>
+  </div>
+
+  <div class="panel" style="--accent:var(--c6)">
+    <div class="panel-head">⑥ The Package, a Week Later</div>
+    <div class="scene"><img src="{{IMG6}}" alt="The package">
+      <div class="bubble br" style="max-width:56%"><span class="who">Narration</span>"A week later, a small package arrived in the mail for me."</div>
+    </div>
+    <div class="panel-foot"><span class="tag">Theme / Lesson</span><p class="quote">"Honesty is its own reward."</p><p class="note">The arc closes: one honest note returned as a gift of trust.</p></div>
+  </div>
+
+</div>
+
+<div class="legend">
+  <h3>📘 How to read this story-arc legend</h3>
+  <ul>
+    <li><span class="arc">① Conflict</span> — "a loud, sharp sound of metal scraping against metal": panic behind the wheel.</li>
+    <li><span class="arc">② Temptation</span> — "Just drive away. No one will ever know." The street is completely empty.</li>
+    <li><span class="arc">③ Turning Point</span> — Dad's teaching wins; a trembling note goes under the wiper.<span class="para">Para 1</span></li>
+    <li><span class="arc">④ Tension</span> — the evening call; the apology tumbles out.<span class="para">Para 1</span></li>
+    <li><span class="arc">⑤ The Turn</span> — "Mrs. Gable's words hung in the air" — honesty praised, not punished.<span class="para">Para 1</span></li>
+    <li><span class="arc">⑥ Reward / Theme</span> — "A week later, a small package arrived" — trust returned; honesty is the best policy.<span class="para">Para 2</span></li>
+  </ul>
+</div>
+
+<div class="footer-note">Built from 读后续写2 · "The Mercedes Scratch" case · Full-body semi-realistic illustration style · All speech bubbles in English · ⑤ and ⑥ correspond to the two given paragraph openers.</div>
+
+</body>
+</html>

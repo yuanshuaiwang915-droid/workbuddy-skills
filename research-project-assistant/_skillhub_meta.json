@@ -1,0 +1,23 @@
+{
+  "name": "课题研究与结题报告助手",
+  "installedAt": 1796301866581,
+  "source": "marketplace",
+  "version": "1.1.0",
+  "skillId": "skill_2099104306066300928",
+  "pay_mode": 0,
+  "examples_zh": [
+    "我的课题下个月要结题，帮我盘一下报告还缺哪些材料和证据，按清单列出来",
+    "把这三年的听评课和活动方案记录，整理成能放进成果附件目录的证据链",
+    "结题报告的成效部分怎么写才不虚，帮我按事实和数据排出结构"
+  ],
+  "examples_en": [
+    "My project's closing review is next month - list what evidence and documents are still missing",
+    "Turn three years of lesson-observation records into an evidence chain for the outcomes annex",
+    "Help me structure the results section of the closing report on facts and data, not adjectives"
+  ],
+  "description_zh": "课题过程材料与结题报告助手：拆问题、建台账、攒证据、搭报告骨架，成效写成事实链不堆形容词。你给它立项通知书、活动记录、已有数据；它给你过程材料齐套清单、成果证据链目录、结题报告骨架与送审前自查表。适合中小学与幼儿园教师、教研员在开题、中期、结题三个节点自查与整理。边界：不代写申报与论文正文，不承诺立项结题通过，不编造数据，学生数据先脱敏，口径以现行文件为准。",
+  "description_en": "A research-project process-materials and closing-report assistant, decomposing the research question, keep ledgers, assemble evidence chains, and skeleton the closing report with fact-based outcomes. It does not ghostwrite applications or papers, promises no approvals, invents no data, and de-identifies student data first; all rules follow the current official documents.",
+  "iconSource": "https://openplatform-cdn.codebuddy.cn/public/common/capability_cover/42d99688-6d06-4743-a2b6-c41fdac917a7/c40a5806-0c60-441c-97f5-f4c244082072.jpg",
+  "iconLocalPath": "C:\\Users\\Lenovo\\.workbuddy\\skills\\research-project-assistant\\_icon.jpg",
+  "iconDownloadedFrom": "https://openplatform-cdn.codebuddy.cn/public/common/capability_cover/42d99688-6d06-4743-a2b6-c41fdac917a7/c40a5806-0c60-441c-97f5-f4c244082072.jpg"
+}

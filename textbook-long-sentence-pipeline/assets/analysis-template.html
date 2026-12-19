@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>__UNIT__ 长难句精讲 · 人教版（2019）选择性必修第一册</title>
+<!--
+  阶段2 模板使用说明（交付前删除本注释）
+  1. 替换 __UNIT__ / __TITLE__ / __COUNT__ / __SOURCE__ 占位符。
+  2. 每个句子复制一张 <article class="card">，id 依次 s1..sN，编号依次 U1-01..。
+  3. 原句标注只用 .s .o .p .v .mod .cj 六类 span，括号由 CSS 生成，切勿手打括号。
+  4. 不添加任何"单层/嵌套 N 层"角标。
+  5. 交付前跑 scripts/check_markup.py 校验。
+-->
+<style>
+  :root{
+    --ink:#1f2328; --ink-soft:#4b5158;
+    --green:#137a4b; --red:#d92b3a; --paren:#98a0a8;
+    --conj:#a35a00; --conj-bg:#fff5e6; --conj-bd:#e5a95c;
+    --paper:#f7f6f2; --card:#ffffff; --line:#e6e3db; --accent:#2f6b55;
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0;color:var(--ink);
+    background:
+      radial-gradient(1200px 600px at 12% -10%, #eef3ea 0%, rgba(238,243,234,0) 60%),
+      radial-gradient(900px 500px at 100% 0%, #f6efe6 0%, rgba(246,239,230,0) 55%),
+      var(--paper);
+    font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB","Source Han Sans SC",system-ui,sans-serif;
+    line-height:1.75;
+  }
+  .wrap{max-width:960px;margin:0 auto;padding:34px 20px 60px;}
+
+  /* ---------- 页头 ---------- */
+  header.top{
+    background:var(--card);border:1px solid var(--line);border-radius:18px;
+    padding:26px 28px 22px;box-shadow:0 8px 26px rgba(40,45,40,.06);
+    position:relative;overflow:hidden;
+  }
+  header.top::before{
+    content:"";position:absolute;left:0;top:0;bottom:0;width:6px;
+    background:linear-gradient(180deg,#2f6b55,#7fae8b);
+  }
+  .eyebrow{font-size:12.5px;letter-spacing:.14em;color:#7d857c;text-transform:uppercase;margin:0 0 6px;}
+  h1{margin:0 0 6px;font-size:25px;letter-spacing:.01em;line-height:1.35;}
+  h1 small{font-size:15px;font-weight:500;color:#6c746d;margin-left:6px;}
+  .sub{margin:0;color:var(--ink-soft);font-size:14px;}
+  .print-btn{
+    position:absolute;right:24px;top:24px;
+    border:1px solid #cbd4c9;background:#f4f7f2;color:#3d5548;
+    border-radius:10px;padding:7px 14px;font-size:13px;cursor:pointer;font-family:inherit;
+  }
+  .print-btn:hover{background:#e9f0e6;}
+
+  /* ---------- 图例 ---------- */
+  .legend{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;}
+  .legend h2{margin:0 0 10px;font-size:13.5px;letter-spacing:.08em;color:#75806f;font-weight:600;}
+  .legend ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px 20px;}
+  .legend li{font-size:13.5px;color:var(--ink-soft);}
+  .legend .demo{font-family:Georgia,"Times New Roman","Songti SC",serif;font-size:15px;}
+  .note{margin:10px 0 0;font-size:12.5px;color:#8b928a;line-height:1.7;border-top:1px dashed var(--line);padding-top:9px;}
+
+  /* ---------- 目录 ---------- */
+  .toc{display:flex;flex-wrap:wrap;gap:7px;margin:18px 0 6px;}
+  .toc a{font-size:12.5px;text-decoration:none;color:#4d5a50;border:1px solid #d9dfd5;background:#fff;border-radius:999px;padding:3px 10px;}
+  .toc a:hover{border-color:#9dbb9f;color:#2f6b55;}
+
+  /* ---------- 句子卡片 ---------- */
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:20px 24px 18px;margin:16px 0;box-shadow:0 3px 14px rgba(40,45,40,.045);
+    break-inside:avoid;page-break-inside:avoid;
+  }
+  .chead{display:flex;align-items:center;gap:10px;margin-bottom:12px;}
+  .no{font-size:12.5px;font-weight:700;letter-spacing:.06em;color:#fff;background:var(--accent);border-radius:7px;padding:3px 9px;}
+
+  .orig{
+    font-family:Georgia,"Times New Roman","Songti SC",serif;
+    font-size:17px;line-height:2.4;margin:0 0 6px;color:#20242a;
+    padding:2px 0 18px;border-bottom:1px dashed #eceae3;
+    text-wrap:pretty;
+  }
+
+  /* 谓语：红字 + 红下划线 + 下方爱心（px 定位，勿改 em） */
+  .v{
+    position:relative;font-weight:700;color:var(--red);
+    text-decoration:underline;text-decoration-color:var(--red);
+    text-decoration-thickness:2.5px;text-underline-offset:4px;
+    -webkit-text-decoration-color:var(--red);
+  }
+  .v::after{
+    content:"\2665";position:absolute;left:50%;bottom:-13px;
+    transform:translateX(-50%);font-size:9px;line-height:1;color:var(--red);
+    opacity:.92;text-decoration:none;pointer-events:none;
+    -webkit-text-decoration:none;
+  }
+  /* 主干：绿 */
+  .s,.o,.p{color:var(--green);font-weight:600;}
+  /* 修饰：括号（伪元素生成，结构上不可能套叠） */
+  .mod{color:#5c646c;}
+  .mod::before{content:"(";color:var(--paren);font-weight:400;padding-right:1px;}
+  .mod::after{content:")";color:var(--paren);font-weight:400;padding-left:1px;}
+  /* 并列连词：加框 */
+  .cj{
+    display:inline-block;padding:0 .34em;margin:0 .06em;
+    border:1.5px solid var(--conj-bd);border-radius:6px;
+    background:var(--conj-bg);color:var(--conj);font-weight:700;
+    font-size:.9em;line-height:1.5;letter-spacing:.02em;vertical-align:.06em;
+  }
+
+  /* 说明行 */
+  .row{display:grid;grid-template-columns:5.2em 1fr;gap:12px;margin-top:9px;}
+  .lab{font-size:12px;color:#7b857c;letter-spacing:.08em;font-weight:600;text-align:right;padding-top:3px;}
+  .txt{font-size:14.5px;color:#3a4048;line-height:1.85;}
+  .txt b{color:#26302a;}
+  .txt .k{color:var(--green);font-weight:600;}
+  ul.pts{margin:0;padding-left:1.15em;}
+  ul.pts li{margin:2px 0;font-size:14.5px;color:#3a4048;line-height:1.8;}
+
+  footer{margin-top:30px;text-align:center;color:#8d948c;font-size:12.5px;padding-top:18px;border-top:1px solid var(--line);}
+  .heart{display:block;font-size:17px;color:#e0656f;letter-spacing:.5em;margin-bottom:6px;}
+
+  @media (max-width:640px){
+    .wrap{padding:20px 12px 40px;}
+    header.top{padding:20px 18px;}
+    .print-btn{position:static;margin-top:12px;}
+    .legend ul{grid-template-columns:1fr;}
+    .orig{font-size:16px;line-height:2.5;}
+    .row{grid-template-columns:1fr;}
+    .lab{text-align:left;padding-top:0;}
+  }
+  @media print{
+    body{background:#fff;}
+    .wrap{max-width:100%;padding:0;}
+    header.top{box-shadow:none;}
+    .print-btn,.toc{display:none;}
+    .card{box-shadow:none;border-color:#ddd;break-inside:avoid;}
+    @page{margin:14mm 12mm;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <button class="print-btn" onclick="window.print()">打印 / 导出 PDF</button>
+    <p class="eyebrow">人教版（2019） · 选择性必修第一册 · __UNIT__</p>
+    <h1>__TITLE__<small>长难句精讲（阶段2 · 句法深度加工）</small></h1>
+    <p class="sub">共 __COUNT__ 句 ｜ 主语料：__SOURCE__</p>
+  </header>
+
+  <section class="legend">
+    <h2>标注图例</h2>
+    <ul>
+      <li><span class="demo"><span class="v">has witnessed</span></span> 谓语：<b style="color:#d92b3a">红字</b> ＋ 红色下划线 ＋ 下方小爱心</li>
+      <li><span class="demo"><span class="s">主语</span> / <span class="o">宾语</span> / <span class="p">表语</span></span> 主干成分：绿色</li>
+      <li><span class="demo"><span class="mod">介词短语 / 从句 / 非谓语</span></span> 修饰成分：圆括号</li>
+      <li><span class="demo"><span class="cj">and</span> <span class="cj">but</span> <span class="cj">or</span></span> 并列连词：加框突出</li>
+    </ul>
+    <p class="note">
+      标注约定：① 红色（字＋下划线＋爱心）<b>只给限定性谓语</b>（主句谓语及各从句谓语），非谓语动词不标谓语色；② 括号<b>只用并列、绝不套叠</b>——括号内的成分若还有修饰成分，<b>先收前一个括号，再开下一个括号</b>，全句呈"( )( )( )"的连括号形态，不出现"()"套"()"的"））"；③ 非谓语（不定式、动名词）充当表语或宾语时，<b>绿色与圆括号同时使用</b>——绿色示成分，括号示形式；④ 并列分句不属于修饰成分，<b>不加括号</b>，只标其内部成分并框出连词。
+    </p>
+  </section>
+
+  <nav class="toc">
+    <a href="#s1">1</a><a href="#s2">2</a><a href="#s3">3</a>
+  </nav>
+
+  <!-- ============ 示例卡片 1：限制性定语从句 ============ -->
+  <article class="card" id="s1">
+    <div class="chead"><span class="no">U1-01</span></div>
+    <p class="orig"><span class="s">The expert</span> <span class="mod">who <span class="v">had spent</span> <span class="o">years</span></span> <span class="mod">studying the organism</span> <span class="v">shared</span> <span class="o">his findings</span>.</p>
+    <div class="row"><span class="lab">结构分析</span><div class="txt">
+      主干：<b>The expert（主语）＋ shared（谓语）＋ his findings（宾语）</b>。附属成分：(who had spent years studying the organism) 为 who 引导的<span class="k">限制性定语从句</span>，修饰主语 expert；从句内部为「who（主语）＋ had spent（谓语）＋ years（宾语）＋ (studying the organism)（现在分词短语作状语）」。
+    </div></div>
+    <div class="row"><span class="lab">翻译</span><div class="txt">那位花了多年时间研究这种生物的专家分享了他的发现。</div></div>
+    <div class="row"><span class="lab">高考语法点</span><div class="txt"><ul class="pts">
+      <li>who 引导限制性定语从句：先行词指人，关系词在从句中作主语，不可省略</li>
+      <li>过去完成时 had spent：表示"过去的过去"，主句用一般过去时 shared</li>
+      <li>语法填空给词变形：spend years (in) doing sth，spend 后接动名词</li>
+    </ul></div></div>
+  </article>
+
+  <!-- ============ 示例卡片 2：非限制性定语从句（两段连括号） ============ -->
+  <article class="card" id="s2">
+    <div class="chead"><span class="no">U1-02</span></div>
+    <p class="orig"><span class="s">The old tree</span>, <span class="mod">which <span class="v">stands</span></span> <span class="mod">in the school yard</span>, <span class="v">has witnessed</span> <span class="o">a century of changes</span>.</p>
+    <div class="row"><span class="lab">结构分析</span><div class="txt">
+      主干：<b>The old tree（主语）＋ has witnessed（谓语）＋ a century of changes（宾语）</b>。附属成分：(which stands) (in the school yard) 两段括号连起来读，合起来是 which 引导的<span class="k">非限制性定语从句</span>，补充说明主语 tree；从句自身又切为两段括号（括号内不得再套括号）。
+    </div></div>
+    <div class="row"><span class="lab">翻译</span><div class="txt">这棵老树屹立在校园里，见证了一个世纪的变化。</div></div>
+    <div class="row"><span class="lab">高考语法点</span><div class="txt"><ul class="pts">
+      <li>非限制性定语从句：逗号隔开，which 指代 The old tree，不可用 that 引导</li>
+      <li>主句现在完成时 has witnessed：强调从过去延续到现在的影响</li>
+      <li>写作迁移：这种"主语 + which 从句 + 谓语"结构可用于读后续写的场景描写</li>
+    </ul></div></div>
+  </article>
+
+  <!-- ============ 示例卡片 3：with 复合结构 + 宾语从句（双重标注） ============ -->
+  <article class="card" id="s3">
+    <div class="chead"><span class="no">U1-03</span></div>
+    <p class="orig"><span class="mod">With <span class="s">the sun</span> <span class="v">setting</span></span> <span class="mod">behind the hills</span>, <span class="s">we</span> <span class="v">realized</span> <span class="mod"><span class="s">how much</span> <span class="s">we</span> <span class="v">had learned</span></span> <span class="mod">that day</span>.</p>
+    <div class="row"><span class="lab">结构分析</span><div class="txt">
+      附属成分在前：(With the sun setting behind the hills) 为 with 复合结构作伴随状语，with 后 the sun 是宾语、setting 是宾补（主动关系用现在分词）。主干：<b>we（主语）＋ realized（谓语）</b>，后接 how much 引导的<span class="k">宾语从句</span>（括号内三段连起来即该从句），从句内部为「we（主语）＋ had learned（谓语）＋ how much（宾语）＋ (that day)（时间状语）」。
+    </div></div>
+    <div class="row"><span class="lab">翻译</span><div class="txt">夕阳落在山后，我们意识到那天自己学到了多少东西。</div></div>
+    <div class="row"><span class="lab">高考语法点</span><div class="txt"><ul class="pts">
+      <li>with 复合结构：with + 宾语 + 宾补；主动关系用 doing，被动关系用 done</li>
+      <li>how much 引导宾语从句，从句用陈述语序（we had learned，不是 had we learned）</li>
+      <li>过去完成时 had learned：主句 realized 为过去时，从句动作发生在主句之前</li>
+    </ul></div></div>
+  </article>
+
+  <footer>
+    <span class="heart">♥ ♥ ♥</span>
+    人教版（2019）选择性必修第一册 · __UNIT__ 长难句精讲 ｜ 共 __COUNT__ 句
+  </footer>
+
+</div>
+</body>
+</html>

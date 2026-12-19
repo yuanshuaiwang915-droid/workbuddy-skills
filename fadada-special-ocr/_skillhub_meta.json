@@ -1,0 +1,11 @@
+{
+  "name": "OCR扫描识别",
+  "installedAt": 1792246040132,
+  "source": "marketplace",
+  "version": "1.0.0",
+  "skillId": "skill_2084453412540092416",
+  "description_zh": "对扫描版PDF、图片、拍照件、截图等图像材料进行OCR文字识别。适用于判决书扫描件、合同扫描件、证照照片等场景，是标准PDF读取能力在图像型材料下的兜底补充。",
+  "description_en": "Perform OCR text recognition on image materials such as scanned PDFs, images, photographed documents and screenshots. It applies to scanned judgment documents, scanned contracts, photos of certificates and licenses, acting as a fallback supplement to standard PDF reading functions for image-type materials.",
+  "iconSource": "letter:auto",
+  "installedContentHash": "sha256:1551b54ae136826b8bc6627e115a78d199df65150760550a635cfa698dbe7c52"
+}

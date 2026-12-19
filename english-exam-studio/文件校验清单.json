@@ -1,0 +1,267 @@
+[
+  {
+    "path": "assets/dictionary-catalog.jsonl.gz",
+    "size": 16158215,
+    "sha256": "d080318b86482f2206aea840ab3b20ad6c73c42c7375fcafbae29be489aa7eb3"
+  },
+  {
+    "path": "assets/dictionary-source.json",
+    "size": 1558,
+    "sha256": "c249018069a19b2dc0fdec816916fd8f737b235c4cff8f9329fc1530938355bd"
+  },
+  {
+    "path": "assets/ECDICT-LICENSE.txt",
+    "size": 1063,
+    "sha256": "f8552dd246f61a4e064569eae6194a01c6b3d63b03bf27c6ca863593c549ed0f"
+  },
+  {
+    "path": "assets/legacy-dictionary.json",
+    "size": 55719,
+    "sha256": "4d4d97b889513c251236bf59d258ca7467b28ed15da97b040d8e37483651a4e5"
+  },
+  {
+    "path": "assets/lesson.html",
+    "size": 483532,
+    "sha256": "3230ef87b5c172970b5f874a2c96eea84518eab9196f73a5ba1dbe26e9c5d68b"
+  },
+  {
+    "path": "assets/offline-dictionary.json",
+    "size": 7385434,
+    "sha256": "8371b389c5aeef380bcf4b485e652a5180747bd82449b494d8cdaee19d3dd5c9"
+  },
+  {
+    "path": "assets/reference-vocabulary.json",
+    "size": 460180,
+    "sha256": "e50548cd23e307a3299d21dbc1ab83ebf5553bf8824c81cb321dd53678a381e4"
+  },
+  {
+    "path": "assets/seven-logic-guide.json",
+    "size": 14518,
+    "sha256": "8f3eac1243005bbe2ef22ddbcb7d60f359a80fd61b0e8462eec034f8318630cf"
+  },
+  {
+    "path": "assets/template-manifest.json",
+    "size": 2662,
+    "sha256": "dec5e87bb7bfd22ab4bf809dbf12c73c10c2e179cf0003695574e526ea30ae9f"
+  },
+  {
+    "path": "references/api-options.md",
+    "size": 5852,
+    "sha256": "f03d2b3baf32d811678eeb1e65cf4c9c0f54acb80748084d0695e0834521c8f6"
+  },
+  {
+    "path": "references/curriculum-vocabulary.md",
+    "size": 1731,
+    "sha256": "18f1b5cf071e7351e1f42c05cd20dfb9333ca6a26f14b5ec6cf9bfdac748f951"
+  },
+  {
+    "path": "references/listening.md",
+    "size": 7145,
+    "sha256": "e580f182939044e6a803f29108b70dda9dbcb57e8d750fcd86eedaac5bde85a3"
+  },
+  {
+    "path": "references/local-resources.md",
+    "size": 487,
+    "sha256": "834685ab63a32032706902b11df8ec937b968d67b958a56c78bf5005dfdd8511"
+  },
+  {
+    "path": "references/offline-dictionary.md",
+    "size": 2276,
+    "sha256": "5d68bc6cfd772670e32f284aa3f1fb5da113e90822b1fcdc0a16441f8d1ef097"
+  },
+  {
+    "path": "references/online-dictionaries.md",
+    "size": 5562,
+    "sha256": "8fc28cfe0c91bcb09e22b2d560aa350e6d9c2ef9fee8d0bab4faa254a1cc55b2"
+  },
+  {
+    "path": "references/platforms.md",
+    "size": 4279,
+    "sha256": "58da072e69c6df2c32b280dbe3aa2e4c32c2ccf64db2a91aa446238deb66b88d"
+  },
+  {
+    "path": "references/reading-map.md",
+    "size": 2354,
+    "sha256": "6229e477e773786ab50e0f2b0192ee0ecef65ee2d29e3fa13cc2ece848649a8b"
+  },
+  {
+    "path": "references/regression.md",
+    "size": 16434,
+    "sha256": "86ff8e8aaecd71d6eb649b202e54f87a15a6262ed2b40f352733849a5bcd3adf"
+  },
+  {
+    "path": "references/schema.md",
+    "size": 21576,
+    "sha256": "b4e2a7018adb015accaa03ee2b18d792630389f74d5a68980f4e57b39e8acfdb"
+  },
+  {
+    "path": "references/selected-sections.md",
+    "size": 2362,
+    "sha256": "099d6b6fa717d108dda08dcbadc9b58127b016aad15a367696e7b9dea7ba028a"
+  },
+  {
+    "path": "references/sentence-teaching.md",
+    "size": 4860,
+    "sha256": "e66b5ca10a4bac3bf9febaf567f13bc711fbd076e507f3d66bcbc1fe3f83eb01"
+  },
+  {
+    "path": "references/seven-logic.md",
+    "size": 3594,
+    "sha256": "e9e4233bb1e22e9a79837e3d6cdbfc323a92d29b2e9bbf180c561e40bae35f6b"
+  },
+  {
+    "path": "references/source-verification.md",
+    "size": 7451,
+    "sha256": "145eb40e49273b221aa9349d12751fa2ae1f40d8cbcd8de3eb69094cd85f34b6"
+  },
+  {
+    "path": "references/teaching-design.md",
+    "size": 7139,
+    "sha256": "55e2181cf988d0f55b9b7acdfea04683eccf5567459fc7caf3d8d7f4a38eba90"
+  },
+  {
+    "path": "references/teaching-schema.md",
+    "size": 4289,
+    "sha256": "73c178502c3cc11dbbec3cc3681e0c5d84aac53040e736888903b5d032cae9fb"
+  },
+  {
+    "path": "references/teaching-sources.md",
+    "size": 2158,
+    "sha256": "bbbabb6218cea7a2310388b404e0c8dc903b07dfe8257bc8ecccfc7f9a8fbbeb"
+  },
+  {
+    "path": "references/transfer-library.md",
+    "size": 3134,
+    "sha256": "abc38d30945c19db23bcc1f9ecdebecde8aea04fe017afce1454a4b28f757dad"
+  },
+  {
+    "path": "references/vocabulary-reference.md",
+    "size": 3286,
+    "sha256": "f969d59135b6f350ab8541c9f5ddb4f76144570c3da8a418acf255b62132165c"
+  },
+  {
+    "path": "references/豆包与WorkBuddy使用英语课件Skill—五步简明教程.txt",
+    "size": 3192,
+    "sha256": "7fa4c52c1e4f26d0634263e1d1c60dfa52e243f00ce537f9d00194989dd4544e"
+  },
+  {
+    "path": "scripts/answer_audit.py",
+    "size": 7027,
+    "sha256": "206f95ad9c34c5a691428e9f1cc34d63385d7bc1ac1287f74a1674ab1e5f22d6"
+  },
+  {
+    "path": "scripts/answers.py",
+    "size": 7164,
+    "sha256": "0f5dd8978790880e0d52ad725365aae11bfcc894a9c138dbf5a6eb67ff910c42"
+  },
+  {
+    "path": "scripts/audio.py",
+    "size": 16986,
+    "sha256": "cec6cd035eb46a252bd018d65c550212addf919fe3161df00d361b2a8606e709"
+  },
+  {
+    "path": "scripts/audio_wiring.py",
+    "size": 7241,
+    "sha256": "335a2cd6ec0e5ea477db7126decf21de1832723312462b23c580074f37cc72f8"
+  },
+  {
+    "path": "scripts/build.py",
+    "size": 24230,
+    "sha256": "589d5c065d480b339f62919c1efc225f6db4b072c92cf95a94b0a248d7f6a4c2"
+  },
+  {
+    "path": "scripts/build_section.py",
+    "size": 6188,
+    "sha256": "9bb204a05fce85b030841b200ccea2836e5ae858c2393c5b2580b02c32ecc906"
+  },
+  {
+    "path": "scripts/doctor.py",
+    "size": 6423,
+    "sha256": "1a7d0276e4ee80a8d983aaa910e91949d8b5d5abdfd60de19da7a27b98fa2240"
+  },
+  {
+    "path": "scripts/entrypoint.py",
+    "size": 709,
+    "sha256": "3b9db8ffbb5deba7b70b2c4d69fecf733c805524388e63b75d4471fccb12e891"
+  },
+  {
+    "path": "scripts/extract.py",
+    "size": 1466,
+    "sha256": "cf61981a7ca62cc57272cb0005eb44d889ff7eab3a3bb42907323d8d604f9fcd"
+  },
+  {
+    "path": "scripts/lesson_scope.py",
+    "size": 1299,
+    "sha256": "0dcdc9a9ad76d1e6dd84c6454a6a5b9c7e28b54c77bc9f2e9d431f3a163a67d9"
+  },
+  {
+    "path": "scripts/offline_dictionary.py",
+    "size": 4470,
+    "sha256": "e0d0277026d4773715a0751ffbd52cf1f2529215c1d370a7085dd7b2961ff639"
+  },
+  {
+    "path": "scripts/parts.py",
+    "size": 5322,
+    "sha256": "c1751e8376580f2f6bb37d6a5adfb39eae9a602fbf1c9bb1ddcd3f2339d33961"
+  },
+  {
+    "path": "scripts/platform_tools.py",
+    "size": 3907,
+    "sha256": "cc8c6785f75f7475a2e94452c529d1949c531a5b28010a9b59574714cbf4f205"
+  },
+  {
+    "path": "scripts/preflight.py",
+    "size": 1586,
+    "sha256": "0d38194dc86bc8b710875cc11a4a34a9a7fcd410afa5dfbc23b95b7b00ad7ef3"
+  },
+  {
+    "path": "scripts/preview.py",
+    "size": 3341,
+    "sha256": "7ff41b1eac8b2b8378edba8b73ddd7f139faecf1d3110f4af4671c634ff71954"
+  },
+  {
+    "path": "scripts/quality_gate.py",
+    "size": 13326,
+    "sha256": "b9f195993c6fbb52319a901ec51d7d0b97b1e4e8f58e1d58415847b9db2d9f51"
+  },
+  {
+    "path": "scripts/quotes.py",
+    "size": 4757,
+    "sha256": "e9ea4c1475951c1408e31ff6b0a4a3e5d1896214ebc28a942e6e60d0fd4c0d5f"
+  },
+  {
+    "path": "scripts/reading_map.py",
+    "size": 2730,
+    "sha256": "3eafc65a7ab76b710a9ef588cc10427c5420c6af28b7b01b9b5685dfbef042de"
+  },
+  {
+    "path": "scripts/scaffold.py",
+    "size": 9536,
+    "sha256": "464a3d8c2a0c93d723dc2798934f7ffe5729247087919d4239eacc8d13a2dca2"
+  },
+  {
+    "path": "scripts/teaching_gate.py",
+    "size": 9029,
+    "sha256": "83f285eb85406b5ce8357587da649f4aaac6020a89034f16a6186bc992c3fe1f"
+  },
+  {
+    "path": "scripts/transfer_library.py",
+    "size": 5876,
+    "sha256": "156f0b537a3ce0c602830b43c475685f8b52217f5b7d5128cdbf3deb510e2ffc"
+  },
+  {
+    "path": "scripts/verify_output.py",
+    "size": 4054,
+    "sha256": "3dcddf737f4f571d14ecfc25ff27ef7fa251e88ae307df1a21c5bd0336b47c0e"
+  },
+  {
+    "path": "scripts/word_reference.py",
+    "size": 2398,
+    "sha256": "af44157a8b796af0236f86b26bc37c87af2b60fc014de631e33f0597f742a5c1"
+  },
+  {
+    "path": "SKILL.md",
+    "size": 20308,
+    "sha256": "ed0b917ad7cd2597f94caebdc9ff7c954e1ab93a66cc6fc78b1147edecaaf541"
+  }
+]

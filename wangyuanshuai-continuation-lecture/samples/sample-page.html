@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>读后续写讲评</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+    --ink:#111; --paper:#fffaf3; --card:#fff; --line:#2b2b2b;
+    --c1:#e74c3c; --c2:#8e44ad; --c3:#2980b9; --c4:#e67e22; --c5:#27ae60; --c6:#e84393;
+    --ci:#e74c3c; --cd:#8e44ad; --ca:#2980b9; --ce:#e67e22;
+  }
+  *{box-sizing:border-box;}
+  html{font-size:16px; scroll-behavior:smooth;}
+  body{
+    margin:0; padding:0 20px 80px;
+    background:
+      radial-gradient(circle at 12% 8%, #fff0e0 0, transparent 40%),
+      radial-gradient(circle at 88% 6%, #eaf4ff 0, transparent 38%),
+      var(--paper);
+    font-family:'Nunito','PingFang SC','Microsoft YaHei',-apple-system,'Segoe UI',sans-serif;
+    color:var(--ink); line-height:1.65;
+  }
+  h1,h2,h3,.en,.panel-head,.tag,.chip,.bar,.nav a,.btn{font-family:'Fredoka','PingFang SC','Microsoft YaHei',sans-serif;}
+  a{color:inherit;}
+
+  /* ===== 顶部单行工具栏（仿听力精讲页 41px 规格） ===== */
+  .bar{
+    position:sticky; top:0; z-index:60; height:46px; margin:0 -20px 22px; padding:0 12px;
+    display:flex; align-items:center; gap:8px; white-space:nowrap;
+    background:#fffdf8; border-bottom:3px solid var(--line); box-shadow:0 3px 0 rgba(43,43,43,.08);
+    font-size:13px;
+  }
+  .bar .brand{font-weight:700; font-size:13px; letter-spacing:.2px; color:#222; flex:none;}
+  .bar .brand b{color:var(--c1);}
+  .nav{display:flex; flex-wrap:nowrap; overflow-x:auto; gap:4px; flex:1; scrollbar-width:thin;}
+  .nav a{
+    flex:none; text-decoration:none; font-size:12px; font-weight:600; color:#444;
+    padding:4px 9px; border:2px solid transparent; border-radius:14px; cursor:pointer;
+  }
+  .nav a:hover{background:#fff1e4;}
+  .nav a.active{background:var(--line); color:#fff; border-color:var(--line);}
+  .bar .tools{display:flex; gap:4px; flex:none;}
+  .btn{
+    font-size:12px; font-weight:600; cursor:pointer; padding:4px 9px; border-radius:10px;
+    border:2px solid var(--line); background:#fff; color:#222; line-height:1.3;
+  }
+  .btn:hover{background:#fff1e4;}
+  .btn.primary{background:var(--c1); color:#fff;}
+  .btn.green{background:var(--c5); color:#fff;}
+  .btn.blue{background:var(--c3); color:#fff;}
+
+  /* ===== 通用版心 ===== */
+  .wrap{max-width:1280px; margin:0 auto;}
+  .titlebar{text-align:center; margin:6px 0 20px;}
+  .titlebar h1{font-size:clamp(26px,3.8vw,46px); margin:0 0 6px; letter-spacing:.4px;}
+  .titlebar .sub{font-size:clamp(14px,1.7vw,20px); font-weight:600; color:#333;}
+  .titlebar .sub b{color:var(--c1);}
+  .titlebar .sub .ar{color:#bbb; margin:0 6px;}
+  .flow{
+    max-width:1080px; margin:0 auto 26px; display:flex; flex-wrap:wrap; justify-content:center; gap:8px;
+  }
+  .flow span{
+    font-size:13px; font-weight:700; background:#fff; border:3px solid var(--line); border-radius:22px;
+    padding:5px 14px; box-shadow:3px 3px 0 rgba(43,43,43,.12);
+  }
+  .flow span.hot{background:#ffe9e5;}
+  .flow i{font-style:normal; color:#aaa; align-self:center;}
+
+  section{max-width:1280px; margin:0 auto 40px; scroll-margin-top:60px;}
+  .sec-head{display:flex; align-items:center; gap:12px; margin:0 0 14px; flex-wrap:wrap;}
+  .sec-num{
+    width:38px; height:38px; flex:none; border-radius:50%; background:var(--line); color:#fff;
+    display:flex; align-items:center; justify-content:center; font-family:'Fredoka',sans-serif;
+    font-weight:700; font-size:19px; box-shadow:3px 3px 0 rgba(43,43,43,.2);
+  }
+  .sec-head h2{font-size:clamp(20px,2.4vw,28px); margin:0;}
+  .sec-head .hint{font-size:13px; color:#666; font-weight:600; margin-left:auto;}
+  .lead{
+    background:#fff; border:3px solid var(--line); border-left:8px solid var(--c3);
+    border-radius:12px; padding:12px 16px; margin:0 0 16px; font-size:15px;
+    box-shadow:4px 4px 0 rgba(43,43,43,.10);
+  }
+  .lead b{color:var(--c3);}
+
+  .grid2{display:grid; grid-template-columns:repeat(2,1fr); gap:22px;}
+  .grid5{display:grid; grid-template-columns:repeat(5,1fr); gap:14px;}
+  @media(max-width:980px){.grid2{grid-template-columns:1fr;} .grid5{grid-template-columns:repeat(2,1fr);}}
+  @media(max-width:600px){.grid5{grid-template-columns:1fr;}}
+
+  .card{
+    background:var(--card); border:4px solid var(--line); border-radius:16px; overflow:hidden;
+    box-shadow:6px 6px 0 rgba(43,43,43,.12); display:flex; flex-direction:column;
+  }
+  .card-head{
+    background:var(--accent,#333); color:#fff; font-weight:700; font-size:clamp(16px,1.7vw,21px);
+    padding:9px 14px; border-bottom:4px solid var(--line); display:flex; align-items:center; gap:8px;
+  }
+  .card-head .n{background:#fff; color:var(--accent,#333); border-radius:50%; width:26px; height:26px; display:inline-flex; align-items:center; justify-content:center; font-size:15px; flex:none;}
+  .card-body{padding:14px 16px 16px; font-size:15px;}
+  .card-body p{margin:0 0 10px;}
+  .card-body ul{margin:0 0 10px; padding-left:20px;}
+  .card-body li{margin-bottom:5px;}
+  .card-body .en{font-size:15px;}
+  .quote-en{
+    background:#f7f3ec; border-left:5px solid var(--c4); border-radius:8px;
+    padding:8px 12px; margin:8px 0; font-family:'Nunito',sans-serif; font-size:14.5px;
+  }
+
+  /* ===== 原文分段 ===== */
+  .passage{background:#fff; border:4px solid var(--line); border-radius:16px; overflow:hidden; box-shadow:6px 6px 0 rgba(43,43,43,.12);}
+  .para-row{display:flex; border-bottom:3px solid var(--line);}
+  .para-row:last-child{border-bottom:none;}
+  .para-no{
+    flex:none; width:56px; background:#f2ece2; border-right:3px solid var(--line);
+    display:flex; align-items:center; justify-content:center; font-family:'Fredoka',sans-serif;
+    font-weight:700; font-size:20px; color:#555;
+  }
+  .para-txt{padding:14px 16px; font-size:15.5px; line-height:1.8;}
+  .para-txt mark{background:#ffe6a8; border-bottom:2px solid var(--c4); padding:0 2px; border-radius:3px;}
+  .clue{display:none; margin-top:10px; background:#fff8e8; border:2px dashed var(--c4); border-radius:10px; padding:9px 12px; font-size:14px;}
+  .clue.show{display:block;}
+  .clue b{color:var(--c4);}
+  .opener{
+    display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:18px;
+  }
+  @media(max-width:760px){.opener{grid-template-columns:1fr;}}
+  .opener .oc{background:#fff; border:4px solid var(--line); border-radius:14px; padding:12px 16px; box-shadow:5px 5px 0 rgba(43,43,43,.12);}
+  .opener .oc .lab{font-family:'Fredoka',sans-serif; font-weight:700; color:#fff; background:var(--c5); border:3px solid var(--line); border-radius:20px; padding:2px 12px; font-size:14px; display:inline-block; margin-bottom:8px;}
+  .opener .oc.p2 .lab{background:var(--c6);}
+  .opener .oc .en{font-size:17px; font-weight:700;}
+  .opener .oc small{color:#666; display:block; margin-top:6px;}
+
+  /* ===== 揭示按钮 / 答案块 ===== */
+  .reveal-btn{
+    display:inline-block; cursor:pointer; border:3px solid var(--line); border-radius:12px;
+    background:#fff; color:#222; font-family:'Fredoka','PingFang SC',sans-serif; font-weight:600;
+    font-size:14px; padding:6px 14px; margin-top:6px; box-shadow:3px 3px 0 rgba(43,43,43,.15);
+  }
+  .reveal-btn:hover{background:#fff1e4;}
+  .reveal-btn.on{background:#222; color:#fff;}
+  .ans{display:none; margin-top:10px; border-radius:10px; padding:10px 13px; background:#f4fbf6; border:2px solid #bfe3c9;}
+  .ans.show{display:block;}
+  .ans.plain{background:#fff8e8; border-color:#f0d9a0;}
+  .ans h4{margin:0 0 6px; font-size:15px;}
+  .ans ul{margin:0; padding-left:20px;}
+  .ans li{margin-bottom:5px;}
+  .mini-reveal{cursor:pointer; border:2px solid var(--line); border-radius:9px; background:#fff; font-size:13px; font-weight:700; padding:3px 10px; font-family:'Fredoka','PingFang SC',sans-serif;}
+  .mini-reveal:hover{background:#ffe9e5;}
+
+  /* ===== CTTPP 小测 ===== */
+  .quiz-item{border:3px solid var(--line); border-radius:12px; background:#fff; padding:12px 14px; margin-bottom:12px; box-shadow:4px 4px 0 rgba(43,43,43,.1);}
+  .quiz-item .q{font-weight:700; margin-bottom:8px;}
+  .opts{display:flex; flex-wrap:wrap; gap:8px;}
+  .opt{cursor:pointer; border:2px solid var(--line); border-radius:10px; padding:5px 12px; font-size:14px; background:#fff;}
+  .opt:hover{background:#eef6ff;}
+  .opt.right{background:#d6f5df; border-color:#1e8449;}
+  .opt.wrong{background:#ffdcd8; border-color:#c0392b;}
+  .fb{display:none; margin-top:8px; font-size:14px; font-weight:700;}
+  .fb.show{display:block;}
+
+  /* ===== 六幕分镜 ===== */
+  .scene{position:relative; background:#fbf7f2; border-bottom:4px solid var(--line); line-height:0; overflow:hidden;}
+  .scene svg{display:block; width:100%; height:auto;}
+  .bubble{
+    position:absolute; background:#fff; color:#111; border:4px solid var(--line); border-radius:18px;
+    padding:8px 13px; font-family:'Fredoka',sans-serif; font-weight:600;
+    font-size:clamp(13px,1.5vw,19px); line-height:1.25; max-width:60%;
+    box-shadow:3px 3px 0 rgba(43,43,43,.18); z-index:3;
+  }
+  .bubble::after{content:""; position:absolute; width:0; height:0; border:11px solid transparent;}
+  .bubble .who{display:block; font-weight:800; font-size:11px; letter-spacing:.8px; text-transform:uppercase; color:var(--accent); margin-bottom:2px;}
+  .bubble.tl{top:10px; left:10px;} .bubble.tl::after{bottom:-22px; left:24px; border-top-color:#fff;}
+  .bubble.tr{top:10px; right:10px; text-align:right;} .bubble.tr::after{bottom:-22px; right:24px; border-top-color:#fff;}
+  .bubble.bl{bottom:10px; left:10px;} .bubble.bl::after{top:-22px; left:24px; border-bottom-color:#fff;}
+  .bubble.br{bottom:10px; right:10px; text-align:right;} .bubble.br::after{top:-22px; right:24px; border-bottom-color:#fff;}
+  .panel-foot{background:#fdfbf8; padding:12px 15px 15px;}
+  .tag{display:inline-block; font-weight:600; font-size:13px; color:#fff; background:var(--accent); padding:2px 12px; border-radius:20px; margin-bottom:8px; border:2px solid var(--line);}
+  .para{
+    display:inline-block; font-size:11px; font-weight:800; color:#fff; background:#2b2b2b;
+    border-radius:8px; padding:1px 7px; margin-left:6px; vertical-align:2px; font-family:'Fredoka',sans-serif;
+  }
+  .panel-foot .quote{margin:0 0 6px; font-weight:800; font-size:16px; line-height:1.35; font-family:'Nunito',sans-serif;}
+  .panel-foot .note{margin:0; font-size:13.5px; line-height:1.45; color:#444;}
+  .chips{display:flex; flex-wrap:wrap; gap:6px; margin:4px 0 10px;}
+  .chip{font-size:12px; font-weight:700; border:2px solid var(--line); border-radius:16px; padding:2px 10px; color:#fff;}
+  .chip.i{background:var(--ci);} .chip.d{background:var(--cd);} .chip.a{background:var(--ca);} .chip.e{background:var(--ce);}
+  .chip small{font-weight:600; opacity:.92;}
+  .draft{background:#f3f0ea; border:2px dashed #999; border-radius:9px; padding:8px 11px; font-size:14px; margin-bottom:8px;}
+  .draft i{font-family:'Nunito',sans-serif;}
+  .final{background:#eef7ff; border-left:5px solid var(--c3); border-radius:9px; padding:9px 12px; font-size:14.5px; margin:0 0 6px; font-family:'Nunito',sans-serif;}
+  .analysis{font-size:13.5px; color:#333; margin:6px 0 0;}
+
+  /* ===== 故事弧线 legend ===== */
+  .legend{max-width:1280px; margin:24px auto 0; background:#fff; border:4px solid var(--line); border-radius:16px; padding:16px 22px; box-shadow:6px 6px 0 rgba(43,43,43,.12);}
+  .legend h3{font-size:19px; margin:0 0 8px;}
+  .legend ul{margin:0; padding-left:22px; font-size:14px; line-height:1.8;}
+  .legend .arc{font-family:'Fredoka',sans-serif; font-weight:600; color:#222;}
+
+  /* ===== 五个关键位置 / 逐句 ===== */
+  .keytab{width:100%; border-collapse:collapse; background:#fff; border:3px solid var(--line); border-radius:12px; overflow:hidden; font-size:14.5px;}
+  .keytab th,.keytab td{border:2px solid var(--line); padding:8px 11px; text-align:left; vertical-align:top;}
+  .keytab th{background:#f2ece2; white-space:nowrap;}
+  .keytab td:first-child{font-family:'Fredoka',sans-serif; font-weight:700; text-align:center; width:46px; font-size:18px;}
+  .sentbox{background:#fff; border:4px solid var(--line); border-radius:14px; padding:14px 16px; box-shadow:5px 5px 0 rgba(43,43,43,.12);}
+  .sentbox .para-label{font-family:'Fredoka',sans-serif; font-weight:700; font-size:16px; margin:0 0 8px; color:#fff; background:var(--c5); display:inline-block; padding:2px 12px; border-radius:16px; border:2px solid var(--line);}
+  .sentbox .para-label.p2{background:var(--c6);}
+  .sent{
+    cursor:pointer; border-radius:6px; padding:1px 3px; font-size:15px; line-height:2.05;
+    border-bottom:2px solid transparent;
+  }
+  .sent:hover{background:#fff3d9;}
+  .sent.active{background:#ffe6a8; border-bottom-color:var(--c4);}
+  .sent .badge{font-family:'Fredoka',sans-serif; color:#fff; background:var(--c1); border-radius:50%; padding:0 5px; font-size:12px; margin-left:3px; vertical-align:2px;}
+  .sent-tip{display:none;}
+  .sent-panel{
+    display:none; margin-top:12px; background:#fffaf0; border:3px solid var(--c4); border-radius:12px; padding:11px 14px; font-size:14px;
+  }
+  .sent-panel.show{display:block;}
+  .sent-panel .sp-en{font-weight:800; font-size:15px; margin:0 0 6px; font-family:'Nunito',sans-serif;}
+  .sent-panel .sp-tag{display:inline-block; font-size:12px; font-weight:700; background:var(--c4); color:#fff; border-radius:12px; padding:1px 9px; margin-right:6px;}
+
+  /* ===== 挖空检测 ===== */
+  .blank{position:relative; display:inline-block; margin:0 2px;}
+  .blank input{
+    width:var(--w,9ch); min-width:6ch; border:none; border-bottom:2.5px solid var(--c3); background:#f0f8ff;
+    text-align:center; font-size:1em; font-family:'Nunito',sans-serif; padding:1px 2px; outline:none; color:#111;
+  }
+  .blank input:focus{background:#fff3d9;}
+  .kans{
+    display:none; position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);
+    background:#fff8d6; border:2px solid var(--c4); border-radius:6px; padding:0 5px;
+    font-size:1em; font-weight:800; white-space:nowrap; z-index:2; cursor:pointer;
+  }
+  .blank.show .kans{display:block;}
+  .blank.ok input{background:#d6f5df; border-bottom-color:#1e8449;}
+  .blank.no input{background:#ffdcd8; border-bottom-color:#c0392b;}
+  .qline{font-size:15px; line-height:2.1; margin:0 0 10px; font-family:'Nunito',sans-serif;}
+
+  /* ===== 结尾策略 tabs ===== */
+  .tabs{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;}
+  .tab{cursor:pointer; border:3px solid var(--line); border-radius:14px; background:#fff; padding:7px 16px; font-family:'Fredoka','PingFang SC',sans-serif; font-weight:700; font-size:15px; box-shadow:3px 3px 0 rgba(43,43,43,.12);}
+  .tab.active{background:var(--line); color:#fff;}
+  .tabpane{display:none;}
+  .tabpane.show{display:block;}
+
+  /* ===== 自查清单 ===== */
+  .check{display:flex; align-items:flex-start; gap:10px; background:#fff; border:3px solid var(--line); border-radius:12px; padding:10px 14px; margin-bottom:10px; font-size:15px; cursor:pointer; box-shadow:4px 4px 0 rgba(43,43,43,.1);}
+  .check input{width:20px; height:20px; flex:none; margin-top:3px; accent-color:var(--c5);}
+  .check.done{background:#eefaf1; text-decoration:line-through; color:#666;}
+  .model{background:#fff; border:4px solid var(--line); border-radius:16px; padding:16px 18px; box-shadow:6px 6px 0 rgba(43,43,43,.12); font-family:'Nunito',sans-serif; font-size:15px; line-height:1.9;}
+  .model h4{font-family:'Fredoka',sans-serif; margin:0 0 6px; font-size:17px;}
+  .footer-note{max-width:1280px; margin:26px auto 0; text-align:center; font-size:13px; color:#666; line-height:1.8;}
+  .kbd{display:inline-block; border:2px solid var(--line); border-radius:6px; padding:0 6px; font-size:12px; background:#fff;}
+
+  @media print{
+    .bar{position:static;} .btn,.reveal-btn,.mini-reveal{display:none !important;}
+    .ans,.clue,.sent-panel{display:block !important;}
+    .kans{display:block !important;}
+    body{background:#fff;}
+  }
+
+  /* ===== 一题两写 · 积木块升级范文 ===== */
+  .mtabs{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 14px;}
+  .mtab{cursor:pointer;border:3px solid var(--line);border-radius:14px;background:#fff;padding:7px 16px;font-family:'Fredoka','PingFang SC',sans-serif;font-weight:700;font-size:15px;box-shadow:3px 3px 0 rgba(43,43,43,.12);}
+  .mtab.active{background:var(--c2);color:#fff;}
+  .mhint{font-size:13px;color:#666;}
+  .mpane{display:none;} .mpane.show{display:block;}
+  .bsrc{background:#fff8e8;border:3px dashed var(--c4);border-radius:12px;padding:10px 14px;font-size:14px;line-height:1.75;margin:0 0 14px;}
+  .bsrc b{color:#a8681b;}
+  .bs{cursor:pointer;border-bottom:2px dotted var(--c2);border-radius:3px;padding:1px 1px;transition:background .15s;}
+  .bs:hover{background:#f3e8ff;}
+  .bs.active{background:#ffe6a8;border-bottom-color:var(--c4);}
+  .bs::after{content:attr(data-tag);display:none;font-family:'Fredoka','PingFang SC',sans-serif;font-size:11px;font-weight:700;color:#fff;background:var(--c2);border-radius:9px;padding:1px 7px;margin-left:5px;vertical-align:2px;white-space:nowrap;}
+  #mB.alltags .bs::after{display:inline-block;}
+  .bs-all-btn{cursor:pointer;border:3px solid var(--line);border-radius:12px;background:#fff;padding:6px 14px;font-family:'Fredoka','PingFang SC',sans-serif;font-weight:700;font-size:14px;box-shadow:3px 3px 0 rgba(43,43,43,.12);margin-top:12px;}
+  .bs-all-btn.on{background:var(--c4);color:#fff;}
+  .bspanel{background:#fffaf0;border:3px solid var(--c4);border-radius:12px;padding:12px 15px;font-size:14px;line-height:1.75;margin:12px 0 0;min-height:50px;}
+  .bspanel .bt{font-family:'Fredoka','PingFang SC',sans-serif;font-weight:700;color:#fff;background:var(--c4);border-radius:12px;padding:2px 10px;font-size:13px;display:inline-block;margin-bottom:6px;}
+  .bspanel .be{font-family:'Nunito',sans-serif;background:#eef7ff;border-left:4px solid var(--c3);border-radius:7px;padding:6px 10px;margin:7px 0;font-size:14px;}
+  .bspanel .bw{color:#444;}
+  .bslist{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:10px;}
+  .bslist th,.bslist td{border:2px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top;}
+  .bslist th{background:var(--line);color:#fff;font-family:'Fredoka','PingFang SC',sans-serif;}
+  .bslist td:first-child{white-space:nowrap;font-weight:700;}
+  .cmp{background:#eefaf1;border-left:6px solid var(--c5);border-radius:10px;padding:11px 15px;font-size:14px;line-height:1.85;margin-top:16px;}
+  .cmp b{color:var(--c5);}
+  @media print{ .mpane{display:block !important;} .mtabs,.bs-all-btn{display:none !important;} .bs::after{display:inline-block !important;} }
+</style>
+</head>
+<body>
+<!-- ============ 顶栏（常驻） ============ -->
+<div class="bar">
+  <span class="brand"><b>读后续写精讲</b> · B卷</span>
+  <nav class="nav" id="nav">
+    <a href="#s1">① 原题</a>
+    <a href="#s2">② CTTPP读文</a>
+    <a href="#s3">③ 主题探索</a>
+    <a href="#s4">④ 故事弧线·IDEA</a>
+    <a href="#s5">⑤ 五关键位置</a>
+    <a href="#s6">⑥ 结尾策略</a>
+    <a href="#s7">⑦ 范文&amp;自查</a>
+    <a href="#quiz">✎检测</a>
+  </nav>
+  <div class="tools">
+    <button class="btn primary" id="walkBtn" title="按顺序逐幕揭示，方便上课讲解">▶ 逐幕讲解</button>
+    <button class="btn green" id="allBtn">显示全部答案</button>
+    <button class="btn" id="fsUp" title="放大正文字号">A+</button>
+    <button class="btn" id="fsDn" title="缩小正文字号">A−</button>
+  </div>
+</div>
+
+<!-- ============ 标题区 ============ -->
+<div class="wrap titlebar">
+  <h1>Continuation Writing · Benjamin &amp; Grandma</h1>
+  <div class="sub"><b>CTTPP</b> 读文<span class="ar">→</span><b>IDEA</b> 构思<span class="ar">→</span>五关键位置<span class="ar">→</span>三大结尾策略<span class="ar">→</span>动笔自查
+</div>
+
+<!-- ============ 做题流程条 ============ -->
+<div class="flow">
+  <span>① 读原文</span><i>→</i>
+  <span>② CTTPP 拆解</span><i>→</i>
+  <span class="hot">③ IDEA 构思</span><i>→</i>
+  <span class="hot">④ 动笔写</span><i>→</i>
+  <span>⑤ 逐句精讲</span><i>→</i>
+  <span>⑥ 结尾升格</span>
+</div>
+
+<!-- ================= ① 原题呈现 ================= -->
+<section id="s1">
+<div class="sec-head"><span class="sec-num">1</span><h2>原题呈现 · The Task</h2><span class="hint">先让学生自己读原文 3–4 分钟，再点开线索</span></div>
+  <div class="lead"><b>题目要求：</b>阅读下面材料，根据其内容和所给段落开头语续写两段，使之构成一篇完整的短文。续写词数应为 <b>150 左右</b>；请按如下格式在答题卡的相应位置作答。</div>
+
+  <div class="passage">
+    <div class="para-row"><div class="para-no">1</div><div class="para-txt">
+      Benjamin was a high school student who lived with his grandma. His dad had to travel a lot for work, so he was rarely at home. <mark>Grandma was the one who woke Benjamin up every morning, made his favorite breakfast, and listened to him talk about school life after dinner.</mark> Benjamin loved Grandma very much, and <mark>she was his most important person</mark>.
+      <div class="clue" data-clue="1"><b>线索：</b>明线主角 Benjamin；暗线奶奶＝「照顾者」（叫醒 / 做早餐 / 倾听，三个动作是后文可回扣的物象）；<b>she was his most important person</b> 是全文情感锚点与主题来源。</div>
+    </div></div>
+    <div class="para-row"><div class="para-no">2</div><div class="para-txt">
+      <mark>One morning during the summer vacation</mark>, Grandma suddenly felt very weak. She tried to stand up but fell back on the sofa. Benjamin was scared. He quickly called his dad. When his dad arrived, he carried Grandma to the car and rushed to the hospital. The doctor said Grandma needed to stay <mark>in the hospital for a few days</mark> to get better. His dad filled out all the hospital forms and stayed with them until evening.
+      <div class="clue" data-clue="2"><b>线索：</b>时间＝暑假某早晨 → 住院数天；地点＝家（沙发）→ <b>医院病房</b>；情绪起点 <b>scared</b>（结尾要翻转它）。</div>
+    </div></div>
+    <div class="para-row"><div class="para-no">3</div><div class="para-txt">
+      Just then, his dad's phone rang. It was his boss. The boss said there was an important project to discuss, and his dad had to go to another city right away. His dad looked at Grandma in the hospital bed, then at Benjamin. He frowned and said, “I don't know what to do. I need to take care of your grandma, but I can't lose my job either.” <mark>Benjamin saw the worry in his dad's eyes. He took a deep breath and said, “Dad, let me take care of Grandma. I can bring her meals, help her walk, and call the nurse if she needs anything. I'll also read some books in the hospital.”</mark>
+      <div class="clue" data-clue="3"><b>线索（最关键）：</b>冲突＝爸爸「照顾 vs 工作」两难；Benjamin 请缨句直接给出 <b>P1 的情节大纲</b>：送饭 / 扶走 / 叫护士 / 读书 —— 续写必须兑现这张「照顾清单」，不能凭空造新设定。</div>
+    </div></div>
+    <div class="para-row"><div class="para-no">4</div><div class="para-txt">
+      At first, his dad didn't agree. He said, <mark>“You're still in high school. It's too hard for you.”</mark> But Benjamin kept trying to persuade him. “Dad, I'm not a little kid anymore. I can do this. And if there's a problem, I'll call you right away.” After talking for a long time, his dad finally nodded. He patted Benjamin's shoulder and said, <mark>“Okay, but you must tell me everything every day.”</mark>
+      <div class="clue" data-clue="4"><b>线索：</b>「It's too hard for you」＝待推翻的反面命题；「you must tell me everything every day」＝必须回收的暗线承诺（P1 每天电话汇报，让不在场的爸爸参与故事）。</div>
+    </div></div>
+  </div>
+  <div style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap">
+    <button class="btn blue" id="clueBtn">显示原文线索标注</button>
+    <span style="align-self:center; font-size:13px; color:#666">点击「显示线索」逐段揭示，适合课堂上带学生圈画原文信息。</span>
+  </div>
+
+  <div class="opener">
+    <div class="oc"><span class="lab">Paragraph 1 · 给定段首句</span><div class="en">“Then, Benjamin looked after his grandma with great care.”</div><small>段首句要求：把笼统的 <i>great care</i> 拆成一件件具体动作；段末必须自然引渡到「七天后」。</small></div>
+    <div class="oc p2"><span class="lab">Paragraph 2 · 给定段首句</span><div class="en">“After seven days, Grandma felt much better.”</div><small>段首句要求：用「好转的画面」承接，让暗线人物爸爸正式出场，最后落到主题升华。</small></div>
+  </div>
+</section>
+
+<!-- ================= ② CTTPP 深度解读 ================= -->
+<section id="s2">
+<div class="sec-head"><span class="sec-num">2</span><h2>CTTPP 深度解读原文 · 读，不是泛读故事</h2><span class="hint">每张卡片先让学生说，再点「显示拆解」</span></div>
+  <div class="lead">学生最大的瓶颈不是不会写漂亮句子，而是不会<b>「为续写而去读原文」</b>。CTTPP 五个维度给情节划好边界，从根源减少天马行空的改编。<b>读文顺序：先拆解，再构思，最后才动笔写语言。</b></div>
+
+  <div class="grid5">
+    <div class="card" style="--accent:var(--c1)">
+      <div class="card-head"><span class="n">C</span> Character 人物</div>
+      <div class="card-body">
+        <p><b>明线主角</b>是谁？<b>暗线角色</b>有哪些？暗线人物不在场时怎么参与故事？</p>
+        <button class="reveal-btn" data-target="c-ans1">显示拆解</button>
+        <div class="ans" id="c-ans1"><ul>
+          <li><b>明线：</b>Benjamin —— 被奶奶带大，从 scared 到主动请缨。</li>
+          <li><b>暗线：</b>奶奶（情感锚点，照顾者→被照顾者）；爸爸（两难 + 「每天汇报」的承诺）；护士 / 老板（推动情节，不抢戏）。</li>
+          <li><b>要点：</b>暗线人物即使不在场，也能通过<b>回忆、话语回响、每日电话</b>参与故事 —— 本题 P1 用电话汇报，P2 让爸爸正式出场。</li>
+        </ul></div>
+      </div>
+    </div>
+    <div class="card" style="--accent:var(--c2)">
+      <div class="card-head"><span class="n">T</span> Theme 主题</div>
+      <div class="card-body">
+        <p>主题能自己编吗？请圈出原文的关键句、评价句。</p>
+        <button class="reveal-btn" data-target="c-ans2">显示拆解</button>
+        <div class="ans" id="c-ans2"><ul>
+          <li><b>锚点：</b>“she was his most important person” / “I'm not a little kid anymore” / 爸爸的叮嘱。</li>
+          <li><b>主题：</b>爱是双向的；成长＝担起照顾之责（<i>taking care of those who took care of you</i>）。</li>
+          <li><b>走向：</b>doubted &amp; scared → trusted &amp; brave。</li>
+          <li><b>要点：</b>主题必须来自原文，结尾回扣而非自创道理。</li>
+        </ul></div>
+      </div>
+    </div>
+    <div class="card" style="--accent:var(--c3)">
+      <div class="card-head"><span class="n">T</span> Time 时间</div>
+      <div class="card-body">
+        <p>两段的时空分别是什么？P1 该写「一天」还是「七天」？</p>
+        <button class="reveal-btn" data-target="c-ans3">显示拆解</button>
+        <div class="ans" id="c-ans3"><ul>
+          <li>暑假某早晨 → 送医当天 → <b>住院七天</b> → 七天后（P2 段首）。</li>
+          <li><b>P1：</b>七天如一日（every morning / every evening），才撑得起 “After seven days”。</li>
+          <li><b>P2：</b>七天后、爸爸归来的那一刻。</li>
+        </ul></div>
+      </div>
+    </div>
+    <div class="card" style="--accent:var(--c4)">
+      <div class="card-head"><span class="n">P</span> Place 地点</div>
+      <div class="card-body">
+        <p>续写能写「带奶奶去公园 / 回家做大餐」吗？</p>
+        <button class="reveal-btn" data-target="c-ans4">显示拆解</button>
+        <div class="ans" id="c-ans4"><ul>
+          <li>家（沙发）→ <b>医院病房</b>（病床、床边椅子、床头柜、附近小店）。</li>
+          <li>场景锁定病房；可用物象：<b>牛奶、故事书、床边的椅子</b>——都从原文长出来。</li>
+          <li><b>要点：</b>所有人物动作不能跳出给定时空。</li>
+        </ul></div>
+      </div>
+    </div>
+    <div class="card" style="--accent:var(--c5)">
+      <div class="card-head"><span class="n">P</span> Plot 情节</div>
+      <div class="card-body">
+        <p>原文埋了哪条<b>动作链</b>？哪两个承诺必须回收？</p>
+        <button class="reveal-btn" data-target="c-ans5">显示拆解</button>
+        <div class="ans" id="c-ans5"><ul>
+          <li>奶奶叫他起床 / 做早餐 / 倾听 → 虚弱跌倒 → 送医 → 老板来电 → <b>请缨清单</b>（meals / walk / nurse / books）→ 爸爸妥协。</li>
+          <li><b>两个承诺：</b>① 照顾清单；② 每天向爸爸汇报一切。</li>
+          <li><b>要点：</b>续写沿用原有行为逻辑，别脑补「请护工 / 做手术」等原文没有的设定。</li>
+        </ul></div>
+      </div>
+    </div>
+  </div>
+
+  <h3 style="margin:22px 0 10px; font-size:19px">✎ 随堂小测 · 三秒判断</h3>
+  <div class="quiz-item">
+    <div class="q">Q1　“bring her meals / help her walk / call the nurse / read some books” 这类反复出现的照顾动作，属于 CTTPP 中的哪一要素？</div>
+    <div class="opts" data-answer="C"><span class="opt" data-k="A">A. Character</span><span class="opt" data-k="B">B. Theme</span><span class="opt" data-k="C">C. Plot（动作线索）</span><span class="opt" data-k="D">D. Place</span></div>
+    <div class="fb">✔ 对：这是原文的<b>动作链</b>，续写的情节必须沿着它走，不能换一套。</div>
+  </div>
+  <div class="quiz-item">
+    <div class="q">Q2　“One morning during the summer vacation” 与 “After seven days” 主要锁定的是？</div>
+    <div class="opts" data-answer="A"><span class="opt" data-k="A">A. Time &amp; Place（时空中轴线）</span><span class="opt" data-k="B">B. Theme</span><span class="opt" data-k="C">C. Character</span><span class="opt" data-k="D">D. 仅 Plot</span></div>
+    <div class="fb">✔ 对：时空是故事的中轴线，P1 写「七天里」，P2 写「七天后」，不能跳。</div>
+  </div>
+  <div class="quiz-item">
+    <div class="q">Q3　“You're still in high school. It's too hard for you.” 在主题探索中应被看作？</div>
+    <div class="opts" data-answer="B"><span class="opt" data-k="A">A. 主题句</span><span class="opt" data-k="B">B. 待推翻的反面命题</span><span class="opt" data-k="C">C. 暗线人物</span><span class="opt" data-k="D">D. 时空设定</span></div>
+    <div class="fb">✔ 对：续写要用行动把这个「等号」掉个头 —— 用原文自己的话打原文。</div>
+  </div>
+</section>
+
+<!-- ================= ③ 主题探索 & 核心情节 ================= -->
+<section id="s3">
+<div class="sec-head"><span class="sec-num">3</span><h2>主题探索 &amp; 核心情节 · 半节课学案</h2><span class="hint">默认隐藏，课堂揭示</span></div>
+  <div class="grid2">
+    <div class="card" style="--accent:var(--c2)">
+      <div class="card-head"><span class="n">1</span> 待推翻的命题 &amp; 主题</div>
+      <div class="card-body">
+        <p><b>原文反面观念：</b></p>
+        <div class="quote-en">“You're still in high school. It's too hard for you.”</div>
+        <button class="reveal-btn" data-target="theme-ans">显示主题</button>
+        <div class="ans plain" id="theme-ans">
+          <h4>主题：成长不是年龄，而是担起照顾之责；爱是双向的</h4>
+          <ul>
+            <li><b>走向：</b>doubted（被怀疑）→ trusted（被信任）→ brave（悟出勇敢）。</li>
+            <li><b>翻转方式：</b>用七天的具体照护推翻「太难了」，结尾把开头的 “scared” 掉个头。</li>
+            <li><b>提醒：</b>不许凭空编道理，主题句必须回扣原文锚点「she was his most important person」。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="card" style="--accent:var(--c5)">
+      <div class="card-head"><span class="n">2</span> 两段核心情节（一句话）</div>
+      <div class="card-body">
+        <p><b>P1</b>（时空：医院病房 · 七天里）</p>
+        <div class="quote-en">Benjamin 兑现请缨时的承诺，把 “great care” 落成一件件具体小事，并每天向爸爸汇报。</div>
+        <p><b>P2</b>（时空：七天后 · 爸爸归来）</p>
+        <div class="quote-en">爸爸亲眼看到奶奶好转与孙子的成长，认可他；Benjamin 悟出「勇敢」的真义。</div>
+        <button class="reveal-btn" data-target="core-ans">显示分解情节</button>
+        <div class="ans" id="core-ans"><ul>
+          <li><b>P1 分解：</b>① 买牛奶、扶坐喂饭 ② 读同一套故事书 + 每晚电话汇报 ③ 护士夸奖收束七天。</li>
+          <li><b>P2 分解：</b>① 爸爸归来看到好转的画面 ② 拥抱 + 一句服务主题的对话 ③ 顿悟独白点题。</li>
+          <li><b>五个关键位置：</b>P1 首句承接 / P1 末句过渡 / P2 首句承接 / 结局句 / 升华句。</li>
+        </ul></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ④ 故事弧线六幕 ================= -->
+<section id="s4">
+<div class="sec-head"><span class="sec-num">4</span><h2>故事弧线六幕 · IDEA 分解情节</h2><span class="hint">IDEA = Interaction 互动 / Dialogue 对话 / Action 动作 / Emotion 情绪</span></div>
+  <div class="lead"><b>IDEA 从 IDME 演化而来</b>（Movement → Action，更易懂）：<b>Interaction 是核心</b>，分「向内——人物与自我博弈」和「向外——与他人 / 环境互动」；对话、动作、情绪都是互动的外在表现。<b>每段最多一处服务主题的关键对话，拒绝大段闲聊。</b>点击每幕「展开 IDEA 拆解」，再用「显示成句」看草稿如何升级。</div>
+  <div class="grid2" id="acts">
+
+    <!-- 幕 1 -->
+    <article class="card" id="act1" style="--accent:var(--c1)">
+      <div class="card-head" style="font-size:19px">① The Promise <span class="para">前文回扣</span></div>
+      <div class="scene">
+        <svg stroke="#2b2b2b" stroke-linecap="round" stroke-linejoin="round" stroke-width="4" viewBox="0 0 640 280" xmlns="http://www.w3.org/2000/svg">
+          <rect fill="#fdecec" height="280" width="640" x="0" y="0"/>
+          <rect fill="#e8d9c5" height="65" width="640" x="0" y="215"/>
+          <rect fill="#fff" height="100" rx="8" width="150" x="40" y="40"/><rect fill="#cfe6ff" height="35" rx="6" width="120" x="55" y="55"/>
+          <g><circle cx="300" cy="95" fill="#f6c9a8" r="27"/><path d="M273 128 q27 -18 54 0 l13 90 h-80 z" fill="#8e44ad"/><rect fill="#34495e" height="45" width="12" x="288" y="215"/><rect fill="#34495e" height="45" width="12" x="306" y="215"/></g>
+          <g><circle cx="445" cy="88" fill="#f6c9a8" r="29"/><path d="M416 122 q29 -20 58 0 l16 96 h-90 z" fill="#e74c3c"/><rect fill="#34495e" height="45" width="13" x="432" y="215"/><rect fill="#34495e" height="45" width="13" x="451" y="215"/>
+          <rect fill="#fff" height="46" rx="6" width="30" x="474" y="70"/><path d="M480 62 q9 -12 18 0" fill="none"/></g>
+          <path d="M360 132 q40 -18 75 8" fill="none" stroke-dasharray="8 8"/>
+        </svg>
+        <div class="bubble tr"><span class="who">Benjamin</span>“Dad, let me take care of Grandma.”</div>
+      </div>
+      <div class="panel-foot">
+        <span class="tag">Motivation · 冲突</span>
+        <p class="quote">“He took a deep breath and said...”</p>
+        <p class="note">爸爸陷入「照顾 vs 工作」两难；请缨句交出的「照顾清单」，就是 P1 的情节大纲。</p>
+        <button class="reveal-btn" data-target="idea1">展开 IDEA 拆解 ＋ 草稿→成句</button>
+        <div class="ans" id="idea1">
+          <div class="chips"><span class="chip i">Interaction <small>向外：说服爸爸</small></span><span class="chip d">Dialogue <small>一处请缨＋承诺</small></span><span class="chip a">Action <small>took a deep breath</small></span><span class="chip e">Emotion <small>担忧→笃定</small></span></div>
+          <div class="draft">草稿句：<i>Benjamin said he would look after Grandma.</i></div>
+          <button class="mini-reveal" data-target="up1">显示成句</button>
+          <div class="ans" id="up1"><div class="final">He took a deep breath and said, “Dad, let me take care of Grandma. I can bring her meals, help her walk, and call the nurse if she needs anything. I'll also read some books in the hospital.”</div></div>
+          <p class="analysis"><b>分析：</b>用「深呼吸」这个动作写情绪（show, don't tell）；四个承诺就是后文必须逐一回收的伏笔 —— 情节不是自由创作，是<b>基于原文的合理延续</b>。</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- 幕 2 -->
+    <article class="card" id="act2" style="--accent:var(--c2)">
+      <div class="card-head" style="font-size:19px">② Milk and a Steady Hand <span class="para">Para 1</span></div>
+      <div class="scene">
+        <svg stroke="#2b2b2b" stroke-linecap="round" stroke-linejoin="round" stroke-width="4" viewBox="0 0 640 280" xmlns="http://www.w3.org/2000/svg">
+          <rect fill="#f1eafb" height="280" width="640" x="0" y="0"/>
+          <rect fill="#e8d9c5" height="60" width="640" x="0" y="220"/>
+          <rect fill="#fff" height="100" rx="10" width="330" x="250" y="120"/><rect fill="#ffe9b0" height="35" rx="8" width="110" x="270" y="105"/>
+          <g><circle cx="350" cy="95" fill="#f6c9a8" r="24"/><path d="M326 120 q24 -16 48 0 l6 55 h-60 z" fill="#f5b7d0"/></g>
+          <rect fill="#d6eaf8" height="55" rx="5" width="60" x="470" y="165"/>
+          <g><circle cx="175" cy="90" fill="#f6c9a8" r="26"/><path d="M149 120 q26 -18 52 0 l14 100 h-80 z" fill="#8e44ad"/><path d="M203 150 q42 6 62 -8" fill="none"/></g>
+          <path d="M235 142 l0 18 m-14 -9 l28 0" fill="none"/>
+          <rect fill="#fff" height="30" rx="3" width="26" x="236" y="150"/><path d="M236 158 h26" fill="none"/>
+        </svg>
+        <div class="bubble tl"><span class="who">Narration</span>“He helped Grandma sit up and fed her slowly.”</div>
+      </div>
+      <div class="panel-foot">
+        <span class="tag">Care in Action · 动作链</span>
+        <p class="quote">“He bought fresh milk... and fed her slowly.”</p>
+        <p class="note">把笼统的 great care 拆成「买 → 送 → 扶 → 喂」，用慢动作写耐心。</p>
+        <button class="reveal-btn" data-target="idea2">展开 IDEA 拆解 ＋ 草稿→成句</button>
+        <div class="ans" id="idea2">
+          <div class="chips"><span class="chip i">Interaction <small>向外：Benjamin↔奶奶</small></span><span class="chip d">Dialogue <small>无</small></span><span class="chip a">Action <small>bought / helped sit up / fed slowly</small></span><span class="chip e">Emotion <small>耐心（以动作写）</small></span></div>
+          <div class="draft">草稿句：<i>He gave Grandma some milk. He was very careful.</i></div>
+          <button class="mini-reveal" data-target="up2">显示成句</button>
+          <div class="ans" id="up2"><div class="final">He bought fresh milk from the shop near the hospital, and then took it to Grandma. He helped Grandma sit up and fed her slowly.</div></div>
+          <p class="analysis"><b>分析：</b>删掉 “He was very careful” 这类空话，改用<b>动作链</b>让「细心」自己显现；fresh milk 呼应「奶奶曾为他做早餐」，是回扣原文的物象。</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- 幕 3 -->
+    <article class="card" id="act3" style="--accent:var(--c3)">
+      <div class="card-head" style="font-size:19px">③ The Same Storybooks <span class="para">Para 1 末</span></div>
+      <div class="scene">
+        <svg stroke="#2b2b2b" stroke-linecap="round" stroke-linejoin="round" stroke-width="4" viewBox="0 0 640 280" xmlns="http://www.w3.org/2000/svg">
+          <rect fill="#e8f3fc" height="280" width="640" x="0" y="0"/>
+          <rect fill="#e8d9c5" height="60" width="640" x="0" y="220"/>
+          <rect fill="#fff" height="90" rx="10" width="280" x="330" y="130"/>
+          <g><circle cx="410" cy="100" fill="#f6c9a8" r="24"/><path d="M386 125 q24 -16 48 0 l6 50 h-60 z" fill="#f5b7d0"/></g>
+          <g><circle cx="205" cy="95" fill="#f6c9a8" r="26"/><path d="M179 125 q26 -18 52 0 l14 95 h-80 z" fill="#2980b9"/></g>
+          <rect fill="#fff" height="58" rx="4" transform="rotate(-8 232 140)" width="86" x="232" y="140"/><path d="M275 138 v58" fill="none"/>
+          <rect fill="#f9e0a0" height="70" rx="4" width="46" x="70" y="150"/>
+          <path d="M93 150 v-24 q0 -14 14 -14 h10" fill="none"/>
+          <rect fill="#fff" height="16" rx="4" width="30" x="110" y="106"/>
+        </svg>
+        <div class="bubble bl"><span class="who">Narration</span>“The same books Grandma used to read to him when he was little.”</div>
+      </div>
+      <div class="panel-foot">
+        <span class="tag">Symbol &amp; Echo · 象征＋回收</span>
+        <p class="quote">“When Grandma felt bored, he read storybooks to her...”</p>
+        <p class="note">一本书完成「照顾者 ↔ 被照顾者」互换；每晚电话汇报让不在场的爸爸参与故事。</p>
+        <button class="reveal-btn" data-target="idea3">展开 IDEA 拆解 ＋ 草稿→成句</button>
+        <div class="ans" id="idea3">
+          <div class="chips"><span class="chip i">Interaction <small>向外：↔奶奶；↔不在场的爸爸</small></span><span class="chip d">Dialogue <small>无 / 电话一句</small></span><span class="chip a">Action <small>read / called Dad every evening</small></span><span class="chip e">Emotion <small>温暖、被信任</small></span></div>
+          <div class="draft">草稿句：<i>He read books to her and told Dad everything.</i></div>
+          <button class="mini-reveal" data-target="up3">显示成句</button>
+          <div class="ans" id="up3"><div class="final">When Grandma felt bored, he read storybooks to her — they were the same books Grandma used to read to him when he was little. In the afternoon, he read his books on the chair next to the bed. Every evening, he called Dad to report everything, just as he had promised.</div></div>
+          <p class="analysis"><b>分析：</b>① <b>象征意象</b>：同一套故事书，角色互换，不写一个 love 字却全是爱；② <b>回收暗线承诺</b>「you must tell me everything every day」；③ “every evening” 制造七天时间感，段末才能自然过渡 “After seven days”。</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- 幕 4 -->
+    <article class="card" id="act4" style="--accent:var(--c4)">
+      <div class="card-head" style="font-size:19px">④ Dad Comes Back <span class="para">Para 2</span></div>
+      <div class="scene">
+        <svg stroke="#2b2b2b" stroke-linecap="round" stroke-linejoin="round" stroke-width="4" viewBox="0 0 640 280" xmlns="http://www.w3.org/2000/svg">
+          <rect fill="#fdf0dd" height="280" width="640" x="0" y="0"/>
+          <rect fill="#e8d9c5" height="60" width="640" x="0" y="220"/>
+          <rect fill="#fff" height="190" rx="6" width="110" x="510" y="30"/><circle cx="600" cy="135" fill="#2b2b2b" r="6"/>
+          <g><circle cx="465" cy="100" fill="#f6c9a8" r="27"/><path d="M438 130 q27 -18 54 0 l14 90 h-82 z" fill="#34495e"/><rect fill="#2c3e50" height="45" width="13" x="452" y="215"/><rect fill="#2c3e50" height="45" width="13" x="471" y="215"/></g>
+          <rect fill="#fff" height="80" rx="10" width="230" x="180" y="140"/>
+          <g><circle cx="270" cy="105" fill="#f6c9a8" r="24"/><path d="M246 130 q24 -16 48 0 l6 55 h-60 z" fill="#f5b7d0"/></g>
+          <g><circle cx="345" cy="110" fill="#f6c9a8" r="23"/><path d="M322 135 q23 -16 46 0 l10 65 h-66 z" fill="#e67e22"/></g>
+          <path d="M270 150 q18 -14 34 0 q16 -14 34 0" fill="none"/>
+        </svg>
+        <div class="bubble tl"><span class="who">Narration</span>“He saw Grandma smiling and Benjamin helping her fold clothes.”</div>
+      </div>
+      <div class="panel-foot">
+        <span class="tag">Turning · P2 承接</span>
+        <p class="quote">“When his dad came back, he saw Grandma smiling...”</p>
+        <p class="note">不直说「病好了」，用两个可见画面证明 much better。</p>
+        <button class="reveal-btn" data-target="idea4">展开 IDEA 拆解 ＋ 草稿→成句</button>
+        <div class="ans" id="idea4">
+          <div class="chips"><span class="chip i">Interaction <small>向外：爸爸↔两人</small></span><span class="chip d">Dialogue <small>无</small></span><span class="chip a">Action <small>smiling / folding clothes</small></span><span class="chip e">Emotion <small>宽慰（不直说）</small></span></div>
+          <div class="draft">草稿句：<i>Dad came back. Grandma was much better.</i></div>
+          <button class="mini-reveal" data-target="up4">显示成句</button>
+          <div class="ans" id="up4"><div class="final">After seven days, Grandma felt much better. When his dad came back, he saw Grandma smiling and Benjamin helping her fold clothes.</div></div>
+          <p class="analysis"><b>分析：</b>③ <b>P2 开头承接句</b>：紧接给定段首句，用画面（smiling / folding）替代判断句；暗线人物爸爸正式出场，P1 的七天照护有了「见证人」。</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- 幕 5 -->
+    <article class="card" id="act5" style="--accent:var(--c5)">
+      <div class="card-head" style="font-size:19px">⑤ A Wet-Eyed Hug <span class="para">Para 2</span></div>
+      <div class="scene">
+        <svg stroke="#2b2b2b" stroke-linecap="round" stroke-linejoin="round" stroke-width="4" viewBox="0 0 640 280" xmlns="http://www.w3.org/2000/svg">
+          <rect fill="#e9f8ee" height="280" width="640" x="0" y="0"/>
+          <rect fill="#e8d9c5" height="60" width="640" x="0" y="220"/>
+          <g><circle cx="270" cy="88" fill="#f6c9a8" r="28"/><path d="M242 118 q28 -18 56 0 l16 102 h-88 z" fill="#34495e"/></g>
+          <g><circle cx="365" cy="100" fill="#f6c9a8" r="24"/><path d="M341 126 q24 -16 48 0 l12 94 h-72 z" fill="#e74c3c"/></g>
+          <path d="M298 140 q30 -30 58 0" fill="none"/>
+          <path d="M330 45 q14 -22 28 0 q14 -22 28 0 q0 24 -28 40 q-28 -16 -28 -40z" fill="#ff8fa3" transform="translate(-8 0)"/>
+          <path d="M245 95 q-8 -6 -14 2" fill="none"/>
+        </svg>
+        <div class="bubble br"><span class="who">Dad</span>“Thank you, my boy. You did such a great job.”</div>
+      </div>
+      <div class="panel-foot">
+        <span class="tag">Climax · 高潮</span>
+        <p class="quote">“His dad's eyes were wet. He walked over and hugged Benjamin tightly.”</p>
+        <p class="note">用「眼眶湿＋紧抱」写情绪；对话只留一处，且必须服务主题。</p>
+        <button class="reveal-btn" data-target="idea5">展开 IDEA 拆解 ＋ 草稿→成句</button>
+        <div class="ans" id="idea5">
+          <div class="chips"><span class="chip i">Interaction <small>向外：爸爸↔Benjamin</small></span><span class="chip d">Dialogue <small>一处，服务主题</small></span><span class="chip a">Action <small>eyes wet / hugged tightly</small></span><span class="chip e">Emotion <small>感动、自豪（全用动作写）</small></span></div>
+          <div class="draft">草稿句：<i>Dad was very happy and thanked him.</i></div>
+          <button class="mini-reveal" data-target="up5">显示成句</button>
+          <div class="ans" id="up5"><div class="final">His dad's eyes were wet. He walked over and hugged Benjamin tightly. “Thank you, my boy. You did such a great job.” Benjamin smiled and said, “It's what I should do. Grandma takes care of me every day, so I want to take care of her too.”</div></div>
+          <p class="analysis"><b>分析：</b>④ <b>故事结局句</b>＝拥抱；Benjamin 的答句把开头「奶奶照顾他」翻转成「他照顾奶奶」，直接回扣主题锚点 —— 对话不闲聊，只服务主题。</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- 幕 6 -->
+    <article class="card" id="act6" style="--accent:var(--c6)">
+      <div class="card-head" style="font-size:19px">⑥ The Lesson <span class="para">Para 2 结尾</span></div>
+      <div class="scene">
+        <svg stroke="#2b2b2b" stroke-linecap="round" stroke-linejoin="round" stroke-width="4" viewBox="0 0 640 280" xmlns="http://www.w3.org/2000/svg">
+          <rect fill="#fceaf3" height="280" width="640" x="0" y="0"/>
+          <circle cx="320" cy="90" fill="#fff3c4" r="70"/>
+          <path d="M320 20 v-14 M250 40 l-10 -10 M390 40 l10 -10 M235 105 h-16 M405 105 h16" fill="none"/>
+          <g><circle cx="230" cy="150" fill="#f6c9a8" r="22"/><path d="M208 174 q22 -14 44 0 l10 46 h-64 z" fill="#f5b7d0"/></g>
+          <g><circle cx="320" cy="140" fill="#f6c9a8" r="24"/><path d="M296 166 q24 -16 48 0 l12 54 h-72 z" fill="#e74c3c"/></g>
+          <g><circle cx="410" cy="150" fill="#f6c9a8" r="22"/><path d="M388 174 q22 -14 44 0 l10 46 h-64 z" fill="#34495e"/></g>
+          <rect fill="#e8d9c5" height="60" width="640" x="0" y="220"/>
+        </svg>
+        <div class="bubble bl"><span class="who">Narration</span>“Being brave isn't about not being scared.”</div>
+      </div>
+      <div class="panel-foot">
+        <span class="tag">Theme · 顿悟独白法</span>
+        <p class="quote">“That week, Benjamin learned that being brave isn't about not being scared...”</p>
+        <p class="note">对照句式收束，翻转开头的 scared；用原文自己的话打原文。</p>
+        <button class="reveal-btn" data-target="idea6">展开 IDEA 拆解 ＋ 草稿→成句</button>
+        <div class="ans" id="idea6">
+          <div class="chips"><span class="chip i">Interaction <small>向内：thought to himself</small></span><span class="chip d">Dialogue <small>无</small></span><span class="chip a">Action <small>无，以格言收束</small></span><span class="chip e">Emotion <small>以认知写转折</small></span></div>
+          <div class="draft">草稿句：<i>Benjamin was not afraid anymore. He was brave.</i></div>
+          <button class="mini-reveal" data-target="up6">显示成句</button>
+          <div class="ans" id="up6"><div class="final">That week, Benjamin learned that being brave isn't about not being scared; it's about doing what needs to be done even when it's hard.</div></div>
+          <p class="analysis"><b>分析：</b>⑤ <b>主题升华句</b>：顿悟独白 + <b>isn't about...; it's about...</b> 对照特殊句式；把第二段开头的 “Benjamin was scared” 翻转，回扣「成长＝担责」的主题，不凭空说教。</p>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <div class="legend">
+    <h3>📘 How to read this story-arc legend（故事弧线图例）</h3>
+    <ul>
+      <li><span class="arc">① The Promise</span> — 冲突与请缨：清单即大纲。<span class="para">前文</span></li>
+      <li><span class="arc">② Milk and a Steady Hand</span> — 动作链：买 → 送 → 扶 → 喂。<span class="para">Para 1</span></li>
+      <li><span class="arc">③ The Same Storybooks</span> — 象征意象 + 回收「每天汇报」暗线，段末过渡七天。<span class="para">Para 1</span></li>
+      <li><span class="arc">④ Dad Comes Back</span> — 用 smiling / folding 两个画面承接 much better。<span class="para">Para 2</span></li>
+      <li><span class="arc">⑤ A Wet-Eyed Hug</span> — 一处服务主题的对话，翻转「照顾者 ↔ 被照顾者」。<span class="para">Para 2</span></li>
+      <li><span class="arc">⑥ The Lesson</span> — 顿悟独白点题，翻转开头的 scared。<span class="para">Para 2</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= ⑤ 五个关键位置 & 逐句精讲 ================= -->
+<section id="s5">
+<div class="sec-head"><span class="sec-num">5</span><h2>五个关键位置 &amp; 范文逐句精讲</h2><span class="hint">点任意一句 → 下方显示讲解，适合一段一段过</span></div>
+  <div class="lead">来自「IDEA 情节构思」教学要点：<b>① P1 开头承接句　② P1 末尾过渡句（必须自然引渡 P2 段首）　③ P2 开头承接句　④ 故事结局句　⑤ 主题升华句（优先特殊句式）</b>。带 ①–⑤ 角标的就是关键位置。</div>
+  <table class="keytab">
+    <tr><th>位置</th><th>范文对应句</th><th>作用</th></tr>
+    <tr><td>①</td><td><i>He bought fresh milk from the shop near the hospital, and then took it to Grandma.</i></td><td>把 “great care” 落成第一个具体动作，紧粘段首句。</td></tr>
+    <tr><td>②</td><td><i>The nurses all praised Benjamin for being a good boy.</i></td><td>旁人视角收束七天照护，自然引到 “After seven days”。</td></tr>
+    <tr><td>③</td><td><i>When his dad came back, he saw Grandma smiling and Benjamin helping her fold clothes.</i></td><td>画面承接段首句，暗线人物出场。</td></tr>
+    <tr><td>④</td><td><i>He walked over and hugged Benjamin tightly.</i></td><td>故事结局句：情绪用动作写。</td></tr>
+    <tr><td>⑤</td><td><i>That week, Benjamin learned that being brave isn't about not being scared; it's about doing what needs to be done even when it's hard.</i></td><td>顿悟独白 + 对照句式，回扣主题、翻转开头。</td></tr>
+  </table>
+
+  <div class="sentbox" style="margin-top:18px">
+    <span class="para-label">Paragraph 1</span>
+    <p>
+      <span class="sent"><span class="sent-tip"><span class="sp-tag">给定段首句</span>“looked after ... with great care” 是总起，后面所有句子都必须回答「care 具体是什么」。这是 P1 的题眼，不能另起炉灶写别的事。</span>Then, Benjamin looked after his grandma with great care. </span>
+      <span class="sent"><span class="badge">①</span><span class="sent-tip"><span class="sp-tag">关键位置① · P1 开头承接句</span>用「买牛奶」这个最小、最具体的动作接住 great care（Interaction 向外 + Action）。范文没有解释「多细心」，而是让读者自己看见。</span>He bought fresh milk from the shop near the hospital, and then took it to Grandma. </span>
+      <span class="sent"><span class="sent-tip"><span class="sp-tag">动作链</span>“helped ... sit up / fed her slowly” —— 两个连续动作 + slowly，用动作写耐心（Action + Emotion）。若写成 “He was very careful” 就是空话。</span>He helped Grandma sit up and fed her slowly. </span>
+      <span class="sent"><span class="sent-tip"><span class="sp-tag">象征意象 · 回扣原文</span>the same books Grandma used to read to him —— 借「故事书」完成照顾者与被照顾者的角色互换，不写一个 love 字却全是爱；也是结尾「象征意象法」的伏笔物象。</span>When Grandma felt bored, he read storybooks to her — they were the same books Grandma used to read to him when he was little. </span>
+      <span class="sent"><span class="sent-tip"><span class="sp-tag">时空细节</span>the chair next to the bed —— 地点始终锁在病房（Place），并呼应请缨句里的 “I'll also read some books in the hospital”。</span>In the afternoon, he read his books on the chair next to the bed. </span>
+      <span class="sent"><span class="sent-tip"><span class="sp-tag">动作链 · 暗线</span>held her arm carefully to keep her steady —— 兑现请缨清单里的 “help her walk”；“Whenever” 制造七天重复的节奏感（Time）。</span>Whenever Grandma wanted to walk around, he held her arm carefully to keep her steady. </span>
+      <span class="sent"><span class="badge">②</span><span class="sent-tip"><span class="sp-tag">关键位置② · P1 末尾过渡句</span>借护士的夸奖从外部视角给七天照护盖章收束，情绪落定，下一段 “After seven days” 才不突兀。切忌在 P1 末尾直接跳到「七天后」或提前写爸爸回来。</span>The nurses all praised Benjamin for being a good boy.</span>
+    </p>
+    <span class="para-label p2" style="margin-top:14px">Paragraph 2</span>
+    <p>
+      <span class="sent"><span class="sent-tip"><span class="sp-tag">给定段首句</span>“After seven days, Grandma felt much better.” 是时间跳跃，要求后文用可见的画面证明「好转」，并让 P1 的照护产生结果。</span>After seven days, Grandma felt much better. </span>
+      <span class="sent"><span class="badge">③</span><span class="sent-tip"><span class="sp-tag">关键位置③ · P2 开头承接句</span>smiling / helping her fold clothes 两个画面 = show, don't tell；同时让暗线人物爸爸正式出场，成为七天成长的见证人。</span>When his dad came back, he saw Grandma smiling and Benjamin helping her fold clothes. </span>
+      <span class="sent"><span class="sent-tip"><span class="sp-tag">情绪：以动作写</span>His dad's eyes were wet —— 不写 “was moved”，写眼睛；一句一画面，节奏干净。</span>His dad's eyes were wet. </span>
+      <span class="sent"><span class="badge">④</span><span class="sent-tip"><span class="sp-tag">关键位置④ · 故事结局句</span>hugged him tightly 是全文动作高潮：爸爸的「不放心」被彻底放下，也回答了开头「It's too hard for you」。</span>He walked over and hugged Benjamin tightly. </span>
+      <span class="sent"><span class="sent-tip"><span class="sp-tag">Dialogue · 唯一一处</span>爸爸的感谢 + Benjamin 的答句。全段只留这一处对话，且服务主题：Grandma takes care of me every day, so I want to take care of her too —— 把开头奶奶的三个照顾动作翻转过来，直接回扣主题锚点。</span>“Thank you, my boy. You did such a great job.” Benjamin smiled and said, “It's what I should do. Grandma takes care of me every day, so I want to take care of her too.” </span>
+      <span class="sent"><span class="badge">⑤</span><span class="sent-tip"><span class="sp-tag">关键位置⑤ · 主题升华句</span>顿悟独白法：isn't about...; it's about... 对照特殊句式；翻转第 2 段的 “Benjamin was scared”，把「勇敢」重新定义为「害怕时仍做该做的事」。不另起道理，全部从原文长出来。</span>That week, Benjamin learned that being brave isn't about not being scared; it's about doing what needs to be done even when it's hard.</span>
+    </p>
+    <div class="sent-panel" id="sentPanel"><div class="sp-en" id="spEn"></div><div id="spTip"></div></div>
+  </div>
+
+  <!-- 挖空检测 -->
+  <div id="quiz" style="margin-top:26px; scroll-margin-top:60px">
+    <div class="sec-head"><span class="sec-num">✎</span><h2>填空检测 · 重难点句回放</h2><span class="hint">点空格看答案；也可直接输入后点「判分」</span></div>
+    <div class="card" style="--accent:var(--c3)">
+      <div class="card-body">
+        <p class="qline">1. He helped Grandma sit up and <span class="blank" data-ans="fed" style="--w:8ch"><input autocomplete="off"><span class="kans">fed</span></span> her <span class="blank" data-ans="slowly" style="--w:9ch"><input autocomplete="off"><span class="kans">slowly</span></span>.</p>
+        <p class="qline">2. When Grandma felt bored, he read <span class="blank" data-ans="storybooks" style="--w:12ch"><input autocomplete="off"><span class="kans">storybooks</span></span> to her — they were the same books Grandma used to read to him when he was <span class="blank" data-ans="little" style="--w:8ch"><input autocomplete="off"><span class="kans">little</span></span>.</p>
+        <p class="qline">3. Whenever Grandma wanted to walk around, he held her arm <span class="blank" data-ans="carefully" style="--w:11ch"><input autocomplete="off"><span class="kans">carefully</span></span> to keep her <span class="blank" data-ans="steady" style="--w:9ch"><input autocomplete="off"><span class="kans">steady</span></span>.</p>
+        <p class="qline">4. His dad's eyes were <span class="blank" data-ans="wet" style="--w:7ch"><input autocomplete="off"><span class="kans">wet</span></span>. He walked over and hugged Benjamin <span class="blank" data-ans="tightly" style="--w:9ch"><input autocomplete="off"><span class="kans">tightly</span></span>.</p>
+        <p class="qline">5. That week, Benjamin learned that being brave isn't about not being <span class="blank" data-ans="scared" style="--w:9ch"><input autocomplete="off"><span class="kans">scared</span></span>; it's about doing what needs to be done even when it's <span class="blank" data-ans="hard" style="--w:8ch"><input autocomplete="off"><span class="kans">hard</span></span>.</p>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center">
+          <button class="btn green" id="gradeBtn">判分</button>
+          <button class="btn" id="quizAllBtn">显示全部答案</button>
+          <button class="btn" id="quizResetBtn">清空重做</button>
+          <span id="score" style="font-weight:800; font-size:15px; color:var(--c5)"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ⑥ 三大结尾策略 ================= -->
+<section id="s6">
+<div class="sec-head"><span class="sec-num">6</span><h2>三大结尾策略 · 一题三结尾</h2><span class="hint">先让学生自己写一句，再点开对答案</span></div>
+  <div class="lead">来自「马瑾辰老师读后续写」笔记：<b>顿悟独白法 / 象征意象法（挖掘文本中的具象物，借物喻理）/ 薪火相传法（加入代表 the next generation 的新人物）</b> —— 每个策略都要配高质量例句。三招都回扣原文，但落点不同，课堂可让学生投票选最贴本题的一招。</div>
+  <div class="tabs">
+    <div class="tab active" data-tab="t1">① 顿悟独白法</div>
+    <div class="tab" data-tab="t2">② 象征意象法</div>
+    <div class="tab" data-tab="t3">③ 薪火相传法</div>
+  </div>
+
+  <div class="tabpane show" id="t1">
+    <div class="grid2">
+      <div class="card" style="--accent:var(--c6)">
+        <div class="card-head">定义 &amp; 适用</div>
+        <div class="card-body"><p>以人物内心独白点明成长与道理，常用 <i>learned that / came to realize that / thought to himself</i>；适合「人物完成内心转变」的故事。</p><p><b>本题落点：</b>翻转开头 “Benjamin was scared”，把「勇敢」重新定义。</p></div>
+      </div>
+      <div class="card" style="--accent:var(--c1)">
+        <div class="card-head">高质量例句（范文原句）</div>
+        <div class="card-body">
+          <p>先想：如果让你写一句「他明白了……」，你会怎么写？</p>
+          <button class="reveal-btn" data-target="e1">显示例句</button>
+          <div class="ans" id="e1"><div class="final">That week, Benjamin learned that being brave isn't about not being scared; it's about doing what needs to be done even when it's hard.</div><p class="analysis"><b>点评：</b>对照句式 <i>isn't about...; it's about...</i> 制造张力；「用原文自己的话打原文」—— 前面全是动作与挣扎，最后一句才点题，拒绝中式直译式说教。</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tabpane" id="t2">
+    <div class="grid2">
+      <div class="card" style="--accent:var(--c3)">
+        <div class="card-head">定义 &amp; 适用</div>
+        <div class="card-body"><p>挖掘文本中的<b>具象物</b>，让它在结尾再次出现，借物喻理，不直接说破。</p><p><b>本题可用物象：</b>故事书（奶奶曾读给他）、牛奶（奶奶曾做早餐）、床边的椅子。</p></div>
+      </div>
+      <div class="card" style="--accent:var(--c2)">
+        <div class="card-head">高质量例句</div>
+        <div class="card-body">
+          <p>先想：用「故事书」怎么写角色互换？</p>
+          <button class="reveal-btn" data-target="e2">显示例句</button>
+          <div class="ans" id="e2"><div class="final">On the bedside table lay the same storybook, only this time it was Benjamin who turned the pages.</div><p class="analysis"><b>点评：</b>一本书完成「照顾者 ↔ 被照顾者」的互换；<i>only this time</i> 一个短语点出成长，通篇不出现 love / grown-up，意境自现。</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tabpane" id="t3">
+    <div class="grid2">
+      <div class="card" style="--accent:var(--c5)">
+        <div class="card-head">定义 &amp; 适用</div>
+        <div class="card-body"><p>加入代表 <b>the next generation</b> 的新人物 / 新时间层，让主题向未来延伸，形成「传递」闭环。</p><p><b>本题落点：</b>把第 1 段奶奶的三个动作（叫醒 / 做早餐 / 倾听）平移到多年以后。</p></div>
+      </div>
+      <div class="card" style="--accent:var(--c4)">
+        <div class="card-head">高质量例句</div>
+        <div class="card-body">
+          <p>先想：多年后，谁会成为「做早餐的那个人」？</p>
+          <button class="reveal-btn" data-target="e3">显示例句</button>
+          <div class="ans" id="e3"><div class="final">Years later, when Dad grew old, Benjamin would be the one waking him up every morning, making his favorite breakfast, and listening to him talk about his day.</div><p class="analysis"><b>点评：</b>三个动作与第 1 段一一对应，形成「爱的传递」闭环；<i>would be the one</i> 把时间拉向未来，主题不停在当天，而成为一生的习惯。</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="--accent:#555; margin-top:16px">
+    <div class="card-body" style="display:flex; gap:12px; align-items:center; flex-wrap:wrap">
+      <b style="font-size:15px">📌 补充 · 三种冲突（本题对应）</b>
+      <span class="chip i">人与人 <small>爸爸的工作 vs 照顾；Benjamin 说服爸爸</small></span>
+      <span class="chip d">人与自我 <small>scared → brave</small></span>
+      <span class="chip a">人与情境 <small>七天住院、独当一面</small></span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ⑦ 参考范文 & 动笔自查 ================= -->
+<section id="s7">
+<div class="sec-head"><span class="sec-num">7</span><h2>参考范文 &amp; 动笔自查</h2><span class="hint">11.6 随堂作业 B 卷 · 参考答案　＋　新增「积木块升级范文」</span></div>
+    <div class="mtabs">
+    <button class="mtab active" data-mp="mA">① 参考答案范文 · 动作链（简）</button>
+    <button class="mtab" data-mp="mB">② 积木块升级范文 · 情绪 + 句式（繁）</button>
+    <span class="mhint">一题两写 · 同一情节，两种语言密度</span>
+  </div>
+  <div class="mpane show" id="mA">
+  <div class="model">
+    <h4>Paragraph 1</h4>
+    <p>Then, Benjamin looked after his grandma with great care. He bought fresh milk from the shop near the hospital, and then took it to Grandma. He helped Grandma sit up and fed her slowly. When Grandma felt bored, he read storybooks to her — they were the same books Grandma used to read to him when he was little. In the afternoon, he read his books on the chair next to the bed. Whenever Grandma wanted to walk around, he held her arm carefully to keep her steady. The nurses all praised Benjamin for being a good boy.</p>
+    <h4>Paragraph 2</h4>
+    <p>After seven days, Grandma felt much better. When his dad came back, he saw Grandma smiling and Benjamin helping her fold clothes. His dad's eyes were wet. He walked over and hugged Benjamin tightly. “Thank you, my boy. You did such a great job.” Benjamin smiled and said, “It's what I should do. Grandma takes care of me every day, so I want to take care of her too.” That week, Benjamin learned that being brave isn't about not being scared; it's about doing what needs to be done even when it's hard.</p>
+  </div>
+  </div>
+
+  <div class="mpane" id="mB">
+    <div class="bsrc">📚 <b>语料来源</b>：《续写积木块 · 情景例句与每日默写小纸条》第一部分「44 个句式 × 喜 / 怒 / 哀 / 惧 / 惊 / 悔 六情绪情景例句」。本篇在<b>与参考答案完全相同的情节骨架</b>上，逐层叠加 12 处句式与情绪词。<b>点任意彩色句子</b> → 下方显示它用了第几天的哪个句式、配什么情绪词、语料原句是什么；<b>显示全部溯源</b> 可投屏逐句讲评。</div>
+    <div class="model">
+      <h4>Paragraph 1</h4>
+      <p>Then, Benjamin looked after his grandma with great care. <span class="bs" data-bs="b1" data-tag="第35天">Determined to keep every promise, he arrived at the ward before sunrise.</span> <span class="bs" data-bs="b2" data-tag="第5天">He brought her meals on time and then fed her slowly, spoonful by spoonful.</span> <span class="bs" data-bs="b3" data-tag="第4+33天">Whenever she wanted to walk, he was right there, holding her arm to keep her steady, his eyes fixed on her every step.</span> <span class="bs" data-bs="b4" data-tag="第43天">When she felt bored, he read her the very storybooks she had once read to him, hoping to bring back her smile.</span> <span class="bs" data-bs="b5" data-tag="第38天">Frightened as he had been at first, he never left her side,</span> <span class="bs" data-bs="b6" data-tag="线索回收">calling Dad every evening to report everything, just as he had promised.</span></p>
+      <h4>Paragraph 2</h4>
+      <p>After seven days, Grandma felt much better. <span class="bs" data-bs="b7" data-tag="第9天">What greeted Dad on his return was Grandma sitting up and smiling, with Benjamin folding clothes beside her.</span> <span class="bs" data-bs="b8" data-tag="第14天">A look of astonishment flashed across his face.</span> <span class="bs" data-bs="b9" data-tag="第26天">His eyes glistening with tears, he pulled Benjamin into a tight hug.</span> <span class="bs" data-bs="b10" data-tag="第25天">“You did such a great job, my boy,” he said, his voice filled with pride.</span> <span class="bs" data-bs="b11" data-tag="第11天">A wave of warmth washed over Benjamin.</span> <span class="bs" data-bs="b12" data-tag="第24天">At that moment, it dawned on him that being brave isn’t about never feeling scared — it’s about staying and caring when it matters most.</span></p>
+    </div>
+    <button class="bs-all-btn" id="bsAll">显示全部溯源</button>
+    <div class="bspanel" id="bspanel">点上方任意彩色句子，这里会显示它的积木块出处（第几天 · 句式 · 情绪词 · 语料原句 · 本题用法）。</div>
+    <details style="margin-top:14px">
+      <summary style="cursor:pointer; font-family:'Fredoka','PingFang SC',sans-serif; font-weight:700; font-size:15px">📋 展开：本篇积木块清单（12 处）</summary>
+      <table class="bslist"><thead><tr><th>#</th><th>第 N 天</th><th>句式</th><th>情绪词</th></tr></thead><tbody>
+        <tr><td>1</td><td>第35天</td><td>Determined to..., 主句</td><td>determination 决心</td></tr>
+        <tr><td>2</td><td>第5天</td><td>Sb did A and then did B.</td><td>tenderness 暖 · patience 耐心</td></tr>
+        <tr><td>3</td><td>第4+33天</td><td>Sb did A, doing B. ／ eyes fixed on</td><td>专注 · 关切</td></tr>
+        <tr><td>4</td><td>第43天</td><td>主句, hoping to do sth.</td><td>expectation 期盼 · warmth 暖</td></tr>
+        <tr><td>5</td><td>第38天</td><td>Adj as sb be, 主句（让步倒装）</td><td>fear → brave 惧转勇</td></tr>
+        <tr><td>6</td><td>—（非积木块）</td><td>请缨清单 + 每天汇报暗线</td><td>responsibility 担当</td></tr>
+        <tr><td>7</td><td>第9天</td><td>What greeted sb was sth.</td><td>relief 释然 · warmth 暖</td></tr>
+        <tr><td>8</td><td>第14天</td><td>A look of 情感n flashed across...</td><td>astonishment 惊</td></tr>
+        <tr><td>9</td><td>第26天</td><td>one’s eyes glistening with 情感n</td><td>gratitude 感动</td></tr>
+        <tr><td>10</td><td>第25天</td><td>“...”, sb said, his voice filled with 情感n</td><td>pride 自豪</td></tr>
+        <tr><td>11</td><td>第11天</td><td>A wave of 情感n washed over sb.</td><td>warmth 暖</td></tr>
+        <tr><td>12</td><td>第24天</td><td>It dawned on sb that... + 对照句式</td><td>realization 领悟</td></tr>
+      </tbody></table>
+    </details>
+    <div class="cmp"><b>🔍 两版差在哪？（由简到繁，逐层叠加）</b><br>
+      • <b>情节骨架完全一样</b>：都兑现请缨清单（送饭 / 扶走 / 读书 / 每天汇报），P2 都是「爸爸归来 → 认可 → 主题升华」，都没有脑补原文不存在的设定 —— <b>CTTPP 与 IDEA 的约束不因语言升级而改变</b>。<br>
+      • <b>差别只在语言密度</b>：参考答案用「动作链 + slowly / carefully」把细心写清楚（简）；积木块版在同样动作上叠加情绪词与句式 —— Determined to / Frightened as / a wave of warmth / it dawned on him（繁），让情绪被看见。<br>
+      • <b>写作顺序建议</b>：先能写对动作链，再逐层叠加句式。第 ⑥ 句特意用平实句回收承诺，就是提醒：<b>不是每句都要华丽，句式服务于情节</b>。</div>
+    <div class="grid2" style="margin-top:16px">
+      <div class="card" style="--accent:var(--c2)">
+        <div class="card-head">✅ 积木块版 · 动笔自查</div>
+        <div class="card-body">
+          <label class="check" data-ck="4"><input type="checkbox">我能说出每句用的是第几天的句式、配的什么情绪词</label>
+          <label class="check" data-ck="5"><input type="checkbox">我保留了给定段首句，且 P1 段末自然引渡到 P2</label>
+          <label class="check" data-ck="6"><input type="checkbox">我没有为了堆句式而添加原文没有的设定</label>
+        </div>
+      </div>
+      <div class="card" style="--accent:var(--c4)">
+        <div class="card-head">🎯 迁移公式（可直接套到别的题）</div>
+        <div class="card-body"><p style="margin:0 0 8px"><b>先定情绪 → 再挑句式 → 换掉主语与物象 → 检查是否服务情节</b></p>
+          <p style="margin:0; font-size:13.5px; color:#555">例：第 14 天 <i>A look of surprise flashed across his face</i> → 定情绪 astonishment → 换主语 Dad → 即得本篇第 ⑧ 句。每天三句中文默写小纸条，练的就是这一步。</p></div>
+      </div>
+    </div>
+  </div>
+
+
+  <div class="grid2" style="margin-top:18px">
+    <div class="card" style="--accent:var(--c5)">
+      <div class="card-head">✅ 写完自查 3 条</div>
+      <div class="card-body">
+        <label class="check" data-ck="1"><input type="checkbox">情节没有脱离前文线索，没有脑补原文不存在的设定</label>
+        <label class="check" data-ck="2"><input type="checkbox">第一段结尾能顺滑接到第二段开头</label>
+        <label class="check" data-ck="3"><input type="checkbox">结尾回扣原文主题，没有自创道理</label>
+        <p style="font-size:13px; color:#666; margin:6px 0 0">勾选状态会保存在本机，讲评时可当堂核对。</p>
+      </div>
+    </div>
+    <div class="card" style="--accent:var(--c3)">
+      <div class="card-head">🧭 做题顺序（禁止跳步）</div>
+      <div class="card-body"><ul>
+        <li><b>第一步：</b>CTTPP 原文拆解（圈画信息，限时 3–4 分钟）</li>
+        <li><b>第二步：</b>IDEA 情节构思（写关键词草稿，2–3 分钟）</li>
+        <li><b>第三步：</b>最后调用积累的词句完成写作</li>
+      </ul>
+      <p style="font-size:13.5px; color:#444; margin:0"><b>教师小贴士：</b>初期训练强制先完成清单再动笔；讲评优先讲 CTTPP + IDEA 构思，再讲语言词句；情节跑题的习作别先改语法，带学生回看清单，找是哪一步读文漏了线索。</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="footer-note">
+  新增范文语料：《续写积木块 · 情景例句与每日默写小纸条》（44 个句式 × 喜 / 怒 / 哀 / 惧 / 惊 / 悔 六情绪情景例句）—— 见第 ⑦ 节「积木块升级范文」逐句溯源。<br>
+  课件依据：11.6 英语随堂作业 B 卷（第二节 读后续写）及参考答案 · IMA 知识库「读后续写」文件夹：<br>
+  田多元《别再只让学生背续写金句！》（CTTPP–IDME 实操模型）／飚记英语《又一个极简教学法的灵感迸发》（IDME → <b>IDEA</b>）／《马瑾辰老师读后续写天花板！》（三种冲突 · 三大结尾策略）。<br>
+  交互形态参照 listeningdesign 听力精讲页（分段目录 · 逐点揭示 · 挖空检测 · A+/A−），视觉参照 continuation_writing_legend_honesty.html 故事弧线分镜。<br>
+  单文件自包含，双击即用；字体联网时更美观，离线自动回退系统字体，核心内容与交互均不依赖网络。<br>
+  课堂可配合 <span class="kbd">▶ 逐幕讲解</span> 与 <span class="kbd">显示全部答案</span> 投屏使用。
+</div>
+<script>
+var CK_PREFIX = 'cw-e2e-';
+function setScore(t){
+    var el = document.getElementById('score');
+    if (el) el.textContent = t;
+  }
+(function(){
+  /* ---------- 揭示按钮（单个 / 全部） ---------- */
+  function setAns(id, on){
+    var el = document.getElementById(id);
+    if(!el) return;
+    el.classList.toggle('show', on);
+  }
+  function syncBtn(btn){
+    var el = document.getElementById(btn.dataset.target);
+    if(!el) return;
+    var on = el.classList.contains('show');
+    btn.classList.toggle('on', on);
+    if(btn.dataset.labelOn) btn.textContent = on ? btn.dataset.labelOn : btn.dataset.labelOff;
+  }
+  document.querySelectorAll('.reveal-btn, .mini-reveal').forEach(function(btn){
+    btn.dataset.labelOff = btn.textContent;
+    btn.dataset.labelOn = btn.classList.contains('mini-reveal') ? '收起成句' : '收起拆解';
+    btn.addEventListener('click', function(){
+      var el = document.getElementById(btn.dataset.target);
+      if(!el) return;
+      el.classList.toggle('show');
+      syncBtn(btn);
+    });
+  });
+
+  var allOn = false;
+  var allBtn = document.getElementById('allBtn');
+  if (allBtn) allBtn.addEventListener('click', function(){
+    allOn = !allOn;
+    document.querySelectorAll('.ans, .clue').forEach(function(el){ el.classList.toggle('show', allOn); });
+    document.querySelectorAll('.reveal-btn, .mini-reveal').forEach(syncBtn);
+    document.querySelectorAll('.blank').forEach(function(b){ b.classList.toggle('show', allOn); });
+    allBtn.textContent = allOn ? '隐藏全部答案' : '显示全部答案';
+    allBtn.style.background = allOn ? '#222' : '';
+    allBtn.style.color = allOn ? '#fff' : '';
+  });
+
+  /* ---------- 原文线索标注 ---------- */
+  var clueOn = false;
+  var clueBtn = document.getElementById('clueBtn');
+  if (clueBtn) clueBtn.addEventListener('click', function(){
+    clueOn = !clueOn;
+    document.querySelectorAll('.clue').forEach(function(c){ c.classList.toggle('show', clueOn); });
+    clueBtn.textContent = clueOn ? '隐藏原文线索标注' : '显示原文线索标注';
+    clueBtn.classList.toggle('on', clueOn);
+  });
+
+  /* ---------- CTTPP 小测判分 ---------- */
+  document.querySelectorAll('.quiz-item').forEach(function(item){
+    var optsEl = item.querySelector('.opts');
+    if (!optsEl) return;
+    var answer = optsEl.dataset.answer;
+    var fb = item.querySelector('.fb');
+    if (!fb) return;
+    var orig = fb.innerHTML;
+    item.querySelectorAll('.opt').forEach(function(opt){
+      opt.addEventListener('click', function(){
+        item.querySelectorAll('.opt').forEach(function(o){ o.classList.remove('right','wrong'); });
+        var right = opt.dataset.k === answer;
+        opt.classList.add(right ? 'right' : 'wrong');
+        fb.classList.add('show');
+        if(right){
+          fb.innerHTML = orig;
+          fb.style.color = '#1e8449';
+        }else{
+          fb.innerHTML = '<span style="color:#c0392b">✘ 再想想：</span>' + orig.replace(/^✔\s*对[：:]?\s*/, '');
+        }
+      });
+    });
+  });
+
+  /* ---------- 逐句精讲 ---------- */
+  var sp = document.getElementById('sentPanel');
+  if (sp) {
+  document.querySelectorAll('.sent').forEach(function(s){
+    s.addEventListener('click', function(){
+      document.querySelectorAll('.sent').forEach(function(x){ x.classList.remove('active'); });
+      s.classList.add('active');
+      var tip = s.querySelector('.sent-tip');
+      var clone = s.cloneNode(true);
+      clone.querySelectorAll('.sent-tip, .badge').forEach(function(x){ x.remove(); });
+      document.getElementById('spEn').textContent = clone.textContent.replace(/\s+/g,' ').trim();
+      document.getElementById('spTip').innerHTML = tip ? tip.innerHTML : '';
+      sp.classList.add('show');
+    });
+  });
+  }
+
+  /* ---------- 挖空检测：点空显示答案 / 输入 / 判分 ---------- */
+  document.querySelectorAll('.blank').forEach(function(b){
+    var input = b.querySelector('input');
+    var kans = b.querySelector('.kans');
+    if (!input || !kans) return;
+    b.addEventListener('click', function(e){
+      // 点输入框本身也能翻出答案（对应提示语「点空格看答案」）；
+      // 一旦开始打字，答案自动收起，不影响输入判分。
+      if(e.target !== kans) b.classList.toggle('show');
+    });
+    kans.addEventListener('click', function(e){
+      e.stopPropagation();
+      b.classList.remove('show');
+      input.focus();
+    });
+    input.addEventListener('input', function(){
+      b.classList.remove('show','ok','no');
+      setScore('');
+    });
+  });
+  function nrm(s){ return (s||'').toLowerCase().replace(/[^a-z0-9]/g,''); }
+  var gradeBtn = document.getElementById('gradeBtn');
+  if (gradeBtn) gradeBtn.addEventListener('click', function(){
+    var ok = 0, total = 0;
+    document.querySelectorAll('.blank').forEach(function(b){
+      total++;
+      var inp = b.querySelector('input');
+      if (!inp) return;
+      var v = nrm(inp.value), a = nrm(b.dataset.ans);
+      b.classList.remove('ok','no');
+      if(v && v === a){ ok++; b.classList.add('ok'); }
+      else if(v){ b.classList.add('no'); }
+    });
+    setScore('得分：' + ok + ' / ' + total);
+  });
+  var quizAllBtn = document.getElementById('quizAllBtn');
+  if (quizAllBtn) quizAllBtn.addEventListener('click', function(){
+    document.querySelectorAll('.blank').forEach(function(b){ b.classList.add('show'); });
+  });
+  var quizResetBtn = document.getElementById('quizResetBtn');
+  if (quizResetBtn) quizResetBtn.addEventListener('click', function(){
+    document.querySelectorAll('.blank').forEach(function(b){
+      b.classList.remove('show','ok','no');
+      var bi = b.querySelector('input');
+      if (bi) bi.value = '';
+    });
+    setScore('');
+  });
+
+  /* ---------- 结尾策略 tabs ---------- */
+  document.querySelectorAll('.tab').forEach(function(t){
+    t.addEventListener('click', function(){
+      document.querySelectorAll('.tab').forEach(function(x){ x.classList.remove('active'); });
+      document.querySelectorAll('.tabpane').forEach(function(x){ x.classList.remove('show'); });
+      t.classList.add('active');
+      var pane = document.getElementById(t.dataset.tab);
+      if (pane) pane.classList.add('show');
+    });
+  });
+
+  /* ---------- 自查清单（本地记忆） ---------- */
+  document.querySelectorAll('.check').forEach(function(lab){
+    var cb = lab.querySelector('input');
+    if (!cb) return;
+    var key = CK_PREFIX + lab.dataset.ck;
+    try{ cb.checked = localStorage.getItem(key) === '1'; }catch(e){}
+    lab.classList.toggle('done', cb.checked);
+    cb.addEventListener('change', function(){
+      lab.classList.toggle('done', cb.checked);
+      try{ localStorage.setItem(key, cb.checked ? '1' : '0'); }catch(e){}
+    });
+  });
+
+  /* ---------- 字号 A+ / A−（只改正文根字号，顶栏不动） ---------- */
+  var fs = 16;
+  function applyFs(){ document.documentElement.style.fontSize = fs + 'px'; }
+  var fsUp = document.getElementById('fsUp');
+  if (fsUp) fsUp.addEventListener('click', function(){ fs = Math.min(21, fs + 1); applyFs(); });
+  var fsDn = document.getElementById('fsDn');
+  if (fsDn) fsDn.addEventListener('click', function(){ fs = Math.max(12, fs - 1); applyFs(); });
+
+  /* ---------- 逐幕讲解：一次揭示一幕，方便上课 ---------- */
+  var step = 0;
+  var ACT_COUNT = 6;
+  var acts = [];
+  for (var ai = 1; ai <= ACT_COUNT; ai++){
+    var ae = document.getElementById('act' + ai);
+    if (ae) acts.push(ae);
+  }
+  var walkBtn = document.getElementById('walkBtn');
+  if (walkBtn) walkBtn.addEventListener('click', function(){
+    if(step >= acts.length){ // 重置
+      step = 0;
+      acts.forEach(function(a){
+        a.querySelectorAll('.ans').forEach(function(x){ x.classList.remove('show'); });
+        a.querySelectorAll('.reveal-btn, .mini-reveal').forEach(syncBtn);
+      });
+      walkBtn.textContent = '▶ 逐幕讲解';
+      return;
+    }
+    var a = acts[step];
+    a.querySelectorAll('.ans').forEach(function(x){ x.classList.add('show'); });
+    a.querySelectorAll('.reveal-btn, .mini-reveal').forEach(syncBtn);
+    a.scrollIntoView({behavior:'smooth', block:'center'});
+    step++;
+    walkBtn.textContent = '▶ 第 ' + step + '/' + acts.length + ' 幕' + (step === acts.length ? '（点击重置）' : '');
+  });
+
+  /* ---------- 目录高亮 ---------- */
+  var links = Array.prototype.slice.call(document.querySelectorAll('#nav a'));
+  var targets = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  function onScroll(){
+    var y = window.scrollY + 90, idx = 0;
+    targets.forEach(function(t, i){ if(t && t.offsetTop <= y) idx = i; });
+    links.forEach(function(a, i){ a.classList.toggle('active', i === idx); });
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+})();
+
+/* ===== 一题两写 · 积木块升级范文 ===== */
+if (document.getElementById('bspanel')) (function(){
+  var mtabs = document.querySelectorAll('.mtab');
+  mtabs.forEach(function(t){
+    t.addEventListener('click', function(){
+      mtabs.forEach(function(x){ x.classList.remove('active'); });
+      document.querySelectorAll('.mpane').forEach(function(p){ p.classList.remove('show'); });
+      t.classList.add('active');
+      var mp = document.getElementById(t.dataset.mp);
+      if (mp) mp.classList.add('show');
+    });
+  });
+  var panel = document.getElementById('bspanel');
+  var BS = {"b1": {"d": "第35天 · 添加原因（决心）", "p": "Determined to..., 主句", "e": "determination 决心", "src": "Determined to make up for my mistake, I stayed behind to clean the lab.", "why": "把「请缨时的承诺」放到句首作原因，一落笔就立住人物态度；比 He was determined 更省字、更有画面。"}, "b2": {"d": "第5天 · 先后动作", "p": "Sb did A and then did B.", "e": "tenderness 暖 / patience 耐心", "src": "The winner raised the trophy and then bowed to the audience.", "why": "用 and then 串起「买饭→喂饭」的动作链，把 great care 落成看得见的小事；spoonful by spoonful 以慢动作写耐心。"}, "b3": {"d": "第4天 + 第33天 · 伴随状语 / 神态", "p": "Sb did A, doing B. ／ With his eyes fixed on XX, 主句", "e": "专注 · 关切（tenderness）", "src": "Gazing at the family photo, she felt tears rolling down.", "why": "holding her arm 与 his eyes fixed on 两个伴随成分叠在一个句子里，动作与视线同时写，紧张与细心自己显现，不写一个 careful。"}, "b4": {"d": "第43天 · 添加结果（希望）", "p": "主句, hoping to do sth.", "e": "expectation 期盼 / warmth 暖", "src": "She watered the little rose every day, hoping to see its first bud.", "why": "hoping to 把「读故事书」这个动作指向奶奶的笑；the very storybooks 回扣原文「奶奶曾读给他听」，完成照顾者↔被照顾者互换。"}, "b5": {"d": "第38天 · 让步倒装", "p": "Adj as sb be, 主句", "e": "fear → brave（惧转勇）", "src": "Frightened as she was, she held the rope tightly and went on.", "why": "语料原句是「害怕仍抓紧绳子」；这里翻成「起初害怕却寸步不离」，提前翻转第 2 段的 scared，为结尾的 brave 埋伏笔。"}, "b6": {"d": "⚠ 不是积木块 · 原文线索回收", "p": "请缨清单 +「每天汇报」暗线", "e": "responsibility 担当", "src": "（出自题目原文，非语料库）", "why": "这一句故意用平实句：calling Dad every evening 兑现爸爸「you must tell me everything every day」的要求。提醒学生——句式服务于情节，不能为华丽而丢掉原文承诺。"}, "b7": {"d": "第9天 · 迎面而来的是……", "p": "What greeted sb was sth.", "e": "relief 释然 / warmth 暖", "src": "What greeted her was the warm smell of freshly baked bread.", "why": "用爸爸「一进门看见的画面」证明 much better，不写判断句；sitting up and smiling / folding clothes 两个可见画面同时让暗线人物正式出场。"}, "b8": {"d": "第14天 · 表情闪过", "p": "A look of 情感n flashed across one's face.", "e": "astonishment 惊 / relief 宽慰", "src": "A look of surprise flashed across his face when he unwrapped the gift.", "why": "直接套用语料句式，只把 surprise 换成更强的 astonishment；爸爸的「不放心」被眼前画面推到顶点，却不直说 was moved。"}, "b9": {"d": "第26天 · 眼中闪着××", "p": "主句, one's eyes glistening with 情感n.", "e": "gratitude 感动", "src": "\"We made it!\" he yelled, his eyes sparkling with excitement.", "why": "独立主格把「眼眶湿」与「紧抱」压进一句，情绪用身体写；与参考答案的 His dad's eyes were wet 是同一笔法的升级版。"}, "b10": {"d": "第25天 · 声音里充满情感", "p": "\"…\", sb said, his voice filled with 情感n.", "e": "pride 自豪", "src": "\"I miss her so much,\" Grandpa said, his voice heavy with sorrow.", "why": "全段只留这一处对话，且必须服务主题；把语料的 heavy with sorrow 换成 filled with pride，情绪词一换，褒贬全变——这就是「先定情绪，再挑句式」。"}, "b11": {"d": "第11天 · 一阵情感涌上", "p": "A wave of 情感n washed over sb.", "e": "warmth 暖", "src": "A wave of joy washed over me when my name was announced.", "why": "把语料的第一人称 me 改成第三人称 Benjamin；用短句单独成行，给高潮一个停顿，再接结尾顿悟。"}, "b12": {"d": "第24天 · 领悟 + 顿悟独白", "p": "It dawned on sb that... ／ isn't about...; it's about...", "e": "realization 领悟", "src": "At that moment, it dawned on me how much Mum had done for me.", "why": "顿悟独白法收尾：isn't about... it's about... 对照句式重新定义 brave，翻转开头 scared；不另起道理，全部从原文长出来。"}};
+  document.querySelectorAll('.bs').forEach(function(s){
+    s.addEventListener('click', function(){
+      document.querySelectorAll('.bs').forEach(function(x){ x.classList.remove('active'); });
+      s.classList.add('active');
+      var d = BS[s.dataset.bs];
+      if(!d) return;
+      panel.innerHTML = '<span class="bt">' + d.d + '</span>'
+        + '<div><b>句式：</b>' + d.p + '　<b>情绪词：</b>' + d.e + '</div>'
+        + '<div class="be">语料原句：' + d.src + '</div>'
+        + '<div class="bw"><b>本题这样用：</b>' + d.why + '</div>';
+    });
+  });
+  var ab = document.getElementById('bsAll');
+  if(ab) ab.addEventListener('click', function(){
+    var on = document.getElementById('mB').classList.toggle('alltags');
+    ab.classList.toggle('on', on);
+    ab.textContent = on ? '隐藏溯源标签' : '显示全部溯源';
+  });
+})();
+</script>
+</body>
+</html>

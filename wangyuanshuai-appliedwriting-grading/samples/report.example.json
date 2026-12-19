@@ -1,0 +1,348 @@
+{
+  "title": "应用文写作",
+  "student": {
+    "name": "林勇辰",
+    "class_no": "高二(9)班"
+  },
+  "score": {
+    "total": 9,
+    "full": 15,
+    "band": "第三档（7–9 分）",
+    "dims": [
+      {
+        "name": "内容要点",
+        "full": 6,
+        "got": 4,
+        "why": "三个要点齐；扣在原因——\"couldn't persist on account of the lacking of awareness\"只说了没意识，没说出为什么坚持不下来。"
+      },
+      {
+        "name": "语言表达",
+        "full": 5,
+        "got": 3,
+        "why": "三处搭配失准（resist on / the lacking of / in this method）；句式以简单句为主，全篇无一处高级结构。"
+      },
+      {
+        "name": "结构衔接",
+        "full": 2,
+        "got": 1,
+        "why": "三段功能清楚，但衔接全靠 and / so，To change it 后无过渡。"
+      },
+      {
+        "name": "格式得体",
+        "full": 2,
+        "got": 1,
+        "why": "称呼落款齐；\"I think the way is wrong and you shouldn't make groups in this method\"对师长构成面子威胁。"
+      }
+    ]
+  },
+  "feedback": {
+    "h": "表现反馈",
+    "good_label": "做得好",
+    "improve_label": "待提升",
+    "good": [
+      {
+        "point": "选材真实，写的就在自己学校",
+        "quote": "Last term our school set up a reading corner in the library.",
+        "why": "写的是自己每天路过的地方，细节不靠编，内容这一维才立得住。"
+      },
+      {
+        "point": "三段功能清楚：先说来意，再指出问题，最后给建议",
+        "quote": "I'm writing to tell you my opinion about… / However… / I suggest that…",
+        "why": "读者一眼就知道你要干什么，结构没散，这一维只丢了衔接词的分。"
+      },
+      {
+        "point": "敢给能落地的方案，不只是抱怨",
+        "quote": "Two volunteers is needed every day.",
+        "why": "给了人数和班次（每天），建议信最值钱的就是这种明天就能执行的动作。"
+      }
+    ],
+    "improve": [
+      {
+        "point": "提意见的口气太硬",
+        "quote": "I think the way is wrong and you shouldn't make groups in this method.",
+        "why": "直接判老师「错」、还用 shouldn't 下指令，读者会觉得被冒犯，建议再好也听不进去。",
+        "fix": "把判断句换成方案句：It might be more workable to…（先给方案，再否定）。"
+      },
+      {
+        "point": "理由只给了一个标签",
+        "quote": "Students couldn't resist on reading because of the lacking of awareness.",
+        "why": "「没意识」只是把问题换了个说法，没说出为什么坚持不下来。",
+        "fix": "往下追问一层——看不到进步、没有人一起读，理由才站得住。"
+      },
+      {
+        "point": "词形和搭配有硬伤",
+        "quote": "resist on / the lacking of / in this method / Two volunteers is",
+        "why": "介词、词性、主谓一致一错，句子意思就塌了，阅卷时语言这一维丢得最快。",
+        "fix": "persist in / the lack of / in this way / are，四处已收进下面的背诵清单。"
+      }
+    ]
+  },
+  "rewrite": {
+    "note": "要求 80 词，共写 91 词",
+    "paras": [
+      "Dear Ms. Green,",
+      "I'm writing to ~~tell you my opinion about~~ ++share my thoughts on++ {{搭配错误}} the reading corner. Last term our school ~~set up~~ ++opened++ {{搭配错误}} a reading corner in the library. Many students ~~went there to read books~~ ++read there++ {{中式表达}} after class.",
+      "However, I think the way is ~~wrong~~ {{语气不当}} and you shouldn't make groups in this method. Students couldn't ~~resist on~~ ++persist in++ {{搭配错误}} reading because of the ~~lacking of~~ ++lack of++ {{词性误用}} awareness. ~~If it will rain~~ ++If it rains++ {{时态错误}}, we can't read outside.",
+      "I suggest that you can ~~open~~ ++extend++ {{用词错误}} the reading corner to the classroom. Two volunteers ~~is~~ ++are++ {{主谓一致错误}} needed every day.",
+      "Yours sincerely,",
+      "Li Hua"
+    ]
+  },
+  "language": {
+    "h": "语言提升",
+    "from": "我的原文",
+    "to": "语言提升",
+    "pairs": [
+      [
+        "I think the way is wrong and you shouldn't make groups in this method.",
+        "It might be more workable to group students by reading level rather than by class."
+      ],
+      [
+        "Students couldn't resist on reading because of the lacking of awareness.",
+        "Many students found it hard to persist in reading, mainly because they were not fully aware of its value."
+      ],
+      [
+        "I suggest that you can open the reading corner to the classroom.",
+        "Would it be possible to extend the reading corner to one classroom on each floor?"
+      ]
+    ]
+  },
+  "logic": {
+    "h": "逻辑提升",
+    "from": "我的原文",
+    "to": "语言提升",
+    "why": "修改原因",
+    "groups": [
+      {
+        "h": "因果拓展",
+        "pairs": [
+          [
+            "Students couldn't resist on reading because of the lacking of awareness.",
+            "Many students gave up halfway, since they could see no progress and had no one to discuss with.",
+            "原句只给了「没意识」这个标签，没说出为什么坚持不下来；补上「看不到进步、无人交流」两层原因，理由才站得住。"
+          ]
+        ]
+      },
+      {
+        "h": "举例拓展",
+        "pairs": [
+          [
+            "Two volunteers is needed every day.",
+            "Two volunteers on duty each day would be enough to keep the corner open for the whole noon break.",
+            "把「几个人」落到具体排班上，方案才可执行。"
+          ]
+        ]
+      }
+    ]
+  },
+  "essay_personal": {
+    "h": "个性化范文",
+    "paras": [
+      "Dear Ms. Green,",
+      "I'm writing to share my thoughts on the reading corner our school opened last term. It has indeed attracted many students after class.",
+      "However, some of my classmates found it hard to persist in reading, mainly because they could see no progress and had no one to discuss with. Would it be possible to group students by reading level and invite two volunteers to be on duty each noon?",
+      "Looking forward to your reply.",
+      "Yours sincerely,",
+      "Li Hua"
+    ],
+    "origin": "首尾取用：体裁库·建议信·篇首②／篇尾②；保留学生原选材（阅读角）"
+  },
+  "essay_model": {
+    "h": "范文",
+    "paras": [
+      "Dear Ms. Green,",
+      "Learning that the reading corner has been open for a term, I'm writing to offer some practical suggestions.",
+      "It is of great benefit to keep it running, yet many students give up halfway, since they have no one to share their thoughts with. It might be a good idea to group readers by level, so that they can exchange ideas at the same pace. Besides, two volunteers on duty every noon would be enough to keep the corner tidy and welcoming.",
+      "With joint efforts, the corner is sure to become a real home for readers.",
+      "Yours sincerely,",
+      "Li Hua"
+    ],
+    "origin": "教师自撰；第 ⑧ 节要点 3 的语料即取自本篇"
+  },
+  "corpus": {
+    "h": "专属语料",
+    "points": [
+      {
+        "h": "要点1：开头段——交代来信目的（让步递进）",
+        "items": [
+          {
+            "label": "词块",
+            "en": "offer practical suggestions",
+            "zh": ""
+          },
+          {
+            "label": "语料1",
+            "en": "Learning that the reading corner has been open for a term, I'm writing to offer some practical suggestions.",
+            "zh": "得知阅读角已经开放一学期了，我写信提一些实用建议。",
+            "origin": "体裁库·建议信·篇首①"
+          }
+        ]
+      },
+      {
+        "h": "要点2：主体段——给建议不伤面子（对比拓展）",
+        "items": [
+          {
+            "label": "词块",
+            "en": "It might be a good idea to do sth",
+            "zh": ""
+          },
+          {
+            "label": "语料1",
+            "en": "It might be a good idea to group readers by level, so that they can exchange ideas at the same pace.",
+            "zh": "按水平分组或许是个好主意，这样他们能在同一节奏上交流想法。",
+            "origin": "范文"
+          },
+          {
+            "label": "语料2",
+            "en": "Would it be possible to extend the reading corner to one classroom on each floor?",
+            "zh": "有没有可能把阅读角扩展到每层楼的一间教室？",
+            "origin": "自撰·基于功能词块（体裁库建议信无对应降调请求句）"
+          }
+        ]
+      },
+      {
+        "h": "要点3：结尾段——收束与期待（因果拓展）",
+        "items": [
+          {
+            "label": "词块",
+            "en": "with joint efforts",
+            "zh": ""
+          },
+          {
+            "label": "语料1",
+            "en": "With joint efforts, the corner is sure to become a real home for readers.",
+            "zh": "在共同努力下，阅读角一定会成为读者真正的家。",
+            "origin": "范文"
+          },
+          {
+            "label": "语料2",
+            "en": "I hope that my suggestions will be of great benefit to you.",
+            "zh": "希望我的建议对你有所帮助。",
+            "origin": "体裁库·建议信·篇尾①"
+          }
+        ]
+      }
+    ]
+  },
+  "recite": {
+    "h": "背诵清单",
+    "note": "抄下来背，背会一条勾一条",
+    "checkbox": true,
+    "items": [
+      {
+        "type": "句子",
+        "en": "It might be more workable to group students by reading level rather than by class.",
+        "zh": "按阅读水平而不是按班级分组，或许更可行。",
+        "scene": "想否定别人的做法时：先给方案，再否定；不说 the way is wrong。",
+        "source": "〔本篇升格〕"
+      },
+      {
+        "type": "语块",
+        "en": "persist in doing sth",
+        "zh": "坚持做某事",
+        "scene": "说「坚持不下来／半途而废」时用；本篇 resist on 是错的。",
+        "source": "〔本篇纠错〕"
+      },
+      {
+        "type": "语块",
+        "en": "the lack of sth",
+        "zh": "缺少某物（lack 作名词，of 后接名词）",
+        "scene": "解释原因时用；本篇 the lacking of 错在词性。",
+        "source": "〔本篇纠错〕"
+      },
+      {
+        "type": "表达",
+        "en": "in this way",
+        "zh": "用这种方式",
+        "scene": "承接上文提到的做法；替换中式搭配 in this method。",
+        "source": "〔本篇纠错〕"
+      },
+      {
+        "type": "表达",
+        "en": "Two volunteers are needed every day.",
+        "zh": "每天需要两名志愿者。（主语是复数，be 用 are）",
+        "scene": "被动句里主语为复数时，谓语别再写 is。",
+        "source": "〔本篇纠错〕"
+      },
+      {
+        "type": "句型",
+        "en": "It is + adj. + for sb. to do sth",
+        "zh": "对某人来说，做某事是……的",
+        "scene": "讲必要性或值不值时用，替代 We should…；例：It is wise for us to take a short break after learning for 30 minutes.",
+        "source": "〔升级库·句式4〕"
+      },
+      {
+        "type": "句型",
+        "en": "I'd be very appreciative if you could …",
+        "zh": "如果您能……我将不胜感激",
+        "scene": "向老师提请求或建议的降调句，替代 you shouldn't／I suggest you can。",
+        "source": "〔升级库·衔接10〕"
+      }
+    ]
+  },
+  "teacher": {
+    "task_type": "交际型（表 A）· 给外教提建议",
+    "genre": "建议信（书信体，称呼落款齐全）",
+    "tags": [
+      [
+        "D2 面子威胁",
+        2,
+        "I think the way is wrong and you shouldn't make groups in this method."
+      ],
+      [
+        "C1 搭配失准",
+        3,
+        "couldn't resist on / the lacking of / in this method"
+      ],
+      [
+        "B4 论据脱节",
+        1,
+        "Students couldn't persist on reading because of the lacking of awareness."
+      ],
+      [
+        "A2 语域错位",
+        1,
+        "you shouldn't make groups in this method"
+      ]
+    ],
+    "four_columns": [
+      {
+        "col": "读者",
+        "verdict": "不合格",
+        "quote": "I think the way is wrong and you shouldn't make groups in this method.",
+        "fix": "改成 It might be more workable to…；把判断句改成方案句。"
+      },
+      {
+        "col": "礼貌",
+        "verdict": "不合格",
+        "quote": "you shouldn't make groups in this method",
+        "fix": "Would it be possible to…／It might be a good idea to…"
+      },
+      {
+        "col": "共情",
+        "verdict": "不适用",
+        "quote": "",
+        "fix": ""
+      },
+      {
+        "col": "信息",
+        "verdict": "合格",
+        "quote": "Two volunteers is needed every day.",
+        "fix": "主谓一致已改；信息本身可执行。"
+      }
+    ],
+    "ledger": {
+      "dims_sum": 9,
+      "total": 9,
+      "word_count": 91,
+      "word_ok": true,
+      "penalties": []
+    },
+    "next_band": "第四档（10–12）差 1 分：把「没意识」这一层原因推到「看不到进步、无人交流」，内容要点维可回 1 分。",
+    "tips": [
+      "当堂改写一句 D2：把 I think the way is wrong 改成 It might be more workable to…",
+      "拓展五法各练一句：给「Reading is important.」用因果、举例各续一句。",
+      "主谓一致专项：two volunteers is → are，同类句当堂默三句。"
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "name": "课题研究报告写作",
+  "installedAt": 1796301907268,
+  "source": "marketplace",
+  "version": "1.0.0",
+  "skillId": "skill_2104854312312160256",
+  "pay_mode": 0,
+  "description_zh": "就立项课题系统研究，形成结论与创新点。当用户表达「写课题报告」「研究报告」「结题报告」「科研报告」「课题怎么写」等意图，或需要起草/代写/润色相关材料时，使用本技能。不适用于随笔感想不是研究报告。",
+  "description_en": "Draft topic research reports — systematic conclusion.. Use when the user asks to draft, write, or polish 课题研究报告写作 / related documents, or says phrases like: 写课题报告, 研究报告, 结题报告, 科研报告, 课题怎么写. Not for essays (report is systematic)..",
+  "iconSource": "letter:auto"
+}

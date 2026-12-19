@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>__UNIT__ 梯度仿写 · 人教版（2019）选择性必修第一册</title>
+<!--
+  阶段3 模板使用说明（交付前删除本注释）
+  1. 替换 __UNIT__ / __TITLE__ / __COUNT__。
+  2. 每句一张 <article class="card">，id 依次 t1..tN，编号与阶段2 一致（U1-01…）。
+  3. 每张卡片含：.src 原句 → .frame 骨架 → 两个 .task（各含 .q 题干 + .ans 答案）→ 一个 details.t3（任务3：情境 + 三槽 + 词块 + 示例 + 评分要点）。
+  4. 任务3 是选做题，默认折叠；要印挑战题先点"展开挑战题"再打印。
+  4. 有主谓一致变化的题，在 .q 后加 <p class="hint">…</p>。
+  5. 交付前 grep -c 'class="ans"' 应等于句数 ×2。
+-->
+<style>
+  :root{
+    --ink:#1f2328; --ink-soft:#4b5158;
+    --green:#137a4b; --red:#d92b3a;
+    --paper:#f7f6f2; --card:#fff; --line:#e6e3db; --accent:#2f6b55;
+    --blue:#2b5c8a; --blue-bg:#f1f6fb; --blue-bd:#c9dcee;
+    --amber:#8a5a12; --amber-bg:#fdf6e9; --amber-bd:#ecd9b0;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;color:var(--ink);
+    background:
+      radial-gradient(1200px 600px at 12% -10%, #eef3ea 0%, rgba(238,243,234,0) 60%),
+      radial-gradient(900px 500px at 100% 0%, #f6efe6 0%, rgba(246,239,230,0) 55%),
+      var(--paper);
+    font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB","Source Han Sans SC",system-ui,sans-serif;
+    line-height:1.75;
+  }
+  .wrap{max-width:960px;margin:0 auto;padding:34px 20px 60px;}
+
+  header.top{background:var(--card);border:1px solid var(--line);border-radius:18px;
+    padding:26px 28px 22px;box-shadow:0 8px 26px rgba(40,45,40,.06);position:relative;overflow:hidden;}
+  header.top::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;
+    background:linear-gradient(180deg,#2f6b55,#7fae8b);}
+  .eyebrow{font-size:12.5px;letter-spacing:.14em;color:#7d857c;text-transform:uppercase;margin:0 0 6px;}
+  h1{margin:0 0 6px;font-size:25px;line-height:1.35;}
+  h1 small{font-size:15px;font-weight:500;color:#6c746d;margin-left:6px;}
+  .sub{margin:0;color:var(--ink-soft);font-size:14px;}
+  .tools{position:absolute;right:24px;top:24px;display:flex;gap:8px;}
+  .btn{border:1px solid #cbd4c9;background:#f4f7f2;color:#3d5548;border-radius:10px;
+    padding:7px 13px;font-size:13px;cursor:pointer;font-family:inherit;}
+  .btn:hover{background:#e9f0e6;}
+  .btn.on{background:#2f6b55;color:#fff;border-color:#2f6b55;}
+
+  .intro{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;}
+  .intro h2{margin:0 0 10px;font-size:13.5px;letter-spacing:.08em;color:#75806f;font-weight:600;}
+  .intro ul{margin:0;padding-left:1.1em;}
+  .intro li{font-size:13.5px;color:var(--ink-soft);line-height:1.85;}
+  .intro .note{margin:10px 0 0;font-size:12.5px;color:#8b928a;border-top:1px dashed var(--line);padding-top:9px;line-height:1.7;}
+
+  .toc{display:flex;flex-wrap:wrap;gap:7px;margin:18px 0 6px;}
+  .toc a{font-size:12.5px;text-decoration:none;color:#4d5a50;border:1px solid #d9dfd5;
+    background:#fff;border-radius:999px;padding:3px 10px;}
+  .toc a:hover{border-color:#9dbb9f;color:#2f6b55;}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 24px 18px;
+    margin:16px 0;box-shadow:0 3px 14px rgba(40,45,40,.045);break-inside:avoid;page-break-inside:avoid;}
+  .chead{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
+  .no{font-size:12.5px;font-weight:700;letter-spacing:.06em;color:#fff;background:var(--accent);
+    border-radius:7px;padding:3px 9px;}
+
+  .src{font-family:Georgia,"Times New Roman","Songti SC",serif;font-size:14.5px;color:#6f7770;
+    margin:0 0 10px;line-height:1.9;}
+  .src b{color:#4a524b;font-weight:600;}
+
+  .frame{margin:0 0 14px;padding:8px 12px;background:#f6f8f4;border:1px dashed #cfd9cc;
+    border-radius:9px;font-size:13.5px;color:#3f4a42;line-height:1.85;}
+  .frame em{font-style:normal;color:var(--accent);font-weight:600;}
+
+  .task{padding:10px 0 2px;border-top:1px dashed #eeebe4;}
+  .task:first-of-type{border-top:none;padding-top:0;}
+  .tg{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.04em;
+    border-radius:6px;padding:2px 8px;margin-right:6px;vertical-align:.1em;}
+  .tg.t1{color:#2b5c8a;background:var(--blue-bg);border:1px solid var(--blue-bd);}
+  .tg.t2{color:#8a5a12;background:var(--amber-bg);border:1px solid var(--amber-bd);}
+  .q{font-size:14.5px;color:#333a42;margin:4px 0 8px;line-height:1.85;}
+  .ans{background:#f5faf6;border-left:3px solid #9ec4a9;border-radius:0 8px 8px 0;
+    padding:8px 12px 9px;margin:0 0 6px;}
+  .ans .tag{display:inline-block;font-size:11.5px;font-weight:700;color:#2f6b55;
+    letter-spacing:.04em;margin-bottom:2px;}
+  .ans p{margin:2px 0 0;font-family:Georgia,"Times New Roman","Songti SC",serif;
+    font-size:15.5px;line-height:1.85;color:#1d3a2b;}
+  .hint{font-size:12.5px;color:#8b928a;margin:2px 0 0;}
+
+  /* ---------- 任务3 · 情境应用（选做，折叠） ---------- */
+  details.t3{margin:12px 0 0;border-top:1px dashed #eeebe4;padding-top:10px;}
+  details.t3>summary{
+    cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;
+    padding:6px 8px;border-radius:8px;background:#faf7fd;border:1px solid #e8ddf2;
+  }
+  details.t3>summary::-webkit-details-marker{display:none;}
+  details.t3>summary::before{
+    content:"▸";color:#7d5aa0;font-size:12px;line-height:1;
+    transition:transform .15s ease;display:inline-block;
+  }
+  details.t3[open]>summary::before{transform:rotate(90deg);}
+  details.t3[open]>summary{background:#f5eefb;border-color:#dccbea;}
+  .sum-tip{font-size:12px;color:#8d80a0;}
+  .tg.t3{color:#6b4a8a;background:#f3ecfa;border:1px solid #dccbea;}
+  .t3body{padding:10px 4px 4px;}
+  ul.slots{list-style:none;margin:0 0 8px;padding:0;display:grid;gap:4px;}
+  ul.slots li{font-size:13.5px;color:#3f4a42;line-height:1.8;}
+  ul.slots .n{display:inline-block;width:1.5em;color:#6b4a8a;font-weight:700;}
+  .bank{margin:0 0 10px;padding:7px 11px;background:#fbf9fd;border:1px dashed #dccbea;
+    border-radius:8px;font-size:13px;color:#4a4458;line-height:1.8;}
+  .bank b{color:#6b4a8a;}
+  .eg{background:#f7f4fb;border-left:3px solid #b79ad3;border-radius:0 8px 8px 0;
+    padding:8px 12px 9px;margin:0 0 8px;}
+  .eg .tag{display:inline-block;font-size:11.5px;font-weight:700;color:#6b4a8a;
+    letter-spacing:.04em;margin-bottom:2px;}
+  .eg p{margin:2px 0 0;font-family:Georgia,"Times New Roman","Songti SC",serif;
+    font-size:15px;line-height:1.85;color:#33293f;}
+  .rubric{margin:0;font-size:12.5px;color:#6f6a78;line-height:1.8;}
+  .rubric b{color:#6b4a8a;}
+  .no-cn{display:inline-block;margin-top:3px;font-size:12.5px;color:#8d80a0;line-height:1.7;}
+
+  body.hide-ans .ans{display:none;}
+  body.hide-ans .eg{display:none;}
+
+  footer{margin-top:30px;text-align:center;color:#8d948c;font-size:12.5px;
+    padding-top:18px;border-top:1px solid var(--line);}
+  .heart{display:block;font-size:17px;color:#e0656f;letter-spacing:.5em;margin-bottom:6px;}
+
+  @media (max-width:640px){
+    .wrap{padding:20px 12px 40px;}
+    header.top{padding:20px 18px 60px;}
+    .tools{position:static;margin-top:12px;justify-content:flex-start;}
+  }
+  @media print{
+    body{background:#fff;}
+    .wrap{max-width:100%;padding:0;}
+    header.top{box-shadow:none;}
+    .tools,.toc{display:none;}
+    .card{box-shadow:none;border-color:#ddd;break-inside:avoid;}
+    @page{margin:14mm 12mm;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="tools">
+      <button class="btn" id="tgl" onclick="toggleAns()">隐藏答案</button>
+      <button class="btn" id="exp" onclick="toggleT3()">展开挑战题</button>
+      <button class="btn" onclick="window.print()">打印 / 导出 PDF</button>
+    </div>
+    <p class="eyebrow">人教版（2019） · 选择性必修第一册 · __UNIT__</p>
+    <h1>__TITLE__<small>阶段3 · 三级梯度仿写（__COUNT__ 句 × 3 题）</small></h1>
+    <p class="sub">共 __TOTAL__ 道 ＝ 必做（任务1 框架复刻 ＋ 任务2 应用文迁移）＋ 选做（★任务3 读后续写）</p>
+  </header>
+
+  <section class="intro">
+    <h2>使用说明</h2>
+    <ul>
+      <li><b>任务1 · 框架复刻</b>：严格复刻原句语法骨架，只更换同类题材的场景名词，题干已给出句式提示与情境。</li>
+      <li><b>任务2 · 应用文迁移</b>：语法结构完全相同，情境换到高考应用文（邀请信、建议信、通知、报道、发言稿），便于当堂口头输出与书面落实。</li>
+      <li><b>★ 任务3 · 读后续写</b>：<b>不给中文句意</b>，只给读后续写情境（人物＋动作＋心理/环境）与三个信息槽，学生自主决定写什么，但必须把三个信息槽交代清楚。附 2 个参考示例（答案不唯一）、4 条评分要点与 3~5 个可用词块。</li>
+      <li><b>参考答案</b>：任务1/2 答案唯一；任务3 的示例仅作参照，学生写出不同内容而满足评分要点即为正确。用词取自课标 3000 词（高考 3500）与本单元核心词，超纲词一律换场景解决。</li>
+    </ul>
+    <p class="note">课堂用法建议：任务3 默认折叠，点标题或右上「展开挑战题」才显示。只印必做题时保持折叠直接打印；要印挑战题时先展开再打印。点「隐藏答案」会一并隐藏任务3 的参考示例，得到纯净练习版。</p>
+  </section>
+
+  <nav class="toc">
+    <a href="#t1">1</a><a href="#t2">2</a><a href="#t3">3</a>
+  </nav>
+
+  <!-- 1：定语从句 + 读后续写 -->
+  <article class="card" id="t1">
+    <div class="chead"><span class="no">U1-01</span></div>
+    <p class="src"><b>原句：</b>The expert who had spent years studying the organism finally shared his findings.</p>
+    <p class="frame"><em>骨架：</em>The … who had spent years doing … finally shared ….</p>
+
+    <div class="task">
+      <p class="q"><span class="tg t1">任务1 · 框架复刻</span>校英文报要报道一位社区志愿者，请用上面的骨架写一句话，表达"那位多年来一直帮助邻居的老人终于分享了他的经验"。注意 who 引导定语从句，在从句中作主语不可省略。</p>
+      <div class="ans"><span class="tag">参考答案</span>
+        <p>The old man who had spent years helping his neighbours finally shared his experience.</p>
+      </div>
+    </div>
+
+    <div class="task">
+      <p class="q"><span class="tg t2">任务2 · 应用文迁移</span>你是校广播站记者，要为"科学周"写一句导语：那位带领我们做实验的老师终于揭晓了结果。请用同一结构写这句话。</p>
+      <div class="ans"><span class="tag">参考答案</span>
+        <p>The teacher who had spent months preparing the experiment finally announced the result.</p>
+      </div>
+    </div>
+
+    <details class="t3">
+      <summary><span class="tg t3">★ 任务3 · 读后续写（选做）</span><span class="sum-tip">点开：情境任务 ＋ 参考示例（答案不唯一）</span></summary>
+      <div class="t3body">
+        <p class="q"><b>情境：</b>校运会上，一位平时默默无闻的同学在最后一棒逆转夺冠，请用一句话记录这一刻并写出你的感悟。<br>
+          <span class="no-cn">本题不给中文句意，内容由你决定，但下面三个信息槽必须交代清楚；信息槽会把本句的目标语法“逼”出来。</span></p>
+        <ul class="slots">
+          <li><span class="n">①</span>那位同学过去的付出（用 who had spent … doing）</li>
+          <li><span class="n">②</span>他做了什么（finally 引出关键动作）</li>
+          <li><span class="n">③</span>你或全班的反应</li>
+        </ul>
+        <p class="bank"><b>可用词块：</b>train every morning ｜ cheer for ｜ the last runner ｜ a surprise ｜ never give up</p>
+        <div class="eg"><span class="tag eg">参考示例（答案不唯一）</span>
+          <p>① The quiet runner who had spent months training every morning finally took the lead in the last lap.</p>
+          <p>② The girl who had practised the piano in secret finally played her own composition at the school concert, and the whole hall erupted in applause.</p>
+        </div>
+        <p class="rubric"><b>评分要点：</b>① 含 who 引导的定语从句，过去完成时 had spent；② 主句有 finally 引出的关键动作；③ 三个信息槽齐全，不少于 18 词；④ 用词不超课标词表</p>
+      </div>
+    </details>
+  </article>
+
+  <!-- 2：with 复合结构 + 名词性从句 -->
+  <article class="card" id="t2">
+    <div class="chead"><span class="no">U1-02</span></div>
+    <p class="src"><b>原句：</b>With the sun setting behind the hills, we realized how much we had learned that day.</p>
+    <p class="frame"><em>骨架：</em>With + 名词 + doing …, we realized + 疑问词从句.</p>
+
+    <div class="task">
+      <p class="q"><span class="tg t1">任务1 · 框架复刻</span>校英文报征稿，写一句描述研学归途的场景："晚风吹过校园，我们意识到这次活动多么有意义。"注意 with 复合结构中主动关系用现在分词。</p>
+      <div class="ans"><span class="tag">参考答案</span>
+        <p>With the evening breeze blowing across the campus, we realized how meaningful the activity had been.</p>
+      </div>
+    </div>
+
+    <div class="task">
+      <p class="q"><span class="tg t2">任务2 · 应用文迁移</span>给交换生的建议信结尾："想到即将分别，我们才明白这段友谊多么珍贵。"请用同一结构写这句话。</p>
+      <div class="ans"><span class="tag">参考答案</span>
+        <p>With the departure drawing near, we realized how precious this friendship had become.</p>
+      </div>
+    </div>
+  </article>
+
+  <!-- 3：倒装句 + 主谓一致提示 -->
+  <article class="card" id="t3">
+    <div class="chead"><span class="no">U1-03</span></div>
+    <p class="src"><b>原句：</b>Not until he saw the look on her face did he realize how much his words had hurt her.</p>
+    <p class="frame"><em>骨架：</em>Not until + 从句, did + 主语 + 动词原形 + 疑问词从句.</p>
+
+    <div class="task">
+      <p class="q"><span class="tg t1">任务1 · 框架复刻</span>读后续写：直到老师读出那封信，全班才明白她为我们付出了多少。请用上面的骨架写一句话，注意 Not until 置句首要部分倒装。</p>
+      <div class="ans"><span class="tag">参考答案</span>
+        <p>Not until the teacher read the letter aloud did the class understand how much she had done for them.</p>
+      </div>
+    </div>
+
+    <div class="task">
+      <p class="q"><span class="tg t2">任务2 · 应用文迁移</span>倡议书结尾：直到失去干净的水源，人们才会意识到保护环境有多重要。请用同一结构写这句话。</p>
+      <p class="hint">提示：protection 为不可数名词，宾语从句谓语用 was / is；本句用一般过去时保持骨架一致。</p>
+      <div class="ans"><span class="tag">参考答案</span>
+        <p>Not until clean water was gone did people realize how important environmental protection was.</p>
+      </div>
+    </div>
+  </article>
+
+  <footer>
+    <span class="heart">♥ ♥ ♥</span>
+    人教版（2019）选择性必修第一册 · __UNIT__ 梯度仿写 ｜ 共 __TOTAL__ 道
+  </footer>
+
+</div>
+<script>
+function toggleAns(){
+  var b=document.body, t=document.getElementById('tgl');
+  b.classList.toggle('hide-ans');
+  t.textContent = b.classList.contains('hide-ans') ? '显示答案' : '隐藏答案';
+  t.classList.toggle('on', b.classList.contains('hide-ans'));
+}
+function toggleT3(){
+  var list=document.querySelectorAll('details.t3'), e=document.getElementById('exp');
+  var open = !(list.length && list[0].open);
+  for(var i=0;i<list.length;i++){ list[i].open = open; }
+  e.textContent = open ? '收起挑战题' : '展开挑战题';
+  e.classList.toggle('on', open);
+}
+</script>
+</body>
+</html>

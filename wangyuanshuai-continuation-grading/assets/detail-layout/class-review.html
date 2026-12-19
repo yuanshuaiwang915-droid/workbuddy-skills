@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>读后续写｜看卷讲评</title>
+<style>
+:root{color-scheme:light;--ink:#182b3a;--muted:#5a6d78;--line:#cad7dd;--paper:#fff;--bg:#eaf0f3;--teal:#17675d;--red:#b52c32;--red-soft:#fff1f0;--blue:#225f91;--shadow:0 8px 26px #233c4c12}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,"Microsoft YaHei",sans-serif}header{padding:14px 24px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:18px}h1,h2,h3,p,figure,blockquote{margin:0}h1{font-size:25px;line-height:1.25}.eyebrow{font-size:12px;letter-spacing:.12em;color:var(--teal);font-weight:800;margin-bottom:4px}.meta{color:var(--muted);font-size:13px;margin-top:4px}.teacher-switch{display:flex;align-items:center;gap:7px;font-size:14px;white-space:nowrap;background:#f5f8fa;border:1px solid var(--line);border-radius:8px;padding:8px 11px}.teacher-switch input{width:17px;height:17px;accent-color:var(--teal)}main{max-width:1800px;margin:auto;padding:14px;display:grid;grid-template-columns:180px minmax(0,1.65fr) minmax(350px,1fr);gap:14px;align-items:start}.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px;box-shadow:var(--shadow);min-width:0}.card>h2{font-size:16px;margin-bottom:10px}.stack{display:grid;gap:9px}.sample-button{width:100%;border:1px solid var(--line);border-radius:8px;background:#f7fafb;padding:11px 10px;color:var(--ink);font:inherit;text-align:left;cursor:pointer}.sample-button b{display:block}.sample-button small{display:block;color:var(--muted);margin-top:3px}.sample-button[aria-pressed=true]{border-color:var(--teal);background:#e9f5f0;box-shadow:inset 3px 0 var(--teal)}button:focus-visible,input:focus-visible{outline:3px solid #2d7fbf;outline-offset:3px}.score-strip{display:none;margin-top:12px;padding:10px;border-radius:8px;background:#fff5e8;border:1px solid #ebc78d;font-size:13px}.score-strip.show{display:block}.score-strip strong{font-size:24px;color:#a44b19}.paper-tools{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}.badge{display:inline-block;border-radius:999px;padding:3px 8px;background:#eef4f7;color:var(--muted);font-size:12px}.paper{background:#fffefb;border:1px solid #d8d5cb;box-shadow:0 3px 10px #263c4a12;padding:26px 30px;max-width:940px;margin:auto;font-family:"Times New Roman",serif;font-size:17px;line-height:1.85}.paper .paper-title{text-align:center;font-weight:700;margin-bottom:16px}.paper p{margin:0 0 12px}.paper .opening{font-weight:700}.mark{display:inline;border:1.5px solid var(--red);background:#fff4f2;border-radius:3px;padding:1px 2px;color:inherit;font:inherit;cursor:pointer;box-decoration-break:clone;-webkit-box-decoration-break:clone}.mark.active{background:#ffdddd;box-shadow:0 0 0 2px #b52c3222}.mark .num{font:700 11px/1 system-ui,sans-serif;color:#fff;background:var(--red);border-radius:3px;padding:2px 4px;margin-right:4px;vertical-align:2px}.scan-wrap{text-align:center}.scan{position:relative;display:inline-block;max-width:100%}.scan img{display:block;max-width:100%;max-height:68vh;width:auto;height:auto}.pin{position:absolute;padding:0;border:2px solid var(--red);background:transparent;border-radius:2px;cursor:pointer}.pin[aria-pressed=true]{background:#ffcccc55;border-color:#851b21}.pin span{position:absolute;left:0;top:0;transform:translateY(-90%);background:#fff4f2;color:#851b21;border:1px solid var(--red);padding:0 4px;font:700 12px/1.5 system-ui,sans-serif;white-space:nowrap}.legend{font-size:12px;color:var(--muted);margin-top:10px;text-align:center}.note-list{display:grid;gap:8px;margin-bottom:12px}.note-button{width:100%;text-align:left;border:1px solid var(--line);border-radius:8px;background:#f8fafb;padding:9px 10px;color:var(--ink);font:inherit;cursor:pointer}.note-button[aria-pressed=true]{border-color:var(--blue);background:#edf5fb}.note-button .note-top{display:flex;justify-content:space-between;gap:8px;font-weight:700}.note-button .note-type{color:var(--muted);font-size:12px;font-weight:400}.note-button blockquote{font-size:14px;color:#40545f;margin-top:5px}.detail{border-top:1px solid var(--line);padding-top:12px}.row{margin:9px 0}.row strong{display:block;font-size:12px;color:var(--muted);margin-bottom:3px}.row blockquote{font-family:"Times New Roman",serif;font-size:17px;line-height:1.55}.hint{background:#edf7f2;border-left:4px solid var(--teal);padding:9px 11px;margin:10px 0;font-size:14px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.primary,.secondary{font:inherit;border-radius:7px;padding:8px 12px;cursor:pointer}.primary{border:1px solid var(--teal);background:var(--teal);color:#fff}.secondary{border:1px solid var(--line);background:#f5f8fa;color:var(--ink)}.answer{margin-top:12px;border:1px dashed #9db9ae;background:#f4fbf7;border-radius:8px;padding:11px}.answer .row:first-child{margin-top:0}.practice{font-size:13px;color:var(--teal);font-weight:700}.empty{color:var(--muted);font-size:14px}.footnote{max-width:1800px;margin:0 auto 16px;padding:0 16px;color:var(--muted);font-size:12px}
+@media(max-width:1100px){main{grid-template-columns:150px minmax(0,1fr)}.review-card{grid-column:1/-1}.paper{padding:20px;font-size:16px}}
+@media(max-width:720px){header{align-items:flex-start;flex-direction:column}main{grid-template-columns:1fr;padding:8px}.review-card{grid-column:auto}.paper{padding:16px;font-size:15px}.sample-list{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}}
+@media print{body{background:#fff}header,.sample-list,.teacher-switch,.actions,.note-list{display:none}main{display:block;padding:0}.card{border:0;box-shadow:none}.paper{box-shadow:none;border:0;max-width:none}.review-card{display:none}}
+</style>
+</head>
+<body>
+<header>
+<div><p class="eyebrow">高二英语 · 读后续写</p><h1 id="title">看卷讲评</h1><p id="summary" class="meta"></p></div>
+<label class="teacher-switch"><input type="checkbox" id="teacher-mode"> 显示教师分数（仅教师端）</label>
+</header>
+<main id="board">
+<nav class="card" aria-label="样卷列表"><h2>样卷列表</h2><div id="samples" class="stack sample-list"></div><div id="score-strip" class="score-strip" aria-live="polite"></div></nav>
+<section class="card" aria-label="匿名卷面"><div class="paper-tools"><h2 id="scan-heading">匿名卷面</h2><span id="source-badge" class="badge"></span></div><div id="sheet"></div><p class="legend">点击红色编号定位问题；答案默认隐藏，先让学生说改法。</p></section>
+<section class="card review-card" aria-label="讲评区"><h2>逐条讲评</h2><div id="notes" class="note-list" aria-label="例号"></div><div id="detail" class="detail" aria-live="polite"></div><div class="actions"><button type="button" id="toggle" class="primary" aria-controls="answer" aria-expanded="false">揭晓改法</button><button type="button" id="prev" class="secondary">上一处</button><button type="button" id="next" class="secondary">下一处</button></div><div id="answer" class="answer" hidden></div></section>
+</main>
+<p class="footnote">课堂页默认匿名、不显示个人分数。只有同题多篇有效样本才能统计班级共性；单篇一律标为个案示范。</p>
+<script id="review-data" type="application/json">
+{"title":"读后续写｜看卷讲评","summary":"个案示范 · 匿名誊录排版，非真实扫描卷 · 不代表班级共性","samples":[{"id":"样卷 A","source":"文字誊录 · 非扫描件","score":15,"scoreNote":"建议分 15/25；内容主线完整，主要卡在段间衔接与句子残缺。","paragraphs":["I waited anxiously for the coming Friday. I thought how can I explain to her and whether we would reture to sweet. The time soon came to Friday. On Stepping into the café, I found she had already sat there, wearing a smile and waving hands. It seemed as if countless words that I wanted to say the instant I sat. With butterflies in my stomach, I decided to tell her the truth. I apologised to her in a sorry vioce and explained that “I just wanted to get my classmates’ approval”. I explained a lot. To my surprise, she stood up, walked close to me and gave me a huge hug. Hugging her tigtly, I looked up excitedly with my eyes welled up with tears.","We decided to share our story with the two kids. Curious and expected, they all listened carefully. After listening our story, the tears of happiness streamed down their cheeks. “How amazing!” They shouted. We hugged each other tigtly with a bright smile spreading our faces. Through this thing, not only did the friendship between Anne and I strengthen, but it also let our granddaughter become good friends. It struck me that it was friendship that let world go round."],"notes":[{"id":"A1","type":"两段衔接","quote":"Hugging her tigtly, I looked up excitedly with my eyes welled up with tears.","original":"Hugging her tigtly, I looked up excitedly with my eyes welled up with tears.","prompt":"第一段以拥抱收住，第二段却突然决定讲给孩子听。拥抱之后，还缺哪个心理动作？","revision":"Hugging her tightly, I looked up with tears in my eyes and thought of Eliza and Rosie. Perhaps they could learn from our story.","reason":"保留拥抱和流泪，只补“想到两个孙女”的心理动作；第二段的分享决定便有来由。tightly 为拼写纠正。","practice":"练习 1｜补一处承上启下的动作","boxes":[]},{"id":"A2","type":"句子结构","quote":"It seemed as if countless words that I wanted to say the instant I sat.","original":"It seemed as if countless words that I wanted to say the instant I sat.","prompt":"as if 后面已经有完整从句了吗？无数句话和“我”想说之间是什么关系？","revision":"It seemed as if I had countless words to say the moment I sat down.","reason":"原句缺少谓语，结构残缺。改成“主语＋had＋名词＋to do”，把时间状语放到句末，意思更清楚。","practice":"练习 2｜补全 as if 后的从句","boxes":[]},{"id":"A3","type":"结尾落点","quote":"It struck me that it was friendship that let world go round.","original":"It struck me that it was friendship that let world go round.","prompt":"“友谊让世界转动”很正确，但能不能让读者先看到两个孩子的动作？","revision":"Rosie slipped her arm through Eliza’s, and the two girls walked out together. At that moment, I knew our story had brought them closer.","reason":"把抽象议论换成两个女孩挽臂的具体画面，再用一句短议论点题；不改变学生原来的结局。","practice":"练习 3｜用具体画面替代空泛议论","boxes":[]}]}]}
+</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const create=(tag,text,cls)=>{const n=document.createElement(tag);if(text!=null)n.textContent=text;if(cls)n.className=cls;return n;};
+const imageOK=src=>typeof src==='string'&&/^data:image\/(?:png|jpeg|webp);base64,[A-Za-z0-9+/]+={0,2}$/.test(src);
+const validBox=b=>Array.isArray(b)&&b.length===4&&b.every(x=>Number.isFinite(x)&&x>=0&&x<=1)&&b[2]>0&&b[3]>0&&b[0]+b[2]<=1+1e-7&&b[1]+b[3]<=1+1e-7;
+function validate(d){
+ if(!d||!Array.isArray(d.samples)||!d.samples.length)throw new Error('没有可展示的样卷');
+ const ids=new Set(),notes=new Set();
+ for(const s of d.samples){
+  if(!s||typeof s.id!=='string'||!s.id.trim()||ids.has(s.id)||!Array.isArray(s.notes)||!s.notes.length)throw new Error('样卷编号重复或缺少批注');ids.add(s.id);
+  if(s.image&&!imageOK(s.image))throw new Error('原卷需使用脱敏后的嵌入图片');
+  if(!s.image&&(!Array.isArray(s.paragraphs)||!s.paragraphs.length))throw new Error('样卷缺少匿名卷面');
+  if(s.score!=null&&(!Number.isFinite(s.score)||s.score<0||s.score>25))throw new Error('分数须在 0–25 之间');
+  for(const n of s.notes){
+   if(!n||['id','type','original','prompt','revision','reason','practice'].some(k=>typeof n[k]!=='string'||!n[k].trim())||notes.has(n.id))throw new Error('例号重复或批注字段缺失');notes.add(n.id);
+   if(!Array.isArray(n.boxes)||!n.boxes.every(validBox)||(n.boxes.length&&!s.image))throw new Error('原卷框坐标错误或缺少图片');
+   if(!s.image&&(typeof n.quote!=='string'||!s.paragraphs.some(p=>p.includes(n.quote))))throw new Error('文字样卷的定位原句不匹配');
+  }
+ }
+ return d;
+}
+let data,sample=0,note=0,revealed=false;
+function setReveal(show){revealed=show;$('answer').hidden=!show;$('toggle').setAttribute('aria-expanded',String(show));$('toggle').textContent=show?'收起改法':'揭晓改法';}
+function row(label,text,quote=false){const el=create('div',null,'row');el.append(create('strong',label),create(quote?'blockquote':'p',text));return el;}
+function markMarks(){document.querySelectorAll('.mark,.pin').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.note===String(note))));}
+function renderNote(){
+ const s=data.samples[sample],n=s.notes[note];markMarks();
+ [...$('notes').children].forEach((b,i)=>b.setAttribute('aria-pressed',String(i===note)));
+ $('detail').replaceChildren(row('当前例号',`${n.id} · ${n.type}`),row('学生原句',n.original,true),create('p',n.prompt,'hint'));
+ $('answer').replaceChildren(row('建议改句',n.revision,true),row('这样改的理由',n.reason),create('p',n.practice,'practice'));setReveal(false);
+}
+function chooseNote(i){note=(i+data.samples[sample].notes.length)%data.samples[sample].notes.length;renderNote();}
+function textSheet(s){
+ $('scan-heading').textContent='匿名卷面 · 文字誊录';$('source-badge').textContent=s.source||'文字誊录 · 非扫描件';
+ const paper=create('article',null,'paper');paper.append(create('p','Continuation Writing','paper-title'));
+ s.paragraphs.forEach((p,i)=>{
+  const para=create('p');let rest=p;
+  s.notes.forEach((n,j)=>{if(!n.quote||!rest.includes(n.quote))return;const at=rest.indexOf(n.quote);if(at)para.append(document.createTextNode(rest.slice(0,at)));
+   const b=create('button',null,'mark');b.type='button';b.dataset.note=String(j);b.setAttribute('aria-label',`${n.id} ${n.type}`);b.append(create('span',n.id,'num'),document.createTextNode(n.quote));b.addEventListener('click',()=>chooseNote(j));para.append(b);rest=rest.slice(at+n.quote.length);
+  });
+  para.append(document.createTextNode(rest));paper.append(para);
+ });$('sheet').replaceChildren(paper);
+}
+function chooseSample(i){
+ sample=i;note=0;const s=data.samples[i];
+ [...$('samples').children].forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)));
+ $('notes').replaceChildren(...s.notes.map((n,j)=>{const b=create('button');b.type='button';b.setAttribute('aria-pressed',String(j===0));const top=create('span',null,'note-top');top.append(create('span',n.id),create('span',n.type,'note-type'));b.append(top,create('blockquote',n.original));b.addEventListener('click',()=>chooseNote(j));return b;}));
+ if(s.image){
+  $('scan-heading').textContent='脱敏原卷 · 点击红框';$('source-badge').textContent='脱敏图片';
+  const wrap=create('div',null,'scan-wrap'),figure=create('figure',null,'scan'),img=create('img');img.alt=`${s.id}的脱敏答题卡`;img.src=s.image;figure.append(img);
+  s.notes.forEach((n,j)=>n.boxes.forEach((b,k)=>{const pin=create('button');pin.type='button';pin.className='pin';pin.dataset.note=String(j);pin.setAttribute('aria-pressed',String(j===0));pin.setAttribute('aria-label',`${n.id} 原卷定位${k+1}`);['left','top','width','height'].forEach((key,m)=>pin.style[key]=(b[m]*100)+'%');if(!k)pin.append(create('span',n.id));pin.addEventListener('click',()=>chooseNote(j));figure.append(pin);}));wrap.append(figure);$('sheet').replaceChildren(wrap);
+ }else textSheet(s);
+ renderNote();
+}
+function updateScore(){const s=data.samples[sample],box=$('score-strip');const show=$('teacher-mode').checked&&s.score!=null;box.classList.toggle('show',show);if(show)box.replaceChildren(create('div','教师参考分'),create('strong',`${s.score} / 25`),create('p',s.scoreNote||''));else box.replaceChildren();}
+try{
+ data=validate(JSON.parse($('review-data').textContent));$('title').textContent=data.title||'看卷讲评';$('summary').textContent=data.summary||'';
+ $('samples').replaceChildren(...data.samples.map((s,i)=>{const b=create('button',null,'sample-button');b.type='button';b.setAttribute('aria-pressed',String(i===0));b.append(create('b',s.id),create('small',s.source||'匿名样卷'));b.addEventListener('click',()=>{chooseSample(i);updateScore();});return b;}));
+ $('toggle').addEventListener('click',()=>setReveal(!revealed));$('prev').addEventListener('click',()=>chooseNote(note-1));$('next').addEventListener('click',()=>chooseNote(note+1));$('teacher-mode').addEventListener('change',updateScore);
+ chooseSample(0);updateScore();
+}catch(e){$('board').hidden=true;$('summary').textContent='讲评数据未就绪：'+e.message;}
+</script>
+</body>
+</html>

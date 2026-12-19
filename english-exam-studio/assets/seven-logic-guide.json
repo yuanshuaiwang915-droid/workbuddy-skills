@@ -1,0 +1,317 @@
+{
+  "title": "七选五 · 逻辑标志词速查",
+  "note": "标志词提出一种关系假设；还要核对空前、空后、指代与话题。没有显性连接词，也可能存在清楚的衔接。",
+  "categories": [
+    {
+      "id": "contrast",
+      "name": "转折与对比",
+      "meaning": "预期与事实不一致，或比较两个方面；不要求每个词都完全反义。",
+      "groups": [
+        [
+          "转折 / 反预期",
+          "but, yet, however, nevertheless, nonetheless"
+        ],
+        [
+          "对比 / 反驳",
+          "whereas, while, by contrast, in contrast, in comparison, on the contrary"
+        ],
+        [
+          "替代 / 取舍",
+          "instead, instead of, rather than"
+        ]
+      ],
+      "before": "先找观点、做法或预期，并确定对比对象。标志词也可能在空后。",
+      "blank": "补出能与另一侧形成合理对照的内容，同时保持同一话题。",
+      "routine": "写出 A 与 B 的具体差别，再代入两侧通读；不要只找正反情绪词。",
+      "pitfalls": [
+        "however 不等于“完全相反”，句中或句末也可出现；不要只凭逗号判断。",
+        "on the contrary 常反驳前述观点；by contrast 比较差异，不一定否定前一句。",
+        "instead 表替代；instead of 后接名词性成分或 -ing；or rather 是更准确地改说。",
+        "actually / in fact 也可补充或强调事实，不能固定划为转折。"
+      ],
+      "example": "The path is steep. However, it is safe to walk on.",
+      "example_note": "陡峭不必然意味着不安全；这里修正的是预期。"
+    },
+    {
+      "id": "cause",
+      "name": "原因与结果",
+      "meaning": "区分解释原因、说明结果与作出推论；先辨清箭头方向。",
+      "groups": [
+        [
+          "原因",
+          "because, since, as, for, the reason is that, because of, due to, owing to, thanks to"
+        ],
+        [
+          "结果 / 推论",
+          "so, therefore, thus, hence, as a result, consequently, accordingly"
+        ]
+      ],
+      "before": "可能给出原因、措施或条件，也可能先给结果。",
+      "blank": "根据所在位置补原因或结果，再检验因果是否成立。",
+      "routine": "用“因为 A，所以 B”重述两句；不能把相邻或先后关系自动认作因果。",
+      "pitfalls": [
+        "thus 和 therefore 都可引出结果或推论，不能硬分成“客观结果 / 主观推论”；thus 还可表示“以这种方式”。",
+        "since、as、for 有其他用法，先看句法与语境；due to / owing to 等后面不是直接接完整主谓句。",
+        "问题之后可以解释原因、给例子或提方案，位置本身不决定关系。"
+      ],
+      "example": "The gate was locked, so we used the side entrance.",
+      "example_note": "门锁着是原因，改走侧门是结果。"
+    },
+    {
+      "id": "addition",
+      "name": "补充与递进",
+      "meaning": "沿同一方向增加信息；有些是平行补充，有些体现程度或范围推进。",
+      "groups": [
+        [
+          "补充",
+          "also, besides, moreover, furthermore, what’s more, in addition, additionally, apart from"
+        ],
+        [
+          "递进 / 强调",
+          "even, even better, not only … but also …"
+        ]
+      ],
+      "before": "先提一种特点、理由、建议或一个范围。",
+      "blank": "加入相关的另一点，或把程度、范围推向下一层。",
+      "routine": "检查新增信息是在同一话题下继续展开，还是改变了讨论对象。",
+      "pitfalls": [
+        "moreover 可以补充优点，也可以补充问题，不专门表示有利信息。",
+        "even 提示超出预期或程度推进；它修饰什么要看位置，不能见到 even 就选任何“更多”信息。",
+        "apart from 可能表示“除……之外还”或排除，须结合上下文。"
+      ],
+      "example": "The activity is easy to learn. Even young children can join in.",
+      "example_note": "even 强调连年龄较小的孩子也能参加，而不是凭空增加一个例子。"
+    },
+    {
+      "id": "example",
+      "name": "举例与列举",
+      "meaning": "抽象观点用具体实例展开，或把并列的理由、建议分点说明。",
+      "groups": [
+        [
+          "举例",
+          "for example, for instance, such as"
+        ],
+        [
+          "分点",
+          "first, firstly, secondly, thirdly, to begin with, next, then, finally"
+        ]
+      ],
+      "before": "可能是概括句，也可能是同一层级中的前一项。",
+      "blank": "实例须能支持概括；分点须和同层内容平行。",
+      "routine": "说清“这个例子证明什么”；列举时核对项目的层级与语法形式。",
+      "pitfalls": [
+        "namely、that is 通常具体指明或解释，不简单等同于 for example。",
+        "例子可以是情况、过程或假设，不一定出现具体人名。",
+        "first / next / finally 也能表示时间步骤，要看是在列理由还是排事件。"
+      ],
+      "example": "Small changes can save energy. For example, switch off unused lights.",
+      "example_note": "关灯是节能小改变的一个实例；示例由教师编写。"
+    },
+    {
+      "id": "restate",
+      "name": "重述与澄清",
+      "meaning": "换一种说法、具体指明，或把原先的说法修正得更准确。",
+      "groups": [
+        [
+          "重述 / 指明",
+          "in other words, that is, that is to say, namely, put simply, put it simply"
+        ],
+        [
+          "更准确地改说",
+          "or rather, more precisely"
+        ],
+        [
+          "事实补充 / 纠正（依语境）",
+          "actually, in fact, as a matter of fact"
+        ]
+      ],
+      "before": "可能是较抽象、较模糊的说法，或一个需要补充和校正的判断。",
+      "blank": "重述核心意思，给出更精确内容；若有纠正，则能指出原说法哪里改变了。",
+      "routine": "核对是否同一对象、同一范围；区分“换说法”“加细节”和“纠正原判断”。",
+      "pitfalls": [
+        "in other words 要保持核心意思；or rather 可以修正前面的不够准确之处，不是完全同义。",
+        "actually / in fact 既可形成对比，也可强化或具体说明前文，判断要回到两侧句意。",
+        "单独 rather 还可表示程度；would rather 表偏好；rather than 表取舍。"
+      ],
+      "example": "We need one skill, namely patience.",
+      "example_note": "namely 具体指明那一项技能，不是从多种技能中随便举一例。"
+    },
+    {
+      "id": "time",
+      "name": "时间与顺序",
+      "meaning": "安排事件先后、操作步骤，或说明同时发生的事情。",
+      "groups": [
+        [
+          "先后",
+          "before, after, afterwards, later, then, previously, subsequently, eventually, finally"
+        ],
+        [
+          "同时",
+          "meanwhile, at the same time, while"
+        ]
+      ],
+      "before": "找已经完成的动作、当前阶段或时间参照点。",
+      "blank": "接上合理的下一步、回溯背景，或并行发生的动作。",
+      "routine": "画出简单时间线，再核对时态、指代和操作条件是否一致。",
+      "pitfalls": [
+        "时间先后不等于因果。",
+        "meanwhile、at the same time 有时还连接并行考虑的方面；while 也可能表对比或让步。",
+        "出现过去时不等于排除选项，先确定是否在追述背景。"
+      ],
+      "example": "Mia packed the books. Meanwhile, Leo checked the route.",
+      "example_note": "两个动作同时进行，并未说明一个导致另一个。"
+    },
+    {
+      "id": "summary",
+      "name": "概括与建议",
+      "meaning": "收束前文，或在前述问题、条件基础上提出行动建议。",
+      "groups": [
+        [
+          "概括",
+          "in short, in brief, in conclusion, all in all, to sum up, overall"
+        ],
+        [
+          "建议表达",
+          "should, had better, it is a good idea to, remember to, why not"
+        ]
+      ],
+      "before": "可能已有多个细节、理由、问题或实践经验。",
+      "blank": "概括能覆盖前文，建议能回应问题；小标题还需统领后文。",
+      "routine": "圈定概括的覆盖范围；遇到建议问“这解决了什么问题”。",
+      "pitfalls": [
+        "段首不一定是主旨句，段尾不一定是总结；小标题应读完整个对应段落。",
+        "should 等是建议线索，不是连接词，也不保证出现在最后一空。",
+        "fortunately / unfortunately 表说话者的评价，不能据此推断整个故事的最终结局。"
+      ],
+      "example": "The plan saves time and money. In short, it is practical.",
+      "example_note": "概括覆盖前面两个特点，没有加入无依据的新结论。"
+    }
+  ],
+  "supplements": [
+    {
+      "id": "concession",
+      "name": "让步",
+      "words": "though, although, even though, even if, while（部分语境）, despite, in spite of",
+      "meaning": "承认一个不利条件或预期障碍，但主要结论仍成立。",
+      "check": "although / though 后接从句；despite / in spite of 后接名词性成分或 -ing。英语中不要为同一组主从结构机械配 although … but …。"
+    },
+    {
+      "id": "condition",
+      "name": "条件",
+      "words": "if, unless, as long as, provided that",
+      "meaning": "前提成立时，结果或建议才适用。",
+      "check": "先核查条件是否满足；as long as 还可涉及持续时间，不能每次都译为“只要”。"
+    },
+    {
+      "id": "stance",
+      "name": "态度与评价",
+      "words": "interestingly, surprisingly, oddly, unexpectedly, fortunately, luckily, unfortunately",
+      "meaning": "突出有趣、意外或好坏评价；这些词本身未必连接两种相反观点。",
+      "check": "interestingly 不必引出特例；surprisingly 提示反预期，也要明确相对于哪一种预期。"
+    },
+    {
+      "id": "cohesion",
+      "name": "无连接词也要查衔接",
+      "words": "this, that, these, those, it, they, such；关键词复现、同义替换、上下义关系、标题平行",
+      "meaning": "靠指代对象、语义链和篇章结构连接句子。",
+      "check": "找出代词的具体所指，核对单复数与语义；缺连接词不能成为排除理由。"
+    }
+  ],
+  "confusions": [
+    [
+      "instead / instead of",
+      "替代做法；后者接名词性成分或 -ing",
+      "找被替代的方案，前句未必有 not。"
+    ],
+    [
+      "rather / or rather / rather than",
+      "程度或偏好 / 精确改说 / 取舍",
+      "看完整结构，不把 rather 一词全部当解释信号。"
+    ],
+    [
+      "actually / in fact",
+      "事实、强调、细化或纠正",
+      "问它是在补充什么，还是反驳什么；必须结合具体语境判断。"
+    ],
+    [
+      "however / on the contrary / by contrast",
+      "转折 / 反驳 / 对比",
+      "核对差异的具体内容；不套“强弱转折”固定等级。"
+    ],
+    [
+      "interestingly / surprisingly",
+      "有趣 / 反预期的评价",
+      "不必有“常态→特例”的固定组合。"
+    ],
+    [
+      "for example / namely / that is",
+      "举例 / 具体指明 / 解释",
+      "一个实例与对前项的明确说明不是同一关系。"
+    ],
+    [
+      "in other words / or rather",
+      "重述 / 修正得更准确",
+      "核心意思的保留程度不同，不能任意互换。"
+    ],
+    [
+      "therefore / thus",
+      "均可表示结果或推论",
+      "不按主观、客观硬分；thus 另有方式义。"
+    ],
+    [
+      "moreover / even",
+      "补充论点 / 强调超预期或程度",
+      "moreover 可补充问题；even 的作用范围由位置决定。"
+    ]
+  ],
+  "workflow": [
+    [
+      "看全文与空位",
+      "先读标题、主题和段落用途。段首、段中、段尾、小标题只提供候选功能。"
+    ],
+    [
+      "双向找线索",
+      "空前与空后都读；首句、末句或小标题缺少一侧时，改看段落中心和同层结构，不虚构线索。"
+    ],
+    [
+      "核词义与指代",
+      "找标志词、this / those 等的指代对象，以及关键词、同义和上下义复现。"
+    ],
+    [
+      "代入候选句",
+      "检查“空前→选项→空后”是否都通顺，话题、逻辑、范围、人称和时态是否合理。"
+    ],
+    [
+      "比较并回读",
+      "能解释两侧的优先；排除理由具体到本空。全篇回读，核查选项使用次数和是否仍有逻辑断点。"
+    ]
+  ],
+  "mnemonic": "先看位置不定性，空前空后连着读；指代复现找对象，标志词义看语境；代入两侧都通顺，最后全文再核清。",
+  "sources": [
+    [
+      "Cambridge · Actually 的多种作用",
+      "https://dictionary.cambridge.org/us/grammar/british-grammar/actually"
+    ],
+    [
+      "Cambridge · 补充、结果与顺序",
+      "https://dictionaryblog.cambridge.org/2022/12/07/moreover-consequently-and-therefore-ways-to-link-ideas-2/"
+    ],
+    [
+      "Cambridge · 转折与让步",
+      "https://dictionary.cambridge.org/us/grammar/british-grammar/conjunctions-contrasting"
+    ],
+    [
+      "Cambridge · 举例 such as",
+      "https://dictionary.cambridge.org/grammar/british-grammar/such-as"
+    ],
+    [
+      "Cambridge · 连接词与连接副词",
+      "https://dictionary.cambridge.org/grammar/british-grammar/conjunctions"
+    ],
+    [
+      "Cambridge · Interestingly",
+      "https://dictionary.cambridge.org/us/dictionary/english/interestingly"
+    ]
+  ],
+  "source_note": "分类与解题步骤为教学整理；词义、用法参考所列资料。英文短例由教师编写，非真题；不宣称这些类别的高考频率或必考排名。"
+}

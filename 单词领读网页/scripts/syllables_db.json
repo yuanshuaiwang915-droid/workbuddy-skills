@@ -1,0 +1,574 @@
+{
+ "potential": [
+  "po",
+  "ten",
+  "tial"
+ ],
+ "senior": [
+  "se",
+  "nior"
+ ],
+ "path": [
+  "path"
+ ],
+ "challenge": [
+  "chal",
+  "lenge"
+ ],
+ "thinking": [
+  "think",
+  "ing"
+ ],
+ "positive": [
+  "pos",
+  "i",
+  "tive"
+ ],
+ "opportunity": [
+  "op",
+  "por",
+  "tu",
+  "ni",
+  "ty"
+ ],
+ "acquire": [
+  "ac",
+  "quire"
+ ],
+ "effort": [
+  "ef",
+  "fort"
+ ],
+ "advance": [
+  "ad",
+  "vance"
+ ],
+ "amazing": [
+  "a",
+  "maz",
+  "ing"
+ ],
+ "confidence": [
+  "con",
+  "fi",
+  "dence"
+ ],
+ "resource": [
+  "re",
+  "source"
+ ],
+ "facility": [
+  "fa",
+  "cil",
+  "i",
+  "ty"
+ ],
+ "equal": [
+  "e",
+  "qual"
+ ],
+ "attitude": [
+  "at",
+  "ti",
+  "tude"
+ ],
+ "goal": [
+  "goal"
+ ],
+ "balance": [
+  "bal",
+  "ance"
+ ],
+ "improve": [
+  "im",
+  "prove"
+ ],
+ "well-rounded": [
+  "well-",
+  "round",
+  "ed"
+ ],
+ "individual": [
+  "in",
+  "di",
+  "vid",
+  "u",
+  "al"
+ ],
+ "character": [
+  "char",
+  "ac",
+  "ter"
+ ],
+ "responsible": [
+  "re",
+  "spon",
+  "si",
+  "ble"
+ ],
+ "ahead": [
+  "a",
+  "head"
+ ],
+ "junior": [
+  "ju",
+  "nior"
+ ],
+ "forward": [
+  "for",
+  "ward"
+ ],
+ "independent": [
+  "in",
+  "de",
+  "pen",
+  "dent"
+ ],
+ "focus": [
+  "fo",
+  "cus"
+ ],
+ "detail": [
+  "de",
+  "tail"
+ ],
+ "tip": [
+  "tip"
+ ],
+ "base": [
+  "base"
+ ],
+ "remind": [
+  "re",
+  "mind"
+ ],
+ "proposal": [
+  "pro",
+  "pos",
+  "al"
+ ],
+ "aim": [
+  "aim"
+ ],
+ "style": [
+  "style"
+ ],
+ "technique": [
+  "tech",
+  "nique"
+ ],
+ "workshop": [
+  "work",
+  "shop"
+ ],
+ "professional": [
+  "pro",
+  "fes",
+  "sion",
+  "al"
+ ],
+ "material": [
+  "ma",
+  "te",
+  "ri",
+  "al"
+ ],
+ "poster": [
+  "post",
+  "er"
+ ],
+ "secondary": [
+  "sec",
+  "ond",
+  "ar",
+  "y"
+ ],
+ "exchange": [
+  "ex",
+  "change"
+ ],
+ "host": [
+  "host"
+ ],
+ "a.m.": [
+  "a.",
+  "m."
+ ],
+ "p.m.": [
+  "p.",
+  "m."
+ ],
+ "biology": [
+  "bi",
+  "ol",
+  "o",
+  "gy"
+ ],
+ "tough": [
+  "tough"
+ ],
+ "alarm": [
+  "a",
+  "larm"
+ ],
+ "contribution": [
+  "con",
+  "tri",
+  "bu",
+  "tion"
+ ],
+ "fortunately": [
+  "for",
+  "tu",
+  "nate",
+  "ly"
+ ],
+ "option": [
+  "op",
+  "tion"
+ ],
+ "butter": [
+  "but",
+  "ter"
+ ],
+ "pudding": [
+  "pud",
+  "ding"
+ ],
+ "attract": [
+  "at",
+  "tract"
+ ],
+ "rugby": [
+  "rug",
+  "by"
+ ],
+ "calligraphy": [
+  "cal",
+  "lig",
+  "ra",
+  "phy"
+ ],
+ "physiology": [
+  "phys",
+  "i",
+  "ol",
+  "o",
+  "gy"
+ ],
+ "artemisinin": [
+  "ar",
+  "te",
+  "mi",
+  "si",
+  "nin"
+ ],
+ "crucial": [
+  "cru",
+  "cial"
+ ],
+ "malaria": [
+  "ma",
+  "la",
+  "ria"
+ ],
+ "vital": [
+  "vi",
+  "tal"
+ ],
+ "committed": [
+  "com",
+  "mit",
+  "ted"
+ ],
+ "commit": [
+  "com",
+  "mit"
+ ],
+ "academy": [
+  "a",
+  "cad",
+  "e",
+  "my"
+ ],
+ "academic": [
+  "ac",
+  "a",
+  "dem",
+  "ic"
+ ],
+ "objective": [
+  "ob",
+  "jec",
+  "tive"
+ ],
+ "botanical": [
+  "bo",
+  "tan",
+  "i",
+  "cal"
+ ],
+ "evaluate": [
+  "e",
+  "val",
+  "u",
+  "ate"
+ ],
+ "property": [
+  "prop",
+  "er",
+  "ty"
+ ],
+ "distinct": [
+  "dis",
+  "tinct"
+ ],
+ "extract": [
+  "ex",
+  "tract"
+ ],
+ "wormwood": [
+  "worm",
+  "wood"
+ ],
+ "boil": [
+  "boil"
+ ],
+ "liquid": [
+  "li",
+  "quid"
+ ],
+ "obtain": [
+  "ob",
+  "tain"
+ ],
+ "acknowledge": [
+  "ac",
+  "knowl",
+  "edge"
+ ],
+ "defeat": [
+  "de",
+  "feat"
+ ],
+ "analyse": [
+  "a",
+  "nal",
+  "yse"
+ ],
+ "apparently": [
+  "ap",
+  "par",
+  "ent",
+  "ly"
+ ],
+ "substance": [
+  "sub",
+  "stance"
+ ],
+ "insist": [
+  "in",
+  "sist"
+ ],
+ "scientific": [
+  "sci",
+  "en",
+  "tif",
+  "ic"
+ ],
+ "mostly": [
+  "most",
+  "ly"
+ ],
+ "conclusion": [
+  "con",
+  "clu",
+  "sion"
+ ],
+ "penicillin": [
+  "pen",
+  "i",
+  "cil",
+  "lin"
+ ],
+ "flee": [
+  "flee"
+ ],
+ "circumstance": [
+  "cir",
+  "cum",
+  "stance"
+ ],
+ "novelist": [
+  "nov",
+  "el",
+  "ist"
+ ],
+ "novel": [
+  "no",
+  "vel"
+ ],
+ "flow": [
+  "flow"
+ ],
+ "chart": [
+  "chart"
+ ],
+ "found": [
+  "found"
+ ],
+ "infer": [
+  "in",
+  "fer"
+ ],
+ "politician": [
+  "pol",
+  "i",
+  "ti",
+  "cian"
+ ],
+ "numerous": [
+  "nu",
+  "mer",
+  "ous"
+ ],
+ "theory": [
+  "the",
+  "o",
+  "ry"
+ ],
+ "relativity": [
+  "rel",
+  "a",
+  "tiv",
+  "i",
+  "ty"
+ ],
+ "formula": [
+  "for",
+  "mu",
+  "la"
+ ],
+ "genius": [
+  "ge",
+  "nius"
+ ],
+ "gentle": [
+  "gen",
+  "tle"
+ ],
+ "patent": [
+  "pa",
+  "tent"
+ ],
+ "passion": [
+  "pas",
+  "sion"
+ ],
+ "doctorate": [
+  "doc",
+  "tor",
+  "ate"
+ ],
+ "extraordinary": [
+  "ex",
+  "traor",
+  "di",
+  "na",
+  "ry"
+ ],
+ "gradually": [
+  "grad",
+  "u",
+  "al",
+  "ly"
+ ],
+ "photoelectric": [
+  "pho",
+  "to",
+  "e",
+  "lec",
+  "tric"
+ ],
+ "institution": [
+  "in",
+  "sti",
+  "tu",
+  "tion"
+ ],
+ "institute": [
+  "in",
+  "sti",
+  "tute"
+ ],
+ "consequence": [
+  "con",
+  "se",
+  "quence"
+ ],
+ "moustache": [
+  "mous",
+  "tache"
+ ],
+ "peculiarity": [
+  "pe",
+  "cu",
+  "li",
+  "ar",
+  "i",
+  "ty"
+ ],
+ "encounter": [
+  "en",
+  "coun",
+  "ter"
+ ],
+ "professor": [
+  "pro",
+  "fes",
+  "sor"
+ ],
+ "mourn": [
+  "mourn"
+ ],
+ "remarkable": [
+  "re",
+  "mark",
+  "a",
+  "ble"
+ ],
+ "device": [
+  "de",
+  "vice"
+ ],
+ "sum": [
+  "sum"
+ ],
+ "draft": [
+  "draft"
+ ],
+ "Hitler": [
+  "Hit",
+  "ler"
+ ],
+ "SARS": [
+  "SARS"
+ ],
+ "Switzerland": [
+  "Swit",
+  "zer",
+  "land"
+ ],
+ "Swiss": [
+  "Swiss"
+ ],
+ "Jewish": [
+  "Jew",
+  "ish"
+ ],
+ "Princeton": [
+  "Prin",
+  "ce",
+  "ton"
+ ]
+}

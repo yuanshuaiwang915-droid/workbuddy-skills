@@ -1,0 +1,31 @@
+{
+  "commit": "bc015ed2e24a7abef49fc6dbbb7fe32c1dadaf8b",
+  "files": [
+    {
+      "name": "ecdict.csv",
+      "url": "https://raw.githubusercontent.com/skywind3000/ECDICT/bc015ed2e24a7abef49fc6dbbb7fe32c1dadaf8b/ecdict.csv",
+      "size": 65933428,
+      "sha256": "1a6947e04785db63613a92e14903cdae7954f7e84860b10e68e5c7cbb3f9c3cf"
+    },
+    {
+      "name": "LICENSE",
+      "url": "https://raw.githubusercontent.com/skywind3000/ECDICT/bc015ed2e24a7abef49fc6dbbb7fe32c1dadaf8b/LICENSE",
+      "size": 1063,
+      "sha256": "f8552dd246f61a4e064569eae6194a01c6b3d63b03bf27c6ca863593c549ed0f"
+    }
+  ],
+  "common_entries": 31885,
+  "catalogue_entries": 768739,
+  "catalogue_sha256": "d080318b86482f2206aea840ab3b20ad6c73c42c7375fcafbae29be489aa7eb3",
+  "common_sha256": "8371b389c5aeef380bcf4b485e652a5180747bd82449b494d8cdaee19d3dd5c9",
+  "selection": "保留旧库；补充BNC或FRQ前20000及考试标签词、提供词表中可核对词目；完整目录用于按卷补词。词频筛选不充当2025课标认定。",
+  "license": "MIT; see ECDICT-LICENSE.txt",
+  "classroom_supplement": {
+    "that'll": "英语常见缩写结构",
+    "there'll": "英语常见缩写结构",
+    "who'd": "英语常见缩写结构",
+    "chatbot": "https://www.cambridge.org/sites/default/files/media/documents/The_Role_of_AI_in_Language_Learning_Research_Evidence_and_Strategies.pdf",
+    "fashionista": "https://www.collinsdictionary.com/us/dictionary/english/fashionista",
+    "wearables": "https://www.dictionary.com/e/wearable/"
+  }
+}

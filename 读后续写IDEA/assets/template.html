@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>读后续写写作指导</title>
+<style>
+:root{--fs:30px;--bg:#eef8f1;--fg:#123a28;--card:#ffffff;--line:#c8e6d4;
+ --hd:linear-gradient(90deg,#e7f6ee,#eef5fc);--hd2:#eaf6ef;--sub:#5c7a6e;--ph:#a9bcb3;}
+body.th-white{--bg:#ffffff;--fg:#1b1b1b;--card:#ffffff;--line:#d9e3de;--hd:linear-gradient(90deg,#f2f7f5,#eef3f8);--hd2:#f5f8f7;--sub:#5d6b65;--ph:#adbdb5;}
+body.th-black{--bg:#11171b;--fg:#e7f0ec;--card:#1b242a;--line:#3a4c56;--hd:linear-gradient(90deg,#22303a,#22303a);--hd2:#1c262c;--sub:#9fb5af;--ph:#5d7078;}
+body.th-blue {--bg:#e9f1fb;--fg:#10314f;--card:#ffffff;--line:#c1d8f0;--hd:linear-gradient(90deg,#e4eefb,#eef4fc);--hd2:#eaf2fb;--sub:#4a6f92;--ph:#9fb6cd;}
+body.th-green{--bg:#eef8f1;--fg:#123a28;--card:#ffffff;--line:#c8e6d4;--hd:linear-gradient(90deg,#e7f6ee,#eef5fc);--hd2:#eaf6ef;--sub:#5c7a6e;--ph:#a9bcb3;}
+body.th-pink {--bg:#fdeff4;--fg:#4a1f2d;--card:#ffffff;--line:#f6cedd;--hd:linear-gradient(90deg,#fdeaf1,#fdf0f5);--hd2:#fceaf1;--sub:#8a5568;--ph:#c8a3b1;}
+*{box-sizing:border-box;}
+body{margin:0;background:var(--bg);color:var(--fg);
+ font-family:"Times New Roman","PingFang SC","Microsoft YaHei",sans-serif;font-size:var(--fs);line-height:1.5;}
+header{position:sticky;top:0;z-index:60;background:var(--card);border-bottom:4px solid var(--line);
+ padding:8px 16px 10px;box-shadow:0 3px 12px rgba(0,0,0,.10);}
+header h1{margin:2px 0 6px;text-align:center;font-size:70px;line-height:1.15;letter-spacing:2px;
+ color:var(--fg);font-weight:900;}
+.bar{display:flex;align-items:center;gap:10px;}
+nav{display:flex;gap:8px;overflow-x:auto;flex:1 1 auto;padding:2px 0;}
+nav button{flex:0 0 auto;background:var(--card);color:var(--fg);border:2px solid var(--line);
+ border-radius:10px;font-size:22px;font-weight:800;padding:6px 14px;cursor:pointer;}
+nav button.on{background:#2e9e6b;color:#fff;border-color:#1f7d52;}
+.ctl{flex:0 0 auto;display:flex;align-items:center;gap:6px;}
+.ctl>span{font-size:20px;color:var(--sub);font-weight:700;}
+.fbtn{background:#2e7cc0;color:#fff;border:none;border-radius:8px;font-size:20px;font-weight:800;
+ padding:6px 12px;cursor:pointer;}
+.tbtn{width:34px;height:34px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px var(--line);
+ cursor:pointer;font-size:16px;font-weight:800;color:#333;padding:0;}
+main{max-width:1500px;margin:0 auto;padding:18px 96px 96px 20px;}
+.card{background:var(--card);border:2px solid var(--line);border-radius:14px;margin:0 0 16px;overflow:hidden;}
+.chead{background:var(--hd);border-bottom:2px solid var(--line);padding:10px 18px;}
+.chead h2{margin:0;font-size:calc(var(--fs)*.82);color:var(--fg);}
+.cbody{padding:12px 18px 16px;}
+.grp{border:2px dashed var(--line);border-radius:12px;padding:10px 14px;margin:10px 0;}
+.grp>b{display:block;font-size:calc(var(--fs)*.66);color:var(--sub);margin-bottom:6px;}
+.lay{display:flex;align-items:flex-start;gap:12px;padding:7px 0;border-top:1px dashed var(--line);}
+.lay:first-of-type{border-top:none;}
+.lb{flex:0 0 6.2em;font-size:calc(var(--fs)*.62);font-weight:800;color:#fff;background:#1b5f96;
+ border-radius:8px;padding:5px 8px;text-align:center;line-height:1.25;}
+.lb.g{background:#1f7d52;}
+.ct{flex:1;font-size:calc(var(--fs)*.72);line-height:1.5;}
+.ct.en{font-size:calc(var(--fs)*.68);font-family:"Times New Roman",serif;}
+.ph{color:var(--ph);font-size:calc(var(--fs)*.6);letter-spacing:2px;}
+mark{background:#ffe58a;color:#a3120b;font-weight:700;border-radius:4px;padding:0 4px;}
+.sent.dim{color:var(--ph);}
+.sent.dim mark{background:#ffd24a;font-size:1.06em;box-shadow:0 0 0 3px #ffe58a;}
+.btn{flex:0 0 auto;background:#2e9e6b;color:#fff;border:none;border-radius:10px;
+ font-size:calc(var(--fs)*.55);font-weight:800;padding:8px 16px;cursor:pointer;box-shadow:0 2px 0 #1f7d52;}
+.btn.off{background:#9db8ac;box-shadow:0 2px 0 #7f9c90;}
+.btn.b{background:#2e7cc0;box-shadow:0 2px 0 #1b5f96;}
+.btn:active{transform:translateY(2px);box-shadow:none;}
+.mini{background:#fff3d6;border:2px solid #f0c46a;color:#8a5a00;border-radius:8px;
+ font-size:calc(var(--fs)*.5);font-weight:800;padding:5px 10px;cursor:pointer;margin-left:10px;}
+.core{font-size:calc(var(--fs)*.78);font-weight:700;}
+.zn{font-size:calc(var(--fs)*.62);color:var(--fg);}
+.dir{display:inline-block;width:2.6em;height:2.6em;line-height:2.6em;text-align:center;
+ border-radius:50%;font-weight:900;font-size:calc(var(--fs)*.5);margin-right:8px;vertical-align:middle;}
+.dir.out{background:#d61f26;color:#fff;box-shadow:0 0 0 3px #fbe3e3;}
+.dir.in{background:#2e7cc0;color:#fff;box-shadow:0 0 0 3px #dde9f8;}
+.endline{font-size:calc(var(--fs)*.66);margin:6px 0;}
+.endline b{color:#b3271e;}
+.nextbar{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:3px solid var(--line);
+ display:flex;align-items:center;gap:14px;padding:10px 20px;z-index:60;}
+.nextbar .btn{font-size:calc(var(--fs)*.6);padding:10px 22px;}
+.nextbar span{font-size:calc(var(--fs)*.55);color:var(--sub);}
+
+
+
+/* ---- 题目原文 / 提示句 ---- */
+.ogbox{background:var(--hd);border:2px solid var(--line);border-radius:10px;padding:8px 14px 12px;}
+.ogp{font-size:max(28px,calc(var(--fs)*.62));line-height:1.55;margin:9px 0;color:var(--fg);
+ font-family:"Times New Roman",serif;}
+.hint{background:#fff6dc;border-left:8px solid #e0a020;border-radius:8px;padding:8px 14px;margin:10px 0;
+ font-size:calc(var(--fs)*.62);font-weight:800;color:#7a4a00;line-height:1.45;}
+.hint.sm{background:var(--hd);border-left-color:#2e9e6b;color:var(--fg);font-size:calc(var(--fs)*.56);font-weight:700;margin:6px 0 8px;}
+.hint .k{color:#b3271e;}
+/* ---- 首页封面 ---- */
+#cover{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;
+ background:linear-gradient(135deg,var(--bg) 0%,var(--card) 100%);cursor:pointer;text-align:center;padding:4vh 6vw;}
+#cover .cv-tag{font-size:26px;letter-spacing:6px;font-weight:800;color:var(--sub);}
+#cover h1{margin:20px 0 0;font-size:78px;line-height:1.28;font-weight:900;letter-spacing:3px;color:var(--fg);}
+#cover .cv-line{width:340px;height:6px;margin:22px auto;border-radius:3px;
+ background:linear-gradient(90deg,#2e9e6b,#2e7cc0,#e0a020);}
+#cover .cv-name{font-size:50px;font-weight:900;color:var(--fg);letter-spacing:2px;}
+#cover .cv-name span{color:#1b5f96;}
+#cover .cv-hint{margin-top:46px;font-size:24px;letter-spacing:4px;color:var(--sub);animation:bl 1.8s infinite;}
+@keyframes bl{0%,100%{opacity:.3}50%{opacity:1}}
+.hback{position:fixed;right:14px;top:12px;z-index:90;display:none;background:#8a5cc0;color:#fff;
+ border:none;border-radius:10px;font-size:20px;font-weight:800;padding:8px 16px;cursor:pointer;
+ box-shadow:0 3px 10px rgba(0,0,0,.25);}
+body.hidehd header{display:none;}
+body.hidehd .nextbar{display:none !important;}
+body.hidehd main{padding-bottom:24px;}
+body.hidehd .hback{display:block;}
+@media (max-width:900px){#cover h1{font-size:38px}#cover .cv-name{font-size:28px}#cover .cv-tag{font-size:16px}#cover .cv-hint{font-size:18px}header h1{font-size:40px;}.lb{flex:0 0 5em;}main{padding:12px 10px 96px;}}
+/* ---- 右侧竖排工具条（手写 / 字号 / 背景，点击才展开下拉） ---- */
+#sbar{position:fixed;right:0;top:158px;z-index:85;display:flex;flex-direction:column;align-items:stretch;gap:10px;}
+.sbit{display:flex;flex-direction:column;align-items:stretch;}
+.sb{width:58px;height:54px;border:3px solid var(--line);border-right:none;border-radius:14px 0 0 14px;
+ background:var(--card);color:var(--fg);font-size:24px;font-weight:900;cursor:pointer;
+ box-shadow:-3px 4px 12px rgba(0,0,0,.14);font-family:"Times New Roman","PingFang SC","Microsoft YaHei",sans-serif;}
+.sb.on{background:#2e9e6b;color:#fff;border-color:#1f7d52;}
+.sdd{display:none;flex-direction:column;gap:6px;padding:8px 10px;margin-top:6px;background:var(--card);
+ border:2px solid var(--line);border-right:none;border-radius:12px 0 0 12px;box-shadow:-3px 4px 12px rgba(0,0,0,.14);}
+.sbit.open .sdd{display:flex;}
+.sd{width:56px;min-height:44px;border:2px solid var(--line);border-radius:9px;background:#fff;color:#333;
+ font-size:19px;font-weight:800;cursor:pointer;padding:6px 2px;font-family:"Times New Roman","PingFang SC","Microsoft YaHei",sans-serif;}
+.sd.on{background:#d61f26;color:#fff;border-color:#a3120b;}
+.sd.cl{background:#fdeaea;border-color:#e79a9a;color:#a3120b;}
+.sd.fs.on,.sd.bg.on{background:#2e9e6b;color:#fff;border-color:#1f7d52;}
+body.hidehd #sbar{top:10px;}
+/* ---- 手写标注（直线 / 矩形 / 铅笔） ---- */
+#drawn{position:absolute;left:0;top:0;z-index:55;pointer-events:none;touch-action:none;}
+body.penon #drawn{pointer-events:auto;cursor:crosshair;}
+/* ---- 路标图（核心情节怎么来的） ---- */
+.road{display:flex;align-items:stretch;gap:6px;margin:10px 0 2px;flex-wrap:wrap;}
+.rs{flex:1 1 180px;min-width:150px;background:var(--card);border:2px solid #2e9e6b;border-radius:10px;
+ padding:8px 10px 0;text-align:center;}
+.rs .rk{font-weight:900;font-size:calc(var(--fs)*.54);color:#1f7d52;}
+.rs .rv{font-size:calc(var(--fs)*.60);line-height:1.35;margin:4px 0 6px;color:var(--fg);font-weight:700;}
+.rs .rv.en{font-family:"Times New Roman",serif;font-weight:400;font-size:calc(var(--fs)*.54);}
+.rs .pole{width:9px;height:16px;margin:0 auto;background:#9db8ac;border-radius:0 0 3px 3px;}
+.rs.s2{border-color:#e08a2e;} .rs.s2 .rk{color:#c07010;}
+.rs.s3{border-color:#2e7cc0;} .rs.s3 .rk{color:#2e7cc0;}
+.rs.s4{border-color:#d61f26;background:#fff7f6;} .rs.s4 .rk{color:#b3271e;}
+.rarr{flex:0 0 auto;align-self:center;font-size:calc(var(--fs)*.70);color:#4f7a68;font-weight:900;}
+/* ---- Action / Emotion 圆圈标签 ---- */
+.tg{display:inline-block;padding:3px 13px;border-radius:999px;font-weight:900;font-size:calc(var(--fs)*.55);
+ color:#fff;margin:0 10px 4px 0;vertical-align:middle;line-height:1.5;}
+.tg.r{background:#d61f26;box-shadow:0 0 0 3px #fbe3e3;}
+.tg.b{background:#2e7cc0;box-shadow:0 0 0 3px #dde9f8;}
+/* ---- 六、全文（书信式卡片） ---- */
+.letter{background:#fffdf7;border:2px solid #d6c6a4;border-radius:8px;padding:14px 18px;margin:12px 0;
+ box-shadow:0 6px 16px rgba(0,0,0,.12);position:relative;}
+.letter:before{content:"";position:absolute;inset:6px;border:1px dashed #e3d6b8;border-radius:5px;pointer-events:none;}
+.lhead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border-bottom:1px dashed #d6c6a4;
+ padding-bottom:6px;margin-bottom:8px;}
+.lno{background:#1b5f96;color:#fff;font-weight:900;font-size:calc(var(--fs)*.58);border-radius:8px;padding:3px 14px;}
+.ltip{font-size:calc(var(--fs)*.56);font-weight:800;color:#7a4a00;}
+.lbody{font-family:"Times New Roman",serif;font-size:calc(var(--fs)*.64);line-height:1.9;color:#1d2b3f;
+ background-image:repeating-linear-gradient(180deg,rgba(0,0,0,0) 0,rgba(0,0,0,0) calc(var(--fs)*1.216 - 1px),
+ #e8eef6 calc(var(--fs)*1.216 - 1px),#e8eef6 calc(var(--fs)*1.216));}
+.lbody .hd{color:#b3271e;font-weight:700;}
+/* 翻转：正面英文全文 → 背面中文逐句 */
+.flip{perspective:1800px;margin:12px 0 2px;cursor:pointer;}
+.flipin{display:grid;transform-style:preserve-3d;transition:transform .75s cubic-bezier(.4,.15,.2,1);}
+.flip.on .flipin{transform:rotateY(180deg);}
+.face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;}
+.face.back{transform:rotateY(180deg);}
+.letter.back{background:#f7fafd;border-color:#b9cbe0;box-shadow:0 6px 16px rgba(0,0,0,.10);}
+.letter.back:before{border-color:#d3e0ee;}
+.letter.back .lbody{background-image:repeating-linear-gradient(180deg,rgba(0,0,0,0) 0,rgba(0,0,0,0) calc(var(--fs)*1.216 - 1px),
+ #e9eef5 calc(var(--fs)*1.216 - 1px),#e9eef5 calc(var(--fs)*1.216));color:#23384f;
+ font-family:"Times New Roman","PingFang SC","Microsoft YaHei",sans-serif;}
+.cnline{margin:0 0 10px;line-height:1.75;}
+.cnno{display:inline-block;width:1.5em;height:1.5em;line-height:1.5em;text-align:center;border-radius:50%;
+ background:#2e7cc0;color:#fff;font-weight:900;font-size:calc(var(--fs)*.52);margin-right:10px;vertical-align:middle;
+ font-family:"Times New Roman","PingFang SC","Microsoft YaHei",sans-serif;}
+.vb{color:#b3271e;font-weight:900;border-bottom:3px solid #e8b24a;}
+.vt{color:#1f7d52;font-weight:800;font-size:calc(var(--fs)*.54);font-family:"Times New Roman",serif;}
+.lbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px;}
+.fhint{font-size:calc(var(--fs)*.52);color:var(--sub);font-weight:800;margin:6px 0 0;}
+@media (max-width:900px){.road{flex-direction:column;}.rarr{align-self:center;transform:rotate(90deg);}
+ #sbar{top:78px;}.sb{width:46px;height:44px;font-size:19px;}.sd{width:44px;min-height:38px;font-size:16px;}}
+</style>
+</head>
+<body class="th-green">
+<div id="cover" onclick="enter()"><div><div class="cv-tag">高考英语读后续写 · 互动讲评</div><h1>读后续写写作指导</h1><div class="cv-line"></div><div class="cv-name">主讲人：<span>孙三五</span></div><div class="cv-hint">— 点击屏幕进入 —</div></div></div>
+<header>
+  <h1>读后续写写作指导</h1>
+  <div class="bar">
+    <nav id="nav"></nav>
+    <div class="ctl">
+      <button class="fbtn" style="background:#1b5f96" onclick="home()">首页</button>
+      <button class="fbtn" style="background:#8a5cc0" onclick="hdTog()">隐藏顶栏</button>
+    </div>
+  </div>
+</header>
+<div id="sbar">
+  <div class="sbit" id="sbit-pen">
+    <button class="sb" id="sb-pen" onclick="mTog('pen')" title="手写标注">✎</button>
+    <div class="sdd">
+      <button class="sd" id="pt-pen" onclick="setPen('pen')">铅笔</button>
+      <button class="sd" id="pt-line" onclick="setPen('line')">直线</button>
+      <button class="sd" id="pt-rect" onclick="setPen('rect')">矩形</button>
+      <button class="sd cl" onclick="penUndo()">撤销</button>
+      <button class="sd cl" onclick="penClear()">清除</button>
+      <button class="sd cl" onclick="mTog('pen')">✕ 收起</button>
+    </div>
+  </div>
+  <div class="sbit" id="sbit-fs">
+    <button class="sb" id="sb-fs" onclick="mTog('fs')" title="字号">Aa</button>
+    <div class="sdd">
+      <button class="sd fs" data-fs="22" onclick="setFs(22)">22</button>
+      <button class="sd fs" data-fs="26" onclick="setFs(26)">26</button>
+      <button class="sd fs" data-fs="30" onclick="setFs(30)">30</button>
+      <button class="sd fs" data-fs="34" onclick="setFs(34)">34</button>
+      <button class="sd fs" data-fs="38" onclick="setFs(38)">38</button>
+      <button class="sd fs" data-fs="42" onclick="setFs(42)">42</button>
+      <button class="sd fs" data-fs="48" onclick="setFs(48)">48</button>
+    </div>
+  </div>
+  <div class="sbit" id="sbit-bg">
+    <button class="sb" id="sb-bg" onclick="mTog('bg')" title="背景">▣</button>
+    <div class="sdd">
+      <button class="sd bg" style="background:#ffffff" onclick="thm('th-white')">白</button>
+      <button class="sd bg" style="background:#11171b;color:#e7f0ec" onclick="thm('th-black')">黑</button>
+      <button class="sd bg" style="background:#e9f1fb" onclick="thm('th-blue')">蓝</button>
+      <button class="sd bg" style="background:#eef8f1" onclick="thm('th-green')">绿</button>
+      <button class="sd bg" style="background:#fdeff4" onclick="thm('th-pink')">粉</button>
+    </div>
+  </div>
+</div>
+<canvas id="drawn"></canvas>
+<button id="hdbk" class="hback" onclick="hdTog()">▤ 显示顶栏</button>
+<main id="main"></main>
+<div class="nextbar" id="nb">
+  <button class="btn" onclick="step(1)">显示下一层 ▶</button>
+  <button class="btn b" onclick="step(-1)">◀ 收起一层</button>
+  <button class="btn off" onclick="allshow(1)">全部显示</button>
+  <button class="btn off" onclick="allshow(0)">全部收起</button>
+  <span id="prog"></span>
+</div>
+<script>
+
+const E=[
+/* ---------- 第 1 篇（示例，替换为实际篇目） ----------*/
+{t:"第 1 篇｜Walter 与爷爷的金句（示范篇）",
+ th:["爷爷那句 “Yet some fish are meant to stay in the river.”（有些鱼，本就该留在河里。）",
+     "主题：真正的拥有不是占有，而是尊重生命。走向：求而不得（Negative）→ 放生后内心充实（Positive）。"],
+
+ og:[
+  "The tip of my fishing pole jerked twice and then bent in half as the line went tight. “Hey, Grandpa!” I shouted. “It’s Walter!”",
+  "“Can’t be Walter,” he said, walking to my side. “I’ve had him on my line many times, but he’s always managed to slip the hook.”",
+  "While Grandpa was talking, Walter was swimming. He swam down deep, and then he swam to the surface and cleared out of the river, flapping his tail and shaking his head. Just before he fell back with a mighty white splash, I thought I saw him wink at me. It was such a human gesture that for a moment I forgot he was a fish—he was just another creature fighting for his life, and somehow I admired him for it. But that didn’t make me want him any less, at least then.",
+  "“That’s a good-sized trout(鳟鱼), though,” Grandpa said. “Keep your rod(鱼竿) tip up and your line tight.” Then he disappeared back down the riverbank.",
+  "“No, Grandpa, wait!” I called, but he was already gone. My arm was getting tired and my heart was beating wildly in my chest. I tried my best to do as I was told. But try as I might, something went wrong. My rod went straight and my line went loose, and when I reeled(卷线) in the hook, Walter was gone.",
+  "As we walked back home, Grandpa said, “You’re almost as fine a fisherman as I am, did you know that? Yet some fish are meant to stay in the river.” But I was hardly listening. I felt robbed, as if someone had stolen my bike or something. My eyes were burning, and there was a hot hard knot in my throat. “It’s just not fair,” I moaned.",
+  "“Maybe you just need a little bit luck.” Grandpa said, putting his big warm hand on my shoulder and drawing me close. I felt better.",
+  "That night I tossed and turned, and I dreamed of Walter—I pulled him up on the riverbank, carried him home and got my picture in the newspaper, becoming a world-famous fisherman."
+ ],
+ h1:"Then at dawn I slipped from my bed and went down to the river.",
+ h2:"When I lifted him from the water, he seemed to stare at me with a sad, wet eye.",
+ p:[
+  {sp:"黎明，去河边的路上 → 河岸边",core:"黎明再钓，终于钓上 Walter。",d:[
+   {i:"向外——我与时间（怕错过）：握竿疾走",
+    a:"Action：gripping the rod / hurried along；心理 afraid that...",
+    d:"I took my rod and ran to the river. I was afraid the fish would be gone.",
+    s:"《Gripping my fishing rod》, I 《hurried along》, 《afraid that if I were a minute late, the fish would be gone forever》.",
+    c:"我握紧鱼竿一路疾走，生怕晚一分钟，那条鱼就永远没了。",v:[["握紧","grip"],["疾走","hurry"]]},
+   {i:"向外——我与环境（河面）：抛线入水",
+    a:"Action：一个大动作拆成两拍——挥（a smooth swing）＋落（barely a ripple）",
+    d:"Soon I got there. I threw my line into the river. The water was quiet.",
+    s:"Soon I reached my destination. I cast my line 《with a smooth swing》, the bait landing 《with barely a ripple》.",
+    c:"很快我到了地方；我轻轻一挥抛出鱼线，鱼饵落水，几乎不起涟漪。",v:[["抛出","cast"],["落水","land"]]},
+   {i:"向外——我与环境（等待）：世界屏息",
+    a:"Emotion：不写“我紧张”，让环境替我紧张（The world held its breath）",
+    d:"Then I waited. Everything was quiet.",
+    s:"Then came the waiting. 《The world held its breath》.",
+    c:"接下来是等待，全世界都屏住了呼吸。",v:[["屏住","hold"]]},
+   {i:"向外——我↔Walter（上钩）：本能反应，照爷爷教的做",
+    a:"Action：sank with a fierce jerk／keep the rod tip up and the line tight；暗线爷爷以“exactly as Grandpa had taught me”提前参与",
+    d:"Then my line moved hard. I did what Grandpa taught me. I pulled very hard.",
+    s:"I don't know how long I stood there before the line 《suddenly sank with a fierce jerk》. 《Almost by instinct》, I did 《exactly as Grandpa had taught me》: keep the rod tip up and the line tight. I pulled 《with all my strength》.",
+    c:"不知站了多久，鱼线猛地一沉；我几乎是本能地照爷爷教的做：竿尖朝上，鱼线绷紧，用尽全力拉。",v:[["一沉","sink"],["拉","pull"]]},
+   {i:"向外——人鱼拉锯（搏斗）：拖上岸",
+    a:"Action：struggled wildly / splashing everywhere；转场 After what seemed like a long battle（Time 包）",
+    d:"The fish fought hard. After a long time, I caught it.",
+    s:"The trout 《struggled wildly, splashing everywhere》. 《After what seemed like a long battle》, I finally caught it.",
+    c:"鳟鱼疯狂挣扎，水花四溅；一番长久的搏斗后，我终于把它钓上来了。",v:[["挣扎","struggle"],["钓上来","catch"]]}]},
+  {sp:"河岸边，鱼已被捞起",core:"对视中不忍，放生 Walter，空手而内心充实。",d:[
+   {i:"向内——兴奋退潮（自我内心博弈的开始）：说不清的隐痛",
+    a:"Emotion：excitement faded → a quiet ache（情绪写在心里，不写“我难过”）",
+    d:"I was not happy now. I felt something sad in my heart.",
+    s:"Somehow, 《my excitement faded》, replaced by 《a quiet ache》 I could not explain.",
+    c:"不知怎的，我的兴奋退了下去，取而代之的是一种说不清的隐隐作痛。",v:[["退了下去","fade"],["取而代之","replace"]]},
+   {i:"向外——我↔Walter（对视）：昨天的神气 vs 此刻的无助",
+    a:"Thought：对比句写心理 helpless, at my mercy",
+    d:"Yesterday it was fine. Now it could not move. I could do anything to it.",
+    s:"Just yesterday he had been so proud; now he lay still, 《helpless, at my mercy》.",
+    c:"就在昨天它还那样神气，此刻却静静躺着，无助地任我摆布。",v:[["躺着","lie"],["摆布","mercy"]]},
+   {i:"向内——自我内心博弈（核心）：爷爷的话在耳边响起",
+    a:"Echo（回忆 / 回响）：爷爷不在现场，靠回响完成暗线人物的参与",
+    d:"Then I thought of Grandpa's words: some fish should stay in the river.",
+    s:"《Grandpa's words suddenly rang in my ears》: some fish are meant to stay in the river.",
+    c:"爷爷的话突然在耳边响起：有些鱼，本就该留在河里。",v:[["响起","ring"],["留在","stay"]]},
+   {i:"向外——我↔Walter（放生）：四个连续小动作",
+    a:"Action：crouched down → removed the hook → cupped it → placed it back（大动作拆小动作）",
+    d:"I got down, took out the hook and put it back into the water.",
+    s:"Thinking of that, I silently 《crouched down, removed the hook, and gently cupped it in my hands》 before 《placing it back into the water》. With a splash, it disappeared into the river, and I did not know where it went.",
+    c:"想着这话，我默默蹲下，取下鱼钩，双手轻轻捧住它，再把它放回水里。水花一响，它消失在河里，不知去了哪里。",v:[["蹲下","crouch"],["取下","remove"],["捧住","cup"],["放回","place back"]]},
+   {i:"向内——空手而心满：主题在心里落地",
+    a:"Emotion / Thought：疑问句写心理 wondering if...；结尾比较级 far finer than...（范文原句）",
+    d:"I looked at the water. My hands were empty, but I was happy.",
+    s:"I stared at the empty ripple, 《wondering if I should feel lost or regretful》. I did not. My hands were empty, 《yet my heart was full》. I think that was the moment I became 《the finest fisherman of all》—《far finer than》 any picture in any newspaper.",
+    c:"我望着空荡荡的水波，心想自己该感到失落还是后悔。都没有。两手空空，心里却是满的。我想，就在那一刻，我成了最好的渔夫——远胜过任何报纸上的照片。",v:[["望着","stare at"],["心想","wonder"],["成了","become"]]}]}],
+ end:["回忆回响式：Grandpa's words came back to me...——爷爷不在河边，只能用回忆让他出场，这是本篇最关键的一步棋。",
+      "句式（比较级）：a better fisherman than any newspaper picture ever could——better than...，一句完成升华。",
+      "备选句（递进 / 纠正）：I took home not a fish but a lesson — and that made me not just a fisherman, but a keeper of the river."]}
+];
+
+let cur=0; const seen={};
+/* ---- 六、全文：一张翻转卡（正面英文全文 → 背面中文逐句） ---- */
+const CIRC='①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳'.split('');
+function audKey(){return 'p'+String(cur+1).padStart(2,'0');}
+function cnHTML(s,v){
+  let t=s;
+  (v||[]).forEach(p=>{const w=p[0],e=p[1];
+    if(t.indexOf(w)>=0) t=t.replace(w,'<b class="vb">'+w+'</b><span class="vt">（'+e+'）</span>');});
+  return t;
+}
+function fullHTML(e){
+  const key=audKey();
+  const en=e.p.map((pp,pi)=>'<span class="hd">'+(pi===0?e.h1:e.h2)+'</span> '+
+    pp.d.map(d=>hl(d.s)).join(' ')).join(' ');
+  const sents=[]; e.p.forEach(pp=>pp.d.forEach(d=>sents.push(d)));
+  const back=sents.map((d,i)=>'<p class="cnline"><span class="cnno">'+(CIRC[i]||(i+1))+'</span>'+
+    cnHTML(d.c,d.v)+'</p>').join('');
+  const has=!!(window.AUD||{})[key];
+  let h='<div class="flip" onclick="flip(this)"><div class="flipin">'+
+    '<div class="face front"><div class="letter"><div class="lbody">'+en+'</div></div></div>'+
+    '<div class="face back"><div class="letter back"><div class="lbody">'+back+'</div></div></div>'+
+    '</div></div>'+
+    '<div class="lbar">'+(has?'<button class="btn" data-k="'+key+'" onclick="playAud(this)">▶ 朗读</button>':'')+
+    (has?'<button class="mini" onclick="tgRate(this)">倍速 1.0×</button>':'')+'</div>'+
+    '<div class="fhint">（点击卡片翻面：正面英文全文 / 背面中文逐句）</div>';
+  return h;
+}
+function flip(el){el.classList.toggle('on');}
+let __spd=1,__au=null;
+function tgRate(b){__spd=(__spd===1?0.85:(__spd===0.85?0.7:1));b.textContent='倍速 '+__spd+'×';
+  if(__au)__au.playbackRate=__spd;}
+function playAud(b){
+  const k=b.dataset.k, src=(window.AUD||{})[k];
+  if(!src){b.textContent='✕ 无音频';return;}
+  if(!__au){__au=new Audio();__au.addEventListener('ended',function(){rstBtn();});
+    __au.addEventListener('pause',function(){rstBtn();});}
+  if(__au.dataset.k===k && !__au.paused){__au.pause();b.textContent='▶ 朗读';return;}
+  document.querySelectorAll('.lbar .btn').forEach(x=>{if(x.dataset.k)x.textContent='▶ 朗读';});
+  __au.src=src; __au.dataset.k=k; __au.playbackRate=__spd; __au.currentTime=0;
+  __au.play(); b.textContent='⏸ 暂停';
+}
+function rstBtn(){document.querySelectorAll('.lbar .btn').forEach(x=>{if(x.dataset.k)x.textContent='▶ 朗读';});}
+/* ---- 右侧竖排工具条：手写 / 字号 / 背景（点击才展开下拉） ---- */
+let menuOpen=null;
+function mTog(k){
+  const same=(menuOpen===k);
+  document.querySelectorAll('.sbit').forEach(x=>x.classList.remove('open'));
+  document.querySelectorAll('#sbar .sb').forEach(b=>b.classList.remove('on'));
+  document.querySelectorAll('#sbar .sd').forEach(b=>b.classList.remove('on'));
+  menuOpen=same?null:k;
+  if(!menuOpen){penMode=null;document.body.classList.remove('penon');return;}
+  document.getElementById('sbit-'+k).classList.add('open');
+  document.getElementById('sb-'+k).classList.add('on');
+  if(k==='pen') setPen('pen');
+  if(k==='fs'){const cur2=parseFloat(document.documentElement.style.getPropertyValue('--fs'))||30;
+    document.querySelectorAll('#sbit-fs .sd').forEach(b=>{if(+b.dataset.fs===cur2)b.classList.add('on');});}
+  if(k==='bg'){const c=document.body.className.split(' ').find(x=>/^th-/.test(x))||'th-green';
+    document.querySelectorAll('#sbit-bg .sd').forEach(b=>{
+      if(b.getAttribute('onclick').indexOf("'"+c+"'")>=0)b.classList.add('on');});}
+}
+function setFs(n){document.documentElement.style.setProperty('--fs',n+'px');
+  document.querySelectorAll('#sbit-fs .sd').forEach(b=>b.classList.toggle('on',+b.dataset.fs===n));}
+/* ---- 手写标注 ---- */
+const cv=document.getElementById('drawn'), cx=cv.getContext('2d');
+let penMode=null, strokes=[], tmpS=null;
+function fitCanvas(){
+  if(!cx)return;
+  const w=Math.max(document.documentElement.scrollWidth,window.innerWidth);
+  const h=Math.max(document.documentElement.scrollHeight,window.innerHeight);
+  if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;cv.style.width=w+'px';cv.style.height=h+'px';penRedraw();}
+}
+function penDraw(s){
+  if(!cx)return;
+  cx.strokeStyle='#e03131';cx.lineWidth=4;cx.lineCap='round';cx.lineJoin='round';
+  if(s.t==='pen'){if(s.p.length<2){cx.beginPath();cx.arc(s.p[0][0],s.p[0][1],2,0,6.284);cx.fillStyle='#e03131';cx.fill();return;}
+    cx.beginPath();s.p.forEach((p,i)=>i?cx.lineTo(p[0],p[1]):cx.moveTo(p[0],p[1]));cx.stroke();}
+  else if(s.t==='line'){cx.beginPath();cx.moveTo(s.a[0],s.a[1]);cx.lineTo(s.b[0],s.b[1]);cx.stroke();}
+  else{cx.strokeRect(Math.min(s.a[0],s.b[0]),Math.min(s.a[1],s.b[1]),Math.abs(s.b[0]-s.a[0]),Math.abs(s.b[1]-s.a[1]));}
+}
+function penRedraw(){if(!cx)return;cx.clearRect(0,0,cv.width,cv.height);strokes.forEach(penDraw);if(tmpS)penDraw(tmpS);}
+function setPen(t){penMode=t;document.getElementById('sbit-pen').classList.add('open');
+  document.getElementById('sb-pen').classList.add('on');menuOpen='pen';
+  document.querySelectorAll('#sbit-pen .sd').forEach(b=>b.classList.remove('on'));
+  const m={pen:'pt-pen',line:'pt-line',rect:'pt-rect'};if(m[t])document.getElementById(m[t]).classList.add('on');
+  document.body.classList.add('penon');fitCanvas();}
+function penUndo(){strokes.pop();penRedraw();}
+function penClear(){strokes=[];tmpS=null;penRedraw();}
+cv.addEventListener('pointerdown',function(e){
+  if(!penMode)return; e.preventDefault();
+  const p=[e.pageX,e.pageY]; tmpS={t:penMode,a:p,b:p,p:[p]};
+  try{cv.setPointerCapture(e.pointerId);}catch(err){}});
+cv.addEventListener('pointermove',function(e){
+  if(!tmpS)return; const p=[e.pageX,e.pageY]; tmpS.b=p;
+  if(tmpS.t==='pen')tmpS.p.push(p); penRedraw();});
+cv.addEventListener('pointerup',function(e){if(!tmpS)return;strokes.push(tmpS);tmpS=null;penRedraw();});
+cv.addEventListener('pointercancel',function(e){tmpS=null;penRedraw();});
+window.addEventListener('resize',fitCanvas);
+window.addEventListener('scroll',fitCanvas);
+function hl(s){return s.replace(/《/g,'<mark>').replace(/》/g,'</mark>');}
+function dirf(x){return x.replace(/^(向外|向内)[—–\-]+/,function(m,d){
+  return '<span class="dir '+(d==='向外'?'out':'in')+'">'+d+'</span>';});}
+/* Action / Emotion 等要点标签：加粗 + 圆圈，冒号去掉；Action、Emotion 用红色 */
+function afmt(a){
+  const m=a.match(/^([^：:]{1,24})[：:]\s*([\s\S]*)$/);
+  if(!m) return '<span class="zn">'+a+'</span>';
+  const lb=m[1].trim(), rest=m[2];
+  const red=/Action|Emotion/.test(lb);
+  return '<b class="tg '+(red?'r':'b')+'">'+lb+'</b><span class="zn">'+rest+'</span>';
+}
+/* 二、核心情节：路标图（怎么来的） */
+function cut(s,n){s=String(s||'').replace(/[《》]/g,'');return s.length>n?s.slice(0,n)+'…':s;}
+function roadHTML(e,pi,rev){
+  const pp=e.p[pi], hint=(pi===0?e.h1:e.h2);
+  const dir=(e.th&&e.th[1]?e.th[1]:''), pt=dir.split('→');
+  const neg=(pt[0]||'').replace(/^[\s\S]*?走向：/,'').trim()||'Negative';
+  const pos=(pt[1]||'').trim().replace(/。$/,'')||'Positive';
+  const node=(k,cls,cap,val,en)=>'<div class="rs '+cls+'"><div class="rk">'+k+'</div>'+
+    '<div class="rv'+(en?' en':'')+'">'+val+'</div><div class="pole"></div></div>';
+  let h='<div class="road">'+
+    node('① 提示句（题给开头）','s1',0,cut(hint,60),1)+
+    '<div class="rarr">▶</div>'+
+    node('② 时空推进','s2',0,cut(pp.sp,22))+
+    '<div class="rarr">▶</div>'+
+    node('③ 主题走向','s3',0,cut(pi===0?neg:pos,22))+
+    '<div class="rarr">▶</div>'+
+    node('④ 核心情节','s4',0,rev?cut(pp.core,26):'？')+
+    '</div>';
+  h+='<div class="gtip">怎么来的：提示句把开头钉在「'+cut(hint,26)+'」→ 时空推进到「'+cut(pp.sp,20)+
+     '」→ 主题走向的'+(pi===0?'前半段':'后半段')+'是「'+cut(pi===0?neg:pos,20)+'」→ 落点只能是'+
+     (rev?'「'+cut(pp.core,24)+'」':'<span class="ph">（点击右侧按钮显示）</span>')+'。</div>';
+  h+='<div class="core" style="margin-top:6px">'+(rev?pp.core:'<span class="ph">— 核心情节待显示 —</span>')+
+     '</div><div class="zn">时空：'+pp.sp+'</div>';
+  return h;
+}
+function mk(raw,label,inner,cls){
+  const id=cur+'-'+raw, on=!!seen[id];
+  return '<div class="lay" data-id="'+id+'"><span class="lb '+(cls||'')+'">'+label+'</span>'+
+    '<div class="ct '+(cls||'')+'">'+inner+'</div>'+
+    '<button class="btn '+(on?'':'off')+'" onclick="tg(\''+id+'\')">'+(on?'隐藏':'显示')+'</button></div>';
+}
+function rebuild(id){
+  const el=document.querySelector('[data-id="'+id+'"]'); if(!el) return;
+  const ct=el.querySelector('.ct'), b=el.querySelector('.btn');
+  if(el.dataset.kind==='road'){ct.innerHTML=roadHTML(E[cur],+el.dataset.pi,!!seen[id]);}
+  else ct.innerHTML= seen[id]? el.dataset.html : '<span class="ph">— 点击右侧按钮显示 —</span>';
+  b.textContent= seen[id]?'隐藏':'显示'; b.className='btn '+(seen[id]?'':'off');
+  if(seen[id]&&el.dataset.kind==='sent'){ct.innerHTML=hl(el.dataset.html);
+    const m=document.createElement('button');m.className='mini';m.textContent='★ 突出扩展';
+    m.onclick=function(){const s=ct.querySelector('.sent');s.classList.toggle('dim');
+      m.textContent=s.classList.contains('dim')?'☆ 取消突出':'★ 突出扩展';};ct.appendChild(m);}
+}
+function render(){
+  document.getElementById('nb').style.display='flex';
+  const e=E[cur]; let h='';
+  h+='<div class="card"><div class="chead"><h2>〇、题目原文<button id="ogbtn" class="mini" onclick="ogTog()">收起原文</button></h2></div><div class="cbody">';
+  h+='<div id="ogbox" class="ogbox">';
+  e.og.forEach(x=>{h+='<p class="ogp">'+x+'</p>';});
+  h+='<div class="hint">提示句 1：'+e.h1+'</div><div class="hint">提示句 2：'+e.h2+'</div>';
+  h+='</div></div></div>';
+  h+='<div class="card"><div class="chead"><h2>一、主题探索</h2></div><div class="cbody">';
+  e.th.forEach((x,i)=>{h+=mk('th'+i,'主题 '+(i+1),'<span class="zn">'+x+'</span>','g');});
+  h+='</div></div>';
+  h+='<div class="card"><div class="chead"><h2>二、情节推测：核心情节（怎么来的）</h2></div><div class="cbody">';
+  e.p.forEach((pp,i)=>{h+=mk('co'+i,'P'+(i+1),roadHTML(e,i,!!seen[cur+'-co'+i]),'g');});
+  h+='</div></div>';
+  h+='<div class="card"><div class="chead"><h2>三、分解情节：拆分核心情节</h2></div><div class="cbody">';
+  e.p.forEach((pp,pi)=>{h+='<div class="grp"><div class="hint">提示句：'+(pi===0?e.h1:e.h2)+'</div>'
+    +'<b>P'+(pi+1)+'（时空：'+pp.sp+'）</b>';
+    pp.d.forEach((s,si)=>{h+=mk('sc'+pi+si,'情节 '+(si+1),'<span class="zn">'+dirf(s.i)+'</span>');});
+    h+='</div>';});
+  h+='</div></div>';
+  h+='<div class="card"><div class="chead"><h2>四、细节分析（★ 突出扩展部分）</h2></div><div class="cbody">';
+  e.p.forEach((pp,pi)=>{h+='<div class="grp"><div class="hint sm">提示句：'+(pi===0?e.h1:e.h2)+'</div>'
+    +'<b>P'+(pi+1)+'（时空：'+pp.sp+'）　核心情节：'+pp.core+'</b>';
+    pp.d.forEach((s,si)=>{
+      h+='<div style="margin:10px 0 2px;font-weight:800;font-size:calc(var(--fs)*.62)">情节 '+(si+1)+'</div>';
+      h+=mk('d'+pi+si+'0','Interaction','<span class="zn">'+dirf(s.i)+'</span>','g');
+      h+=mk('d'+pi+si+'1','要点',afmt(s.a));
+      h+=mk('d'+pi+si+'2','草稿句','<span class="ct en">'+s.d+'</span>');
+      h+=mk('d'+pi+si+'3','成句','<span class="sent">'+hl(s.s)+'</span><br><span class="zn">'+s.c+'</span>');
+    });
+    h+='</div>';});
+  h+='</div></div>';
+  h+='<div class="card"><div class="chead"><h2>五、主题句的表现方式</h2></div><div class="cbody">';
+  e.end.forEach((x,i)=>{h+=mk('en'+i,['表现','句式','备选'][i],'<span class="endline"><b>'+['① ','② ','③ '][i]+'</b>'+x+'</span>','g');});
+  h+='</div></div>';
+  h+='<div class="card"><div class="chead"><h2>六、全文</h2></div><div class="cbody">';
+  h+=mk('fu0','全文',fullHTML(e),'g');
+  h+='</div></div>';
+  document.getElementById('main').innerHTML=h;
+  document.querySelectorAll('.lay').forEach(el=>{
+    const lb=el.querySelector('.lb').textContent;
+    el.dataset.kind=(lb==='成句')?'sent':(/^P\d$/.test(lb)?'road':'');
+    if(el.dataset.kind==='road') el.dataset.pi=String(+lb.slice(1)-1);
+    el.dataset.html=el.querySelector('.ct').innerHTML;
+    if(!seen[el.dataset.id]) el.querySelector('.ct').innerHTML='<span class="ph">— 点击右侧按钮显示 —</span>';
+  });
+  document.querySelectorAll('nav button').forEach((b,i)=>b.className=(i===cur?'on':''));
+  upd();
+}
+function tg(id){seen[id]=!seen[id];rebuild(id);upd();}
+function order(){return Array.from(document.querySelectorAll('.lay')).map(e=>e.dataset.id);}
+function step(d){
+  const o=order();
+  if(d>0){const t=o.find(x=>!seen[x]); if(t){seen[t]=1;rebuild(t);upd();return;}}
+  else{const t=o.filter(x=>seen[x]).pop(); if(t){seen[t]=0;rebuild(t);upd();return;}}
+}
+function allshow(v){order().forEach(id=>{seen[id]=!!v;rebuild(id);});upd();}
+function upd(){const o=order(),n=o.filter(x=>seen[x]).length;
+  document.getElementById('prog').textContent='已显示 '+n+' / '+o.length+' 层';
+  if(window.requestAnimationFrame)requestAnimationFrame(fitCanvas);else fitCanvas();}
+function go(i){cur=i;penClear();render();window.scrollTo(0,0);}
+function chg(d){const b=document.documentElement.style;
+  let n=parseFloat(b.getPropertyValue('--fs'))||30; n=Math.min(48,Math.max(22,n+d));
+  b.setProperty('--fs',n+'px');}
+function thm(c){document.body.className=c;}
+function hdTog(){document.body.classList.toggle('hidehd');}
+function enter(){document.getElementById('cover').style.display='none';}
+function home(){document.getElementById('cover').style.display='flex';}
+function ogTog(){var b=document.getElementById('ogbox');if(!b)return;
+  var on=b.style.display!=='none';b.style.display=on?'none':'block';
+  document.getElementById('ogbtn').textContent=on?'展开原文':'收起原文';
+  if(window.requestAnimationFrame)requestAnimationFrame(fitCanvas);else fitCanvas();}
+function coverOn(){return document.getElementById('cover').style.display!=='none';}
+E.forEach((e,i)=>{const b=document.createElement('button');b.textContent=e.t.split('｜')[0];
+  b.onclick=()=>go(i);document.getElementById('nav').appendChild(b);});
+document.addEventListener('keydown',ev=>{
+  if(coverOn()){if(ev.key==='Enter'||ev.key===' '||ev.key==='ArrowRight'){ev.preventDefault();enter();}return;}
+  if(ev.key==='ArrowRight'||ev.key===' '){ev.preventDefault();step(1);}
+  if(ev.key==='ArrowLeft'){ev.preventDefault();step(-1);}
+});
+render();
+</script>
+</body>
+</html>

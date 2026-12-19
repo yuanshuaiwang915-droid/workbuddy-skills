@@ -1,0 +1,93 @@
+[
+  {
+    "w": "abandon",
+    "ipa": "/əˈbændən/",
+    "pos": "vt. / n.",
+    "defs": [
+      "放弃",
+      "遗弃",
+      "离弃 n. [U] 放任；放纵"
+    ],
+    "der": [
+      "abandoned adj. 废弃的，被丢弃的； 被抛弃的，被遗弃的"
+    ],
+    "phrases": [
+      {
+        "type": "n.-phrase",
+        "en": "an abandoned city",
+        "zh": "一座被遗弃的城市"
+      },
+      {
+        "type": "v.-phrase",
+        "en": "abandon oneself to",
+        "zh": "陷入（某种感情）"
+      },
+      {
+        "type": "v.-phrase",
+        "en": "abandon a project / ship",
+        "zh": "放弃一个项目/弃船"
+      }
+    ],
+    "family": [
+      "abandoned"
+    ],
+    "dict_def": "1. forsake, leave behind",
+    "dict_note": "To abandon something is to give it up completely. If you’re in a cabin and a forest fire approaches, you’d better get in your car and abandon your cabin, or else be prepared to abandon your life. If you abandon something, you let it go, so when you describe someone as \"acting with abandon,\" it means they have let go of restrictions or inhibitions. Maybe you like to dance with abandon in the privacy of your own room. But abandon could also mean people have abandoned their senses. To \"drive with abandon,\" for example, means to drive recklessly.",
+    "sen": "The boy abandoned his old teddy bear in the rubbish bin and walked away without looking back.",
+    "zh": "男孩把他的旧泰迪熊遗弃在垃圾桶里，头也不回地走开了。",
+    "pat": "主谓宾 + 地点 + 并列谓语 + 方式",
+    "hl": "abandoned",
+    "zhhl": "遗弃",
+    "note": "手已抽回、五指还张着，熊半身入桶；人已经走开，头也不回——丢和走在同一帧里。",
+    "scene_src": "To abandon something is to give it up completely. …you'd better get in your car and abandon your cabin → 换成学生同构场景：丢旧泰迪熊入桶",
+    "img": "../assets/examples/abandon.png"
+  },
+  {
+    "w": "ability",
+    "ipa": "/əˈbɪləti/",
+    "pos": "n.",
+    "defs": [
+      "[U] 能力",
+      "[C] & [U] 才能；才智；技能"
+    ],
+    "der": [
+      "disability n. 残疾；缺陷；障碍",
+      "inability n. 无法，没能力"
+    ],
+    "phrases": [
+      {
+        "type": "n.-phrase",
+        "en": "ability to do sth",
+        "zh": "做某事的能力"
+      },
+      {
+        "type": "n.-phrase",
+        "en": "musical / natural ability",
+        "zh": "音乐才能 / 天赋"
+      },
+      {
+        "type": "n.-phrase",
+        "en": "the ability to communicate with others in English",
+        "zh": "用英语和他人沟通的能力"
+      },
+      {
+        "type": "n.-phrase",
+        "en": "inability to concentrate (on sth.)",
+        "zh": "无法集中注意"
+      }
+    ],
+    "family": [
+      "disability, inability"
+    ],
+    "dict_def": "1. the quality of being able to perform; a quality that permits or facilitates achievement or accomplishment",
+    "dict_note": "Ability is skill or talent. You might have the ability to blow bubbles, or sing in a falsetto, or dance the waltz. Or, just maybe, you have the ability to do all three things at once. Impressive! From the Old French ablate \"expert at handling (something),\" and that from the Latin habilitatem, \"aptitude,\" comes the English ability, a noun indicating the power to act, perform, or accomplish. Capacity is similar in meaning to ability, but note that people have a capacity for doing something, and an ability to do something.",
+    "sen": "The boy has the ability to throw and catch three balls at the same time.",
+    "zh": "这个男孩有同时抛接三个球的能力。",
+    "pat": "主谓宾 + 不定式短语",
+    "hl": "ability",
+    "zhhl": "能力",
+    "note": "三颗球停在两手之间的最高点，台下四个同学在鼓掌——\"会\"这件事被旁人当场承认。",
+    "scene_src": "Or, just maybe, you have the ability to do all three things at once. → 画面＝同时抛接三球",
+    "img": "../assets/examples/ability.png"
+  }
+]

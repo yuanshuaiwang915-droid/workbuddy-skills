@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title><!-- 填写：页面标题 --></title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+    --ink:#111; --paper:#fffaf3; --card:#fff; --line:#2b2b2b;
+    --c1:#e74c3c; --c2:#8e44ad; --c3:#2980b9; --c4:#e67e22; --c5:#27ae60; --c6:#e84393;
+    --ci:#e74c3c; --cd:#8e44ad; --ca:#2980b9; --ce:#e67e22;
+  }
+  *{box-sizing:border-box;}
+  html{font-size:16px; scroll-behavior:smooth;}
+  body{
+    margin:0; padding:0 20px 80px;
+    background:
+      radial-gradient(circle at 12% 8%, #fff0e0 0, transparent 40%),
+      radial-gradient(circle at 88% 6%, #eaf4ff 0, transparent 38%),
+      var(--paper);
+    font-family:'Nunito','PingFang SC','Microsoft YaHei',-apple-system,'Segoe UI',sans-serif;
+    color:var(--ink); line-height:1.65;
+  }
+  h1,h2,h3,.en,.panel-head,.tag,.chip,.bar,.nav a,.btn{font-family:'Fredoka','PingFang SC','Microsoft YaHei',sans-serif;}
+  a{color:inherit;}
+
+  /* ===== 顶部单行工具栏（仿听力精讲页 41px 规格） ===== */
+  .bar{
+    position:sticky; top:0; z-index:60; height:46px; margin:0 -20px 22px; padding:0 12px;
+    display:flex; align-items:center; gap:8px; white-space:nowrap;
+    background:#fffdf8; border-bottom:3px solid var(--line); box-shadow:0 3px 0 rgba(43,43,43,.08);
+    font-size:13px;
+  }
+  .bar .brand{font-weight:700; font-size:13px; letter-spacing:.2px; color:#222; flex:none;}
+  .bar .brand b{color:var(--c1);}
+  .nav{display:flex; flex-wrap:nowrap; overflow-x:auto; gap:4px; flex:1; scrollbar-width:thin;}
+  .nav a{
+    flex:none; text-decoration:none; font-size:12px; font-weight:600; color:#444;
+    padding:4px 9px; border:2px solid transparent; border-radius:14px; cursor:pointer;
+  }
+  .nav a:hover{background:#fff1e4;}
+  .nav a.active{background:var(--line); color:#fff; border-color:var(--line);}
+  .bar .tools{display:flex; gap:4px; flex:none;}
+  .btn{
+    font-size:12px; font-weight:600; cursor:pointer; padding:4px 9px; border-radius:10px;
+    border:2px solid var(--line); background:#fff; color:#222; line-height:1.3;
+  }
+  .btn:hover{background:#fff1e4;}
+  .btn.primary{background:var(--c1); color:#fff;}
+  .btn.green{background:var(--c5); color:#fff;}
+  .btn.blue{background:var(--c3); color:#fff;}
+
+  /* ===== 通用版心 ===== */
+  .wrap{max-width:1280px; margin:0 auto;}
+  .titlebar{text-align:center; margin:6px 0 20px;}
+  .titlebar h1{font-size:clamp(26px,3.8vw,46px); margin:0 0 6px; letter-spacing:.4px;}
+  .titlebar .sub{font-size:clamp(14px,1.7vw,20px); font-weight:600; color:#333;}
+  .titlebar .sub b{color:var(--c1);}
+  .titlebar .sub .ar{color:#bbb; margin:0 6px;}
+  .flow{
+    max-width:1080px; margin:0 auto 26px; display:flex; flex-wrap:wrap; justify-content:center; gap:8px;
+  }
+  .flow span{
+    font-size:13px; font-weight:700; background:#fff; border:3px solid var(--line); border-radius:22px;
+    padding:5px 14px; box-shadow:3px 3px 0 rgba(43,43,43,.12);
+  }
+  .flow span.hot{background:#ffe9e5;}
+  .flow i{font-style:normal; color:#aaa; align-self:center;}
+
+  section{max-width:1280px; margin:0 auto 40px; scroll-margin-top:60px;}
+  .sec-head{display:flex; align-items:center; gap:12px; margin:0 0 14px; flex-wrap:wrap;}
+  .sec-num{
+    width:38px; height:38px; flex:none; border-radius:50%; background:var(--line); color:#fff;
+    display:flex; align-items:center; justify-content:center; font-family:'Fredoka',sans-serif;
+    font-weight:700; font-size:19px; box-shadow:3px 3px 0 rgba(43,43,43,.2);
+  }
+  .sec-head h2{font-size:clamp(20px,2.4vw,28px); margin:0;}
+  .sec-head .hint{font-size:13px; color:#666; font-weight:600; margin-left:auto;}
+  .lead{
+    background:#fff; border:3px solid var(--line); border-left:8px solid var(--c3);
+    border-radius:12px; padding:12px 16px; margin:0 0 16px; font-size:15px;
+    box-shadow:4px 4px 0 rgba(43,43,43,.10);
+  }
+  .lead b{color:var(--c3);}
+
+  .grid2{display:grid; grid-template-columns:repeat(2,1fr); gap:22px;}
+  .grid5{display:grid; grid-template-columns:repeat(5,1fr); gap:14px;}
+  @media(max-width:980px){.grid2{grid-template-columns:1fr;} .grid5{grid-template-columns:repeat(2,1fr);}}
+  @media(max-width:600px){.grid5{grid-template-columns:1fr;}}
+
+  .card{
+    background:var(--card); border:4px solid var(--line); border-radius:16px; overflow:hidden;
+    box-shadow:6px 6px 0 rgba(43,43,43,.12); display:flex; flex-direction:column;
+  }
+  .card-head{
+    background:var(--accent,#333); color:#fff; font-weight:700; font-size:clamp(16px,1.7vw,21px);
+    padding:9px 14px; border-bottom:4px solid var(--line); display:flex; align-items:center; gap:8px;
+  }
+  .card-head .n{background:#fff; color:var(--accent,#333); border-radius:50%; width:26px; height:26px; display:inline-flex; align-items:center; justify-content:center; font-size:15px; flex:none;}
+  .card-body{padding:14px 16px 16px; font-size:15px;}
+  .card-body p{margin:0 0 10px;}
+  .card-body ul{margin:0 0 10px; padding-left:20px;}
+  .card-body li{margin-bottom:5px;}
+  .card-body .en{font-size:15px;}
+  .quote-en{
+    background:#f7f3ec; border-left:5px solid var(--c4); border-radius:8px;
+    padding:8px 12px; margin:8px 0; font-family:'Nunito',sans-serif; font-size:14.5px;
+  }
+
+  /* ===== 原文分段 ===== */
+  .passage{background:#fff; border:4px solid var(--line); border-radius:16px; overflow:hidden; box-shadow:6px 6px 0 rgba(43,43,43,.12);}
+  .para-row{display:flex; border-bottom:3px solid var(--line);}
+  .para-row:last-child{border-bottom:none;}
+  .para-no{
+    flex:none; width:56px; background:#f2ece2; border-right:3px solid var(--line);
+    display:flex; align-items:center; justify-content:center; font-family:'Fredoka',sans-serif;
+    font-weight:700; font-size:20px; color:#555;
+  }
+  .para-txt{padding:14px 16px; font-size:15.5px; line-height:1.8;}
+  .para-txt mark{background:#ffe6a8; border-bottom:2px solid var(--c4); padding:0 2px; border-radius:3px;}
+  .clue{display:none; margin-top:10px; background:#fff8e8; border:2px dashed var(--c4); border-radius:10px; padding:9px 12px; font-size:14px;}
+  .clue.show{display:block;}
+  .clue b{color:var(--c4);}
+  .opener{
+    display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:18px;
+  }
+  @media(max-width:760px){.opener{grid-template-columns:1fr;}}
+  .opener .oc{background:#fff; border:4px solid var(--line); border-radius:14px; padding:12px 16px; box-shadow:5px 5px 0 rgba(43,43,43,.12);}
+  .opener .oc .lab{font-family:'Fredoka',sans-serif; font-weight:700; color:#fff; background:var(--c5); border:3px solid var(--line); border-radius:20px; padding:2px 12px; font-size:14px; display:inline-block; margin-bottom:8px;}
+  .opener .oc.p2 .lab{background:var(--c6);}
+  .opener .oc .en{font-size:17px; font-weight:700;}
+  .opener .oc small{color:#666; display:block; margin-top:6px;}
+
+  /* ===== 揭示按钮 / 答案块 ===== */
+  .reveal-btn{
+    display:inline-block; cursor:pointer; border:3px solid var(--line); border-radius:12px;
+    background:#fff; color:#222; font-family:'Fredoka','PingFang SC',sans-serif; font-weight:600;
+    font-size:14px; padding:6px 14px; margin-top:6px; box-shadow:3px 3px 0 rgba(43,43,43,.15);
+  }
+  .reveal-btn:hover{background:#fff1e4;}
+  .reveal-btn.on{background:#222; color:#fff;}
+  .ans{display:none; margin-top:10px; border-radius:10px; padding:10px 13px; background:#f4fbf6; border:2px solid #bfe3c9;}
+  .ans.show{display:block;}
+  .ans.plain{background:#fff8e8; border-color:#f0d9a0;}
+  .ans h4{margin:0 0 6px; font-size:15px;}
+  .ans ul{margin:0; padding-left:20px;}
+  .ans li{margin-bottom:5px;}
+  .mini-reveal{cursor:pointer; border:2px solid var(--line); border-radius:9px; background:#fff; font-size:13px; font-weight:700; padding:3px 10px; font-family:'Fredoka','PingFang SC',sans-serif;}
+  .mini-reveal:hover{background:#ffe9e5;}
+
+  /* ===== CTTPP 小测 ===== */
+  .quiz-item{border:3px solid var(--line); border-radius:12px; background:#fff; padding:12px 14px; margin-bottom:12px; box-shadow:4px 4px 0 rgba(43,43,43,.1);}
+  .quiz-item .q{font-weight:700; margin-bottom:8px;}
+  .opts{display:flex; flex-wrap:wrap; gap:8px;}
+  .opt{cursor:pointer; border:2px solid var(--line); border-radius:10px; padding:5px 12px; font-size:14px; background:#fff;}
+  .opt:hover{background:#eef6ff;}
+  .opt.right{background:#d6f5df; border-color:#1e8449;}
+  .opt.wrong{background:#ffdcd8; border-color:#c0392b;}
+  .fb{display:none; margin-top:8px; font-size:14px; font-weight:700;}
+  .fb.show{display:block;}
+
+  /* ===== 六幕分镜 ===== */
+  .scene{position:relative; background:#fbf7f2; border-bottom:4px solid var(--line); line-height:0; overflow:hidden;}
+  .scene svg{display:block; width:100%; height:auto;}
+  .bubble{
+    position:absolute; background:#fff; color:#111; border:4px solid var(--line); border-radius:18px;
+    padding:8px 13px; font-family:'Fredoka',sans-serif; font-weight:600;
+    font-size:clamp(13px,1.5vw,19px); line-height:1.25; max-width:60%;
+    box-shadow:3px 3px 0 rgba(43,43,43,.18); z-index:3;
+  }
+  .bubble::after{content:""; position:absolute; width:0; height:0; border:11px solid transparent;}
+  .bubble .who{display:block; font-weight:800; font-size:11px; letter-spacing:.8px; text-transform:uppercase; color:var(--accent); margin-bottom:2px;}
+  .bubble.tl{top:10px; left:10px;} .bubble.tl::after{bottom:-22px; left:24px; border-top-color:#fff;}
+  .bubble.tr{top:10px; right:10px; text-align:right;} .bubble.tr::after{bottom:-22px; right:24px; border-top-color:#fff;}
+  .bubble.bl{bottom:10px; left:10px;} .bubble.bl::after{top:-22px; left:24px; border-bottom-color:#fff;}
+  .bubble.br{bottom:10px; right:10px; text-align:right;} .bubble.br::after{top:-22px; right:24px; border-bottom-color:#fff;}
+  .panel-foot{background:#fdfbf8; padding:12px 15px 15px;}
+  .tag{display:inline-block; font-weight:600; font-size:13px; color:#fff; background:var(--accent); padding:2px 12px; border-radius:20px; margin-bottom:8px; border:2px solid var(--line);}
+  .para{
+    display:inline-block; font-size:11px; font-weight:800; color:#fff; background:#2b2b2b;
+    border-radius:8px; padding:1px 7px; margin-left:6px; vertical-align:2px; font-family:'Fredoka',sans-serif;
+  }
+  .panel-foot .quote{margin:0 0 6px; font-weight:800; font-size:16px; line-height:1.35; font-family:'Nunito',sans-serif;}
+  .panel-foot .note{margin:0; font-size:13.5px; line-height:1.45; color:#444;}
+  .chips{display:flex; flex-wrap:wrap; gap:6px; margin:4px 0 10px;}
+  .chip{font-size:12px; font-weight:700; border:2px solid var(--line); border-radius:16px; padding:2px 10px; color:#fff;}
+  .chip.i{background:var(--ci);} .chip.d{background:var(--cd);} .chip.a{background:var(--ca);} .chip.e{background:var(--ce);}
+  .chip small{font-weight:600; opacity:.92;}
+  .draft{background:#f3f0ea; border:2px dashed #999; border-radius:9px; padding:8px 11px; font-size:14px; margin-bottom:8px;}
+  .draft i{font-family:'Nunito',sans-serif;}
+  .final{background:#eef7ff; border-left:5px solid var(--c3); border-radius:9px; padding:9px 12px; font-size:14.5px; margin:0 0 6px; font-family:'Nunito',sans-serif;}
+  .analysis{font-size:13.5px; color:#333; margin:6px 0 0;}
+
+  /* ===== 故事弧线 legend ===== */
+  .legend{max-width:1280px; margin:24px auto 0; background:#fff; border:4px solid var(--line); border-radius:16px; padding:16px 22px; box-shadow:6px 6px 0 rgba(43,43,43,.12);}
+  .legend h3{font-size:19px; margin:0 0 8px;}
+  .legend ul{margin:0; padding-left:22px; font-size:14px; line-height:1.8;}
+  .legend .arc{font-family:'Fredoka',sans-serif; font-weight:600; color:#222;}
+
+  /* ===== 五个关键位置 / 逐句 ===== */
+  .keytab{width:100%; border-collapse:collapse; background:#fff; border:3px solid var(--line); border-radius:12px; overflow:hidden; font-size:14.5px;}
+  .keytab th,.keytab td{border:2px solid var(--line); padding:8px 11px; text-align:left; vertical-align:top;}
+  .keytab th{background:#f2ece2; white-space:nowrap;}
+  .keytab td:first-child{font-family:'Fredoka',sans-serif; font-weight:700; text-align:center; width:46px; font-size:18px;}
+  .sentbox{background:#fff; border:4px solid var(--line); border-radius:14px; padding:14px 16px; box-shadow:5px 5px 0 rgba(43,43,43,.12);}
+  .sentbox .para-label{font-family:'Fredoka',sans-serif; font-weight:700; font-size:16px; margin:0 0 8px; color:#fff; background:var(--c5); display:inline-block; padding:2px 12px; border-radius:16px; border:2px solid var(--line);}
+  .sentbox .para-label.p2{background:var(--c6);}
+  .sent{
+    cursor:pointer; border-radius:6px; padding:1px 3px; font-size:15px; line-height:2.05;
+    border-bottom:2px solid transparent;
+  }
+  .sent:hover{background:#fff3d9;}
+  .sent.active{background:#ffe6a8; border-bottom-color:var(--c4);}
+  .sent .badge{font-family:'Fredoka',sans-serif; color:#fff; background:var(--c1); border-radius:50%; padding:0 5px; font-size:12px; margin-left:3px; vertical-align:2px;}
+  .sent-tip{display:none;}
+  .sent-panel{
+    display:none; margin-top:12px; background:#fffaf0; border:3px solid var(--c4); border-radius:12px; padding:11px 14px; font-size:14px;
+  }
+  .sent-panel.show{display:block;}
+  .sent-panel .sp-en{font-weight:800; font-size:15px; margin:0 0 6px; font-family:'Nunito',sans-serif;}
+  .sent-panel .sp-tag{display:inline-block; font-size:12px; font-weight:700; background:var(--c4); color:#fff; border-radius:12px; padding:1px 9px; margin-right:6px;}
+
+  /* ===== 挖空检测 ===== */
+  .blank{position:relative; display:inline-block; margin:0 2px;}
+  .blank input{
+    width:var(--w,9ch); min-width:6ch; border:none; border-bottom:2.5px solid var(--c3); background:#f0f8ff;
+    text-align:center; font-size:1em; font-family:'Nunito',sans-serif; padding:1px 2px; outline:none; color:#111;
+  }
+  .blank input:focus{background:#fff3d9;}
+  .kans{
+    display:none; position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);
+    background:#fff8d6; border:2px solid var(--c4); border-radius:6px; padding:0 5px;
+    font-size:1em; font-weight:800; white-space:nowrap; z-index:2; cursor:pointer;
+  }
+  .blank.show .kans{display:block;}
+  .blank.ok input{background:#d6f5df; border-bottom-color:#1e8449;}
+  .blank.no input{background:#ffdcd8; border-bottom-color:#c0392b;}
+  .qline{font-size:15px; line-height:2.1; margin:0 0 10px; font-family:'Nunito',sans-serif;}
+
+  /* ===== 结尾策略 tabs ===== */
+  .tabs{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;}
+  .tab{cursor:pointer; border:3px solid var(--line); border-radius:14px; background:#fff; padding:7px 16px; font-family:'Fredoka','PingFang SC',sans-serif; font-weight:700; font-size:15px; box-shadow:3px 3px 0 rgba(43,43,43,.12);}
+  .tab.active{background:var(--line); color:#fff;}
+  .tabpane{display:none;}
+  .tabpane.show{display:block;}
+
+  /* ===== 自查清单 ===== */
+  .check{display:flex; align-items:flex-start; gap:10px; background:#fff; border:3px solid var(--line); border-radius:12px; padding:10px 14px; margin-bottom:10px; font-size:15px; cursor:pointer; box-shadow:4px 4px 0 rgba(43,43,43,.1);}
+  .check input{width:20px; height:20px; flex:none; margin-top:3px; accent-color:var(--c5);}
+  .check.done{background:#eefaf1; text-decoration:line-through; color:#666;}
+  .model{background:#fff; border:4px solid var(--line); border-radius:16px; padding:16px 18px; box-shadow:6px 6px 0 rgba(43,43,43,.12); font-family:'Nunito',sans-serif; font-size:15px; line-height:1.9;}
+  .model h4{font-family:'Fredoka',sans-serif; margin:0 0 6px; font-size:17px;}
+  .footer-note{max-width:1280px; margin:26px auto 0; text-align:center; font-size:13px; color:#666; line-height:1.8;}
+  .kbd{display:inline-block; border:2px solid var(--line); border-radius:6px; padding:0 6px; font-size:12px; background:#fff;}
+
+  @media print{
+    .bar{position:static;} .btn,.reveal-btn,.mini-reveal{display:none !important;}
+    .ans,.clue,.sent-panel{display:block !important;}
+    .kans{display:block !important;}
+    body{background:#fff;}
+  }
+
+  /* ===== 一题两写 · 积木块升级范文 ===== */
+  .mtabs{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 14px;}
+  .mtab{cursor:pointer;border:3px solid var(--line);border-radius:14px;background:#fff;padding:7px 16px;font-family:'Fredoka','PingFang SC',sans-serif;font-weight:700;font-size:15px;box-shadow:3px 3px 0 rgba(43,43,43,.12);}
+  .mtab.active{background:var(--c2);color:#fff;}
+  .mhint{font-size:13px;color:#666;}
+  .mpane{display:none;} .mpane.show{display:block;}
+  .bsrc{background:#fff8e8;border:3px dashed var(--c4);border-radius:12px;padding:10px 14px;font-size:14px;line-height:1.75;margin:0 0 14px;}
+  .bsrc b{color:#a8681b;}
+  .bs{cursor:pointer;border-bottom:2px dotted var(--c2);border-radius:3px;padding:1px 1px;transition:background .15s;}
+  .bs:hover{background:#f3e8ff;}
+  .bs.active{background:#ffe6a8;border-bottom-color:var(--c4);}
+  .bs::after{content:attr(data-tag);display:none;font-family:'Fredoka','PingFang SC',sans-serif;font-size:11px;font-weight:700;color:#fff;background:var(--c2);border-radius:9px;padding:1px 7px;margin-left:5px;vertical-align:2px;white-space:nowrap;}
+  #mB.alltags .bs::after{display:inline-block;}
+  .bs-all-btn{cursor:pointer;border:3px solid var(--line);border-radius:12px;background:#fff;padding:6px 14px;font-family:'Fredoka','PingFang SC',sans-serif;font-weight:700;font-size:14px;box-shadow:3px 3px 0 rgba(43,43,43,.12);margin-top:12px;}
+  .bs-all-btn.on{background:var(--c4);color:#fff;}
+  .bspanel{background:#fffaf0;border:3px solid var(--c4);border-radius:12px;padding:12px 15px;font-size:14px;line-height:1.75;margin:12px 0 0;min-height:50px;}
+  .bspanel .bt{font-family:'Fredoka','PingFang SC',sans-serif;font-weight:700;color:#fff;background:var(--c4);border-radius:12px;padding:2px 10px;font-size:13px;display:inline-block;margin-bottom:6px;}
+  .bspanel .be{font-family:'Nunito',sans-serif;background:#eef7ff;border-left:4px solid var(--c3);border-radius:7px;padding:6px 10px;margin:7px 0;font-size:14px;}
+  .bspanel .bw{color:#444;}
+  .bslist{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:10px;}
+  .bslist th,.bslist td{border:2px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top;}
+  .bslist th{background:var(--line);color:#fff;font-family:'Fredoka','PingFang SC',sans-serif;}
+  .bslist td:first-child{white-space:nowrap;font-weight:700;}
+  .cmp{background:#eefaf1;border-left:6px solid var(--c5);border-radius:10px;padding:11px 15px;font-size:14px;line-height:1.85;margin-top:16px;}
+  .cmp b{color:var(--c5);}
+  @media print{ .mpane{display:block !important;} .mtabs,.bs-all-btn{display:none !important;} .bs::after{display:inline-block !important;} }
+</style>
+</head>
+<body>
+<!-- ============ 顶栏（常驻） ============ -->
+<div class="bar">
+  <span class="brand"><b><!-- 填写：讲评页短名，如「读后续写精讲」 --></b> · <!-- 填写：卷别/来源，如「B卷」 --></span>
+  <nav class="nav" id="nav">
+    <a href="#s1">① 原题</a>
+    <a href="#s2">② CTTPP读文</a>
+    <a href="#s3">③ 主题探索</a>
+    <a href="#s4">④ 故事弧线·IDEA</a>
+    <a href="#s5">⑤ 五关键位置</a>
+    <a href="#s6">⑥ 结尾策略</a>
+    <a href="#s7">⑦ 范文&amp;自查</a>
+    <a href="#quiz">✎检测</a>
+  </nav>
+  <div class="tools">
+    <button class="btn primary" id="walkBtn" title="按顺序逐幕揭示，方便上课讲解">▶ 逐幕讲解</button>
+    <button class="btn green" id="allBtn">显示全部答案</button>
+    <button class="btn" id="fsUp" title="放大正文字号">A+</button>
+    <button class="btn" id="fsDn" title="缩小正文字号">A−</button>
+  </div>
+</div>
+
+<!-- ============ 标题区 ============ -->
+<div class="wrap titlebar">
+  <h1><!-- 填写：英文题目名，如 Continuation Writing · Benjamin &amp; Grandma --></h1>
+  <div class="sub"><!-- 填写：一句话副题，说明这份材料来自哪套题 --></div>
+</div>
+
+<!-- ============ 做题流程条 ============ -->
+<div class="flow">
+  <span>① 读原文</span><i>→</i>
+  <span>② CTTPP 拆解</span><i>→</i>
+  <span class="hot">③ IDEA 构思</span><i>→</i>
+  <span class="hot">④ 动笔写</span><i>→</i>
+  <span>⑤ 逐句精讲</span><i>→</i>
+  <span>⑥ 结尾升格</span>
+</div>
+
+<!-- ================= ① 原题呈现 ================= -->
+<section id="s1">
+  <div class="sec-head"><span class="sec-num">1</span><h2>原题呈现 · The Task</h2><span class="hint">先让学生自己读原文 3–4 分钟，再点开线索</span></div>
+  <div class="lead"><!-- 填写：题目要求（中文原文照录，含词数要求） --></div>
+
+  <div class="passage">
+    <!-- 填写：原文每个自然段一个 para-row。段内关键处用 <mark> 标出。
+         每段下面挂一个 .clue（默认隐藏），写这一段埋的线索。
+         段数按材料实际，不固定。 -->
+    <div class="para-row">
+      <div class="para-no">1</div>
+      <div class="para-txt">
+        <!-- 填写：第 1 段原文，关键处 <mark>…</mark> -->
+        <div class="clue"><!-- 填写：<b>线索：</b>这一段埋了什么 --></div>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top:12px">
+    <button class="btn" id="clueBtn">显示原文线索标注</button>
+  </div>
+
+  <div class="opener">
+    <div class="oc">
+      <div class="lab">Paragraph 1 · 给定段首句</div>
+      <div class="en"><!-- 填写：P1 段首句原文照录 --></div>
+      <small><!-- 填写：<b>段首句要求：</b>这一句要求后文写什么 --></small>
+    </div>
+    <div class="oc p2">
+      <div class="lab">Paragraph 2 · 给定段首句</div>
+      <div class="en"><!-- 填写：P2 段首句原文照录 --></div>
+      <small><!-- 填写：<b>段首句要求：</b>这一句要求后文写什么 --></small>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ② CTTPP 深度解读 ================= -->
+<section id="s2">
+  <div class="sec-head"><span class="sec-num">2</span><h2>CTTPP 深度解读原文 · 读，不是泛读故事</h2><span class="hint">每张卡片先让学生说，再点「显示拆解」</span></div>
+  <div class="lead"><!-- 填写：为什么先拆解再构思（见 references/cttpp.md 开头） --></div>
+
+  <div class="grid5">
+    <!-- 填写：五张卡，顺序固定 C / T / T / P / P。配色依次 --c1 --c2 --c3 --c4 --c5。
+         每张卡：一个真问题 + 「显示拆解」按钮 + .ans（含「要点：」行）。
+         写法见 references/cttpp.md。 -->
+  </div>
+
+  <div class="card" style="--accent:var(--c4); margin-top:18px">
+    <div class="card-head">✎ 随堂小测 · 三秒判断</div>
+    <div class="card-body">
+      <!-- 填写：3–4 个 quiz-item，只考「续写能不能这么写」，不考语言。
+           干扰项要踩学生真会犯的错。 -->
+    </div>
+  </div>
+</section>
+
+<!-- ================= ③ 主题探索 & 核心情节 ================= -->
+<section id="s3">
+  <div class="sec-head"><span class="sec-num">3</span><h2>主题探索 &amp; 核心情节 · 半节课学案</h2><span class="hint">默认隐藏，课堂揭示</span></div>
+  <div class="grid2">
+    <!-- 填写：卡 1「待推翻的命题 & 主题」；卡 2「两段核心情节（一句话）」。
+         卡 2 要挂「显示分解情节」，并预告五个关键位置。
+         写法见 references/idea.md 第 ③ 节。 -->
+  </div>
+</section>
+
+<!-- ================= ④ 故事弧线六幕 ================= -->
+<section id="s4">
+  <div class="sec-head"><span class="sec-num">4</span><h2>故事弧线六幕 · IDEA 分解情节</h2><span class="hint">点击每幕「展开 IDEA 拆解」，再用「显示成句」看草稿如何升级</span></div>
+  <div class="lead"><!-- 填写：IDEA 四字母释义 + Interaction 是核心 + 每段最多一处关键对话 --></div>
+
+  <div class="legend">
+    <h3>📘 How to read this story-arc legend（故事弧线图例）</h3>
+    <!-- 填写：一条弧线 SVG + ul 说明怎么读这张图 -->
+  </div>
+
+  <div class="grid2" id="acts">
+    <!-- 填写：六幕，每幕一个 article.card，id 依次 act1..act6，
+         accent 依次 --c1..--c6。
+         每幕结构（照抄，不要改）：
+           card-head（英文幕名 + 中文位置标签 .para）
+           .scene（SVG 场景 + 一个 .bubble 气泡）
+           .panel-foot（.tag + .quote + .note + 展开按钮 + .ans）
+         .ans 内含：.chips 四色（i/d/a/e）+ .draft 草稿句
+                   + mini-reveal 按钮 + .ans 成句 + .analysis 分析
+         SVG 用 scripts/scene.py 渲染，见 references/scene-svg.md。 -->
+  </div>
+</section>
+
+<!-- ================= ⑤ 五个关键位置 & 逐句精讲 ================= -->
+<section id="s5">
+  <div class="sec-head"><span class="sec-num">5</span><h2>五个关键位置 &amp; 范文逐句精讲</h2><span class="hint">点任意一句 → 下方显示讲解，适合一段一段过</span></div>
+  <div class="lead"><!-- 填写：五个关键位置分别是什么、来自哪套教学要点 --></div>
+
+  <table class="keytab">
+    <thead><tr><th>位置</th><th>范文对应句</th><th>作用</th></tr></thead>
+    <tbody>
+      <!-- 填写：五行，①–⑤。② 必须写「自然引渡 P2 段首」，⑤ 必须写「回扣主题」。 -->
+    </tbody>
+  </table>
+
+  <div class="sentbox">
+    <!-- 填写：P1 / P2 两块，每块：
+           .para-label（Paragraph 1 / Paragraph 2）+ 段首句 .sent（不带 badge）
+           + 范文逐句 .sent（关键句带 <span class="badge">①</span>）
+           每句内部挂一个 .sent-tip（默认隐藏），写这句的讲解。 -->
+    <div class="sent-panel" id="sentPanel"><div class="sp-en" id="spEn"></div><div id="spTip"></div></div>
+  </div>
+
+  <!-- 挖空检测 -->
+  <div id="quiz" style="margin-top:26px; scroll-margin-top:60px">
+    <div class="sec-head"><span class="sec-num">✎</span><h2>填空检测 · 重难点句回放</h2><span class="hint">点空格看答案；也可直接输入后点「判分」</span></div>
+    <div class="card" style="--accent:var(--c3)">
+      <div class="card-body">
+        <!-- 填写：5–8 个 qline，每行从范文里挑重难点挖空。
+             每个空：<span class="blank" data-ans="答案" style="--w:8ch"><input autocomplete="off"><span class="kans">答案</span></span>
+             --w 按答案字母数估：约 0.62 × 字母数 + 2，单位 ch。 -->
+        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center">
+          <button class="btn green" id="gradeBtn">判分</button>
+          <button class="btn" id="quizAllBtn">显示全部答案</button>
+          <button class="btn" id="quizResetBtn">清空重做</button>
+          <span id="score" style="font-weight:800; font-size:15px; color:var(--c5)"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ⑥ 三大结尾策略 ================= -->
+<section id="s6">
+  <div class="sec-head"><span class="sec-num">6</span><h2>三大结尾策略 · 一题三结尾</h2><span class="hint">先让学生自己写一句，再点开对答案</span></div>
+  <div class="lead"><!-- 填写：三招出处 + 三招都回扣原文但落点不同 --></div>
+
+  <div class="tabs">
+    <div class="tab active" data-tab="t1">① 顿悟独白法</div>
+    <div class="tab" data-tab="t2">② 象征意象法</div>
+    <div class="tab" data-tab="t3">③ 薪火相传法</div>
+  </div>
+
+  <!-- 填写：三个 tabpane（id 依次 t1 / t2 / t3），每个 pane 里一个 grid2：
+       左卡「定义 & 适用」+ 右卡「高质量例句」。
+       写法见 references/ending.md。 -->
+  <div class="tabpane show" id="t1"></div>
+  <div class="tabpane" id="t2"></div>
+  <div class="tabpane" id="t3"></div>
+
+  <!-- 填写：三种冲突补充卡（人与人 / 人与自我 / 人与情境） -->
+</section>
+
+<!-- ================= ⑦ 参考范文 & 动笔自查 ================= -->
+<section id="s7">
+  <div class="sec-head"><span class="sec-num">7</span><h2>参考范文 &amp; 动笔自查</h2><span class="hint">一题两写 · 同一情节，两种语言密度</span></div>
+  <div class="lead"><!-- 填写：两份范文分别是什么、语料来源 --></div>
+
+  <div class="mtabs">
+    <div class="mtab active" data-mp="mA">① 参考答案范文 · 动作链（简）</div>
+    <div class="mtab" data-mp="mB">② 积木块升级范文 · 情绪 + 句式（繁）</div>
+  </div>
+  <div class="mhint">点任意彩色句子 → 下方显示它用了第几天的哪个句式、配什么情绪词、语料原句是什么</div>
+
+  <div class="mpane show" id="mA">
+    <div class="model">
+      <!-- 填写：参考答案范文两段，段首句照录题干给的。 -->
+      <h4>Paragraph 1</h4><p><!-- 填写 --></p>
+      <h4>Paragraph 2</h4><p><!-- 填写 --></p>
+    </div>
+  </div>
+
+  <div class="mpane" id="mB">
+    <div class="model">
+      <!-- 填写：积木块升级范文两段。
+           每句包一个 <span class="bs" data-bs="b1">…</span>，
+           data-bs 与下面 BLOCKS 数据的键一一对应。 -->
+      <h4>Paragraph 1</h4><p><!-- 填写 --></p>
+      <h4>Paragraph 2</h4><p><!-- 填写 --></p>
+    </div>
+    <div style="margin-top:10px">
+      <button class="bs-all-btn" id="bsAll">显示全部溯源</button>
+    </div>
+    <div class="bspanel" id="bspanel"><span class="bt">点上方任意彩色句子，这里会显示它的积木块出处（第几天 · 句式 · 情绪词 · 语料原句 · 本题用法）。</span></div>
+    <details class="bsrc">
+      <summary>📋 展开：本篇积木块清单</summary>
+      <table class="bslist">
+        <thead><tr><th>#</th><th>第 N 天</th><th>句式</th><th>情绪词</th></tr></thead>
+        <tbody><!-- 填写：每句一行，与 BLOCKS 顺序一致 --></tbody>
+      </table>
+    </details>
+    <div class="cmp"><!-- 填写：<b>🔍 两版差在哪？</b> 情节骨架一样、只差语言密度；并提醒「不是每句都要华丽」 --></div>
+
+    <div class="grid2" style="margin-top:16px">
+      <div class="card" style="--accent:var(--c2)">
+        <div class="card-head">✅ 积木块版 · 动笔自查</div>
+        <div class="card-body">
+          <!-- 填写：3 条 check（data-ck 唯一），针对「能说出句式/保留段首句/没加原文没有的设定」 -->
+        </div>
+      </div>
+      <div class="card" style="--accent:var(--c4)">
+        <div class="card-head">🎯 迁移公式（可直接套到别的题）</div>
+        <div class="card-body"><!-- 填写：先定情绪 → 再挑句式 → 换主语与物象 → 检查是否服务情节；配一个本题实例 --></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid2" style="margin-top:18px">
+    <div class="card" style="--accent:var(--c5)">
+      <div class="card-head">✅ 写完自查 3 条</div>
+      <div class="card-body">
+        <!-- 填写：3 条 check（data-ck 唯一）：情节不脱离前文 / P1 末能接 P2 首 / 结尾回扣原文主题 -->
+        <p style="font-size:13px; color:#666; margin:6px 0 0">勾选状态会保存在本机，讲评时可当堂核对。</p>
+      </div>
+    </div>
+    <div class="card" style="--accent:var(--c3)">
+      <div class="card-head">🧭 做题顺序（禁止跳步）</div>
+      <div class="card-body"><!-- 填写：三步（CTTPP 拆解 → IDEA 构思 → 调用词句写作）+ 教师小贴士 --></div>
+    </div>
+  </div>
+</section>
+
+<div class="footer-note">
+  <!-- 填写：材料出处、语料出处、生成日期 -->
+</div>
+<script>
+var CK_PREFIX = /*@CKPREFIX@*/'cw-ck-';
+function setScore(t){
+    var el = document.getElementById('score');
+    if (el) el.textContent = t;
+  }
+(function(){
+  /* ---------- 揭示按钮（单个 / 全部） ---------- */
+  function setAns(id, on){
+    var el = document.getElementById(id);
+    if(!el) return;
+    el.classList.toggle('show', on);
+  }
+  function syncBtn(btn){
+    var el = document.getElementById(btn.dataset.target);
+    if(!el) return;
+    var on = el.classList.contains('show');
+    btn.classList.toggle('on', on);
+    if(btn.dataset.labelOn) btn.textContent = on ? btn.dataset.labelOn : btn.dataset.labelOff;
+  }
+  document.querySelectorAll('.reveal-btn, .mini-reveal').forEach(function(btn){
+    btn.dataset.labelOff = btn.textContent;
+    btn.dataset.labelOn = btn.classList.contains('mini-reveal') ? '收起成句' : '收起拆解';
+    btn.addEventListener('click', function(){
+      var el = document.getElementById(btn.dataset.target);
+      if(!el) return;
+      el.classList.toggle('show');
+      syncBtn(btn);
+    });
+  });
+
+  var allOn = false;
+  var allBtn = document.getElementById('allBtn');
+  if (allBtn) allBtn.addEventListener('click', function(){
+    allOn = !allOn;
+    document.querySelectorAll('.ans, .clue').forEach(function(el){ el.classList.toggle('show', allOn); });
+    document.querySelectorAll('.reveal-btn, .mini-reveal').forEach(syncBtn);
+    document.querySelectorAll('.blank').forEach(function(b){ b.classList.toggle('show', allOn); });
+    allBtn.textContent = allOn ? '隐藏全部答案' : '显示全部答案';
+    allBtn.style.background = allOn ? '#222' : '';
+    allBtn.style.color = allOn ? '#fff' : '';
+  });
+
+  /* ---------- 原文线索标注 ---------- */
+  var clueOn = false;
+  var clueBtn = document.getElementById('clueBtn');
+  if (clueBtn) clueBtn.addEventListener('click', function(){
+    clueOn = !clueOn;
+    document.querySelectorAll('.clue').forEach(function(c){ c.classList.toggle('show', clueOn); });
+    clueBtn.textContent = clueOn ? '隐藏原文线索标注' : '显示原文线索标注';
+    clueBtn.classList.toggle('on', clueOn);
+  });
+
+  /* ---------- CTTPP 小测判分 ---------- */
+  document.querySelectorAll('.quiz-item').forEach(function(item){
+    var optsEl = item.querySelector('.opts');
+    if (!optsEl) return;
+    var answer = optsEl.dataset.answer;
+    var fb = item.querySelector('.fb');
+    if (!fb) return;
+    var orig = fb.innerHTML;
+    item.querySelectorAll('.opt').forEach(function(opt){
+      opt.addEventListener('click', function(){
+        item.querySelectorAll('.opt').forEach(function(o){ o.classList.remove('right','wrong'); });
+        var right = opt.dataset.k === answer;
+        opt.classList.add(right ? 'right' : 'wrong');
+        fb.classList.add('show');
+        if(right){
+          fb.innerHTML = orig;
+          fb.style.color = '#1e8449';
+        }else{
+          fb.innerHTML = '<span style="color:#c0392b">✘ 再想想：</span>' + orig.replace(/^✔\s*对[：:]?\s*/, '');
+        }
+      });
+    });
+  });
+
+  /* ---------- 逐句精讲 ---------- */
+  var sp = document.getElementById('sentPanel');
+  if (sp) {
+  document.querySelectorAll('.sent').forEach(function(s){
+    s.addEventListener('click', function(){
+      document.querySelectorAll('.sent').forEach(function(x){ x.classList.remove('active'); });
+      s.classList.add('active');
+      var tip = s.querySelector('.sent-tip');
+      var clone = s.cloneNode(true);
+      clone.querySelectorAll('.sent-tip, .badge').forEach(function(x){ x.remove(); });
+      document.getElementById('spEn').textContent = clone.textContent.replace(/\s+/g,' ').trim();
+      document.getElementById('spTip').innerHTML = tip ? tip.innerHTML : '';
+      sp.classList.add('show');
+    });
+  });
+  }
+
+  /* ---------- 挖空检测：点空显示答案 / 输入 / 判分 ---------- */
+  document.querySelectorAll('.blank').forEach(function(b){
+    var input = b.querySelector('input');
+    var kans = b.querySelector('.kans');
+    if (!input || !kans) return;
+    b.addEventListener('click', function(e){
+      // 点输入框本身也能翻出答案（对应提示语「点空格看答案」）；
+      // 一旦开始打字，答案自动收起，不影响输入判分。
+      if(e.target !== kans) b.classList.toggle('show');
+    });
+    kans.addEventListener('click', function(e){
+      e.stopPropagation();
+      b.classList.remove('show');
+      input.focus();
+    });
+    input.addEventListener('input', function(){
+      b.classList.remove('show','ok','no');
+      setScore('');
+    });
+  });
+  function nrm(s){ return (s||'').toLowerCase().replace(/[^a-z0-9]/g,''); }
+  var gradeBtn = document.getElementById('gradeBtn');
+  if (gradeBtn) gradeBtn.addEventListener('click', function(){
+    var ok = 0, total = 0;
+    document.querySelectorAll('.blank').forEach(function(b){
+      total++;
+      var inp = b.querySelector('input');
+      if (!inp) return;
+      var v = nrm(inp.value), a = nrm(b.dataset.ans);
+      b.classList.remove('ok','no');
+      if(v && v === a){ ok++; b.classList.add('ok'); }
+      else if(v){ b.classList.add('no'); }
+    });
+    setScore('得分：' + ok + ' / ' + total);
+  });
+  var quizAllBtn = document.getElementById('quizAllBtn');
+  if (quizAllBtn) quizAllBtn.addEventListener('click', function(){
+    document.querySelectorAll('.blank').forEach(function(b){ b.classList.add('show'); });
+  });
+  var quizResetBtn = document.getElementById('quizResetBtn');
+  if (quizResetBtn) quizResetBtn.addEventListener('click', function(){
+    document.querySelectorAll('.blank').forEach(function(b){
+      b.classList.remove('show','ok','no');
+      var bi = b.querySelector('input');
+      if (bi) bi.value = '';
+    });
+    setScore('');
+  });
+
+  /* ---------- 结尾策略 tabs ---------- */
+  document.querySelectorAll('.tab').forEach(function(t){
+    t.addEventListener('click', function(){
+      document.querySelectorAll('.tab').forEach(function(x){ x.classList.remove('active'); });
+      document.querySelectorAll('.tabpane').forEach(function(x){ x.classList.remove('show'); });
+      t.classList.add('active');
+      var pane = document.getElementById(t.dataset.tab);
+      if (pane) pane.classList.add('show');
+    });
+  });
+
+  /* ---------- 自查清单（本地记忆） ---------- */
+  document.querySelectorAll('.check').forEach(function(lab){
+    var cb = lab.querySelector('input');
+    if (!cb) return;
+    var key = CK_PREFIX + lab.dataset.ck;
+    try{ cb.checked = localStorage.getItem(key) === '1'; }catch(e){}
+    lab.classList.toggle('done', cb.checked);
+    cb.addEventListener('change', function(){
+      lab.classList.toggle('done', cb.checked);
+      try{ localStorage.setItem(key, cb.checked ? '1' : '0'); }catch(e){}
+    });
+  });
+
+  /* ---------- 字号 A+ / A−（只改正文根字号，顶栏不动） ---------- */
+  var fs = 16;
+  function applyFs(){ document.documentElement.style.fontSize = fs + 'px'; }
+  var fsUp = document.getElementById('fsUp');
+  if (fsUp) fsUp.addEventListener('click', function(){ fs = Math.min(21, fs + 1); applyFs(); });
+  var fsDn = document.getElementById('fsDn');
+  if (fsDn) fsDn.addEventListener('click', function(){ fs = Math.max(12, fs - 1); applyFs(); });
+
+  /* ---------- 逐幕讲解：一次揭示一幕，方便上课 ---------- */
+  var step = 0;
+  var ACT_COUNT = /*@ACTCOUNT@*/6;
+  var acts = [];
+  for (var ai = 1; ai <= ACT_COUNT; ai++){
+    var ae = document.getElementById('act' + ai);
+    if (ae) acts.push(ae);
+  }
+  var walkBtn = document.getElementById('walkBtn');
+  if (walkBtn) walkBtn.addEventListener('click', function(){
+    if(step >= acts.length){ // 重置
+      step = 0;
+      acts.forEach(function(a){
+        a.querySelectorAll('.ans').forEach(function(x){ x.classList.remove('show'); });
+        a.querySelectorAll('.reveal-btn, .mini-reveal').forEach(syncBtn);
+      });
+      walkBtn.textContent = '▶ 逐幕讲解';
+      return;
+    }
+    var a = acts[step];
+    a.querySelectorAll('.ans').forEach(function(x){ x.classList.add('show'); });
+    a.querySelectorAll('.reveal-btn, .mini-reveal').forEach(syncBtn);
+    a.scrollIntoView({behavior:'smooth', block:'center'});
+    step++;
+    walkBtn.textContent = '▶ 第 ' + step + '/' + acts.length + ' 幕' + (step === acts.length ? '（点击重置）' : '');
+  });
+
+  /* ---------- 目录高亮 ---------- */
+  var links = Array.prototype.slice.call(document.querySelectorAll('#nav a'));
+  var targets = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  function onScroll(){
+    var y = window.scrollY + 90, idx = 0;
+    targets.forEach(function(t, i){ if(t && t.offsetTop <= y) idx = i; });
+    links.forEach(function(a, i){ a.classList.toggle('active', i === idx); });
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+})();
+
+/* ===== 一题两写 · 积木块升级范文 ===== */
+if (document.getElementById('bspanel')) (function(){
+  var mtabs = document.querySelectorAll('.mtab');
+  mtabs.forEach(function(t){
+    t.addEventListener('click', function(){
+      mtabs.forEach(function(x){ x.classList.remove('active'); });
+      document.querySelectorAll('.mpane').forEach(function(p){ p.classList.remove('show'); });
+      t.classList.add('active');
+      var mp = document.getElementById(t.dataset.mp);
+      if (mp) mp.classList.add('show');
+    });
+  });
+  var panel = document.getElementById('bspanel');
+  var BS = /*@BLOCKS@*/{};
+  document.querySelectorAll('.bs').forEach(function(s){
+    s.addEventListener('click', function(){
+      document.querySelectorAll('.bs').forEach(function(x){ x.classList.remove('active'); });
+      s.classList.add('active');
+      var d = BS[s.dataset.bs];
+      if(!d) return;
+      panel.innerHTML = '<span class="bt">' + d.d + '</span>'
+        + '<div><b>句式：</b>' + d.p + '　<b>情绪词：</b>' + d.e + '</div>'
+        + '<div class="be">语料原句：' + d.src + '</div>'
+        + '<div class="bw"><b>本题这样用：</b>' + d.why + '</div>';
+    });
+  });
+  var ab = document.getElementById('bsAll');
+  if(ab) ab.addEventListener('click', function(){
+    var on = document.getElementById('mB').classList.toggle('alltags');
+    ab.classList.toggle('on', on);
+    ab.textContent = on ? '隐藏溯源标签' : '显示全部溯源';
+  });
+})();
+</script>
+</body>
+</html>

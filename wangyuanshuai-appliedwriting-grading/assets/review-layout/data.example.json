@@ -1,0 +1,165 @@
+{
+  "title": "应用文｜看卷讲评",
+  "summary": "示例数据 · 匿名誊录排版，非真实扫描卷 · 两篇同题，样本量不足以代表班级共性",
+  "task": "假定你是李华。你校图书馆上学期开设了「阅读角」。外教 Ms. Green 打算按班级分组安排阅读活动，请你给她写一封信，说明阅读角存在的问题并提出建议。词数 80 左右。",
+  "samples": [
+    {
+      "id": "样卷 A",
+      "source": "文字誊录 · 非扫描件",
+      "wordNote": "要求 80 词，共写 91 词",
+      "score": 9,
+      "band": "第三档（7–9 分）",
+      "scoreNote": "三个要点齐，扣在理由只给了一个标签；三处搭配失准；提建议的口气对师长构成面子威胁，是本篇最大的失分点。",
+      "paragraphs": [
+        "Dear Ms. Green,",
+        "I'm writing to tell you my opinion about the reading corner. Last term our school set up a reading corner in the library. Many students went there to read books after class.",
+        "However, I think the way is wrong and you shouldn't make groups in this method. Students couldn't resist on reading because of the lacking of awareness. If it will rain, we can't read outside.",
+        "I suggest that you can open the reading corner to the classroom. Two volunteers is needed every day.",
+        "Yours sincerely,",
+        { "text": "Li Hua", "align": "right" }
+      ],
+      "notes": [
+        {
+          "id": "A1",
+          "type": "中式表达",
+          "quote": "Many students went there to read books",
+          "original": "Many students went there to read books after class.",
+          "prompt": "这句是中文语序硬译。英语里「去那儿看书」可以更短，怎么说？",
+          "revision": "Many students read there after class.",
+          "reason": "went there to read books 把「去」和「读」各写一遍；read there 已经含「在那儿读」的意思。",
+          "practice": "当堂练：把一句中文直译句压缩成一句地道英文。",
+          "boxes": []
+        },
+        {
+          "id": "A2",
+          "type": "语气不当",
+          "quote": "I think the way is wrong and you shouldn't make groups in this method.",
+          "original": "I think the way is wrong and you shouldn't make groups in this method.",
+          "prompt": "对方是外教老师。直接判她「错」、再用 shouldn't 下指令，她读完会怎么想？",
+          "revision": "It might be more workable to group students by reading level rather than by class.",
+          "reason": "直接判错＋you shouldn't 是对师长的面子威胁；先给方案、再否定，读者才听得进去。",
+          "practice": "当堂改写：把 I think the way is wrong 换成 It might be more workable to…",
+          "boxes": []
+        },
+        {
+          "id": "A3",
+          "type": "搭配错误",
+          "quote": "couldn't resist on reading",
+          "original": "Students couldn't resist on reading because of the lacking of awareness.",
+          "prompt": "「坚持做某事」用哪个动词？后面跟什么？",
+          "revision": "Many students found it hard to persist in reading.",
+          "reason": "resist 是「抵制」，而且不接 on；persist in doing 才是「坚持做」。",
+          "practice": "persist in／insist on／keep on 各造一句。",
+          "boxes": []
+        },
+        {
+          "id": "A4",
+          "type": "词性误用",
+          "quote": "the lacking of awareness",
+          "original": "because of the lacking of awareness",
+          "prompt": "lack 在这里要当名词用，形式该是什么？",
+          "revision": "the lack of awareness",
+          "reason": "lack 作名词不加 -ing；the lack of 才是「缺少……」。",
+          "practice": "the lack of／a lack of 各造一句。",
+          "boxes": []
+        },
+        {
+          "id": "A5",
+          "type": "时态错误",
+          "quote": "If it will rain",
+          "original": "If it will rain, we can't read outside.",
+          "prompt": "条件状语从句里，将来时该怎么表达？",
+          "revision": "If it rains, we can't read outside.",
+          "reason": "主将从现：主句表将来，从句用一般现在时。",
+          "practice": "主将从现三句。",
+          "boxes": []
+        },
+        {
+          "id": "A6",
+          "type": "用词错误",
+          "quote": "I suggest that you can open the reading corner to the classroom",
+          "original": "I suggest that you can open the reading corner to the classroom.",
+          "prompt": "suggest 后面的从句能加 can 吗？「把阅读角开到教室」用哪个动词才准确？",
+          "revision": "Would it be possible to extend the reading corner to one classroom on each floor?",
+          "reason": "suggest that 从句用虚拟语气（should do／do），不加 can；open the corner to the classroom 语义不清，extend 才是「扩展」。",
+          "practice": "suggest that sb. (should) do 三句。",
+          "boxes": []
+        },
+        {
+          "id": "A7",
+          "type": "主谓一致错误",
+          "quote": "Two volunteers is needed",
+          "original": "Two volunteers is needed every day.",
+          "prompt": "主语是复数，谓语该用哪个 be？",
+          "revision": "Two volunteers are needed every day.",
+          "reason": "复数主语配 are；这一处一改，句子立刻站住。",
+          "practice": "被动句主谓一致三句。",
+          "boxes": []
+        }
+      ]
+    },
+    {
+      "id": "样卷 B",
+      "source": "示例数据 · 教师自拟（非真实学生卷）",
+      "wordNote": "要求 80 词，共写 86 词",
+      "score": 11,
+      "band": "第四档（10–12 分）",
+      "scoreNote": "要点齐、语气得体，比样卷 A 高一档；失分在搭配与中式直译，结尾没给对方一个动作。",
+      "paragraphs": [
+        "Dear Ms. Green,",
+        "I'm writing to tell you some problems about the reading corner. Many students like reading there, and they think it is very useful.",
+        "But some students say the corner is too small, so they can't find the books they want.",
+        "I think we can make the corner bigger and buy more books. Also, we can put some chairs near the corner, and then students can sit down to read.",
+        "If you agree with me, I will be very happy.",
+        "Yours sincerely,",
+        { "text": "Li Hua", "align": "right" }
+      ],
+      "notes": [
+        {
+          "id": "B1",
+          "type": "搭配错误",
+          "quote": "tell you some problems about",
+          "original": "I'm writing to tell you some problems about the reading corner.",
+          "prompt": "「跟你说说……的问题」英语怎么说才顺？",
+          "revision": "I'm writing to tell you about some problems with the reading corner.",
+          "reason": "tell sb. about sth 是固定搭配；problems 后接 with，表示「某方面的问题」。",
+          "practice": "tell sb. about sth／problems with sth 各造一句。",
+          "boxes": []
+        },
+        {
+          "id": "B2",
+          "type": "用词错误",
+          "quote": "make the corner bigger",
+          "original": "I think we can make the corner bigger and buy more books.",
+          "prompt": "「把场地扩大」用哪个动词？make … bigger 听起来像小朋友说话。",
+          "revision": "I think we could enlarge the corner and buy more books.",
+          "reason": "enlarge／extend 才是「扩大、扩展」；make … bigger 过于口语。",
+          "practice": "enlarge／extend／expand 各造一句。",
+          "boxes": []
+        },
+        {
+          "id": "B3",
+          "type": "中式表达",
+          "quote": "and then students can sit down to read",
+          "original": "Also, we can put some chairs near the corner, and then students can sit down to read.",
+          "prompt": "and then 是「然后」的直译。这句可以怎么收，才像书面英语？",
+          "revision": "Adding a few seats beside the corner would also make reading there more comfortable.",
+          "reason": "and then 硬译；改用动名词短语作主语，句子立刻书面化。",
+          "practice": "把一句 and then 句改成动名词开头。",
+          "boxes": []
+        },
+        {
+          "id": "B4",
+          "type": "中式表达",
+          "quote": "If you agree with me, I will be very happy.",
+          "original": "If you agree with me, I will be very happy.",
+          "prompt": "结尾这句只说了你的心情。读者读完，知道她该做什么吗？",
+          "revision": "I'd be very appreciative if you could consider these suggestions.",
+          "reason": "结尾要给对方一个动作；I'd be appreciative if you could… 是对师长最稳的降调收尾。",
+          "practice": "用 I'd be very appreciative if you could… 造一句。",
+          "boxes": []
+        }
+      ]
+    }
+  ]
+}
