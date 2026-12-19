@@ -1,6 +1,2 @@
-这是教学中常用的skill。
-
-
-
-测试
-
+# workbuddy-skills
+自用的workbuddy skills
